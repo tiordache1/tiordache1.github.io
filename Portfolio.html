@@ -218,6 +218,39 @@
             
          </section>
 
+                 <!-- For CC7 (portfolio) Task -- Base maps and choropleths -->
+        <section>
+            <div class="wrap">
+                <h2>CC7 Task 1: Coordinate Map </h2>
+                <p class="rubric">I've always been interested in housing markets (it's what my project is on) so I thought it appropriate to have my first mapping task be about housing in some way.</p>
+                <p class="rubric">Homes tend to be most expensive in major cities, so I thought it'd be useful to first put together a coordinate map of England's built-up areas of over 100,000 people.</p>
+            </div> 
+        
+        </div>
+
+        <figure id="Location12"></figure>
+            
+        </div>
+
+            
+         </section>
+
+                 <section>
+            <div class="wrap">
+                <h2>CC7 Task 2: Choropleth </h2>
+                <p class="rubric">Zooming into one of England's MSA's to have a look at median home prices is always informative.</p>
+                <p class="rubric">London tends to get all the love when it comes to analyses like these, so I though to have a look at Greater Manchester instead. It seems the expensive dwellings are concentrated in the south.</p>
+            </div> 
+        
+        </div>
+
+        <figure id="Location13"></figure>
+            
+        </div>
+
+            
+         </section>
+
     <script>
 
         let figure_1_spec = "chartLine0.json"; 
@@ -249,6 +282,12 @@
 
         let figure_11_spec = "CC5_Chart2.json"; 
         vegaEmbed('#Location11', figure_11_spec)
+
+        let figure_12_spec = "CC7_Part1.json"; 
+        vegaEmbed('#Location12', figure_12_spec)
+
+        let figure_13_spec = "CC7_Part2.json"; 
+        vegaEmbed('#Location13', figure_13_spec)
 
          //A TEMPLATE CHART FOR CC6 DASHBOARD: everything is the same for every chart, except the data link and title (left empty)
         let templateSpec = {
