@@ -1,0 +1,302 @@
+{
+ "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+ "description": "Median house prices by MSOA in Greater Manchester, with council borders.",
+ "title": {
+  "text": "Greater Manchester’s House Price Divide",
+  "subtitle": "Median house price by neighbourhood (MSOA)",
+  "anchor": "start",
+  "fontSize": 16
+ },
+ "width": "container",
+ "height": 460,
+ "projection": {
+  "type": "mercator"
+ },
+ "layer": [
+  {
+   "data": {
+    "url": "https://raw.githubusercontent.com/jhellingsdata/map-data/refs/heads/main/gbr/sa/msa001_greater_manchester/LAD.json",
+    "format": {
+     "type": "topojson",
+     "feature": "geog"
+    }
+   },
+   "mark": {
+    "type": "geoshape",
+    "fill": "#e6e8eb",
+    "stroke": null
+   }
+  },
+  {
+   "data": {
+    "url": "https://raw.githubusercontent.com/jhellingsdata/map-data/refs/heads/main/gbr/sa/msa001_greater_manchester/MSOA.json",
+    "format": {
+     "type": "topojson",
+     "feature": "geog"
+    }
+   },
+   "transform": [
+    {
+     "lookup": "properties.id",
+     "from": {
+      "data": {
+       "url": "https://raw.githubusercontent.com/jhellingsdata/LSE-PP434/main/weeks/week07/data/msa/house_prices_MSOA_ENG.csv"
+      },
+      "key": "geo_id",
+      "fields": [
+       "value"
+      ]
+     },
+     "as": [
+      "price"
+     ]
+    },
+    {
+     "calculate": "{'title': datum.properties.name, 'House price': isValid(datum.price) ? '£' + format(datum.price, ',') : 'No data'}",
+     "as": "tt"
+    },
+    {
+     "calculate": "isValid(datum.price) ? (datum.price < 150000 ? 'Under £150k' : datum.price < 175000 ? '£150k–175k' : datum.price < 200000 ? '£175k–200k' : datum.price < 225000 ? '£200k–225k' : datum.price < 250000 ? '£225k–250k' : datum.price < 300000 ? '£250k–300k' : datum.price < 350000 ? '£300k–350k' : datum.price < 450000 ? '£350k–450k' : '£450k+') : null",
+     "as": "band"
+    }
+   ],
+   "mark": {
+    "type": "geoshape",
+    "stroke": "white",
+    "strokeWidth": 0.15
+   },
+   "encoding": {
+    "color": {
+     "field": "band",
+     "type": "ordinal",
+     "scale": {
+      "domain": [
+       "Under £150k",
+       "£150k–175k",
+       "£175k–200k",
+       "£200k–225k",
+       "£225k–250k",
+       "£250k–300k",
+       "£300k–350k",
+       "£350k–450k",
+       "£450k+"
+      ],
+      "range": [
+       "#f7fbff",
+       "#deebf7",
+       "#c6dbef",
+       "#9ecae1",
+       "#6baed6",
+       "#4292c6",
+       "#2171b5",
+       "#08519c",
+       "#08306b"
+      ]
+     },
+     "legend": {
+      "title": "Median House Price (£)",
+      "orient": "right",
+      "symbolType": "square",
+      "symbolSize": 140,
+      "symbolStrokeColor": "#999",
+      "symbolStrokeWidth": 0.5
+     }
+    },
+    "tooltip": {
+     "field": "tt",
+     "type": "nominal"
+    }
+   }
+  },
+  {
+   "data": {
+    "url": "https://raw.githubusercontent.com/jhellingsdata/map-data/refs/heads/main/gbr/sa/msa001_greater_manchester/LAD.json",
+    "format": {
+     "type": "topojson",
+     "feature": "geog"
+    }
+   },
+   "mark": {
+    "type": "geoshape",
+    "filled": false,
+    "stroke": "#16191d",
+    "strokeWidth": 1
+   },
+   "encoding": {
+    "tooltip": [
+     {
+      "field": "properties.name",
+      "title": "Council"
+     }
+    ]
+   }
+  },
+  {
+   "data": {
+    "url": "https://raw.githubusercontent.com/jhellingsdata/map-data/refs/heads/main/gbr/sa/msa001_greater_manchester/LAD.json",
+    "format": {
+     "type": "topojson",
+     "feature": "geog"
+    }
+   },
+   "transform": [
+    {
+     "calculate": "geoCentroid(null, datum)",
+     "as": "centre"
+    },
+    {
+     "calculate": "datum.centre[0]",
+     "as": "lon"
+    },
+    {
+     "calculate": "datum.centre[1]",
+     "as": "lat"
+    }
+   ],
+   "mark": {
+    "type": "text",
+    "fontSize": 11.5,
+    "fontWeight": 600,
+    "stroke": "white",
+    "strokeWidth": 4,
+    "strokeJoin": "round"
+   },
+   "encoding": {
+    "longitude": {
+     "field": "lon",
+     "type": "quantitative"
+    },
+    "latitude": {
+     "field": "lat",
+     "type": "quantitative"
+    },
+    "text": {
+     "field": "properties.name"
+    }
+   }
+  },
+  {
+   "data": {
+    "url": "https://raw.githubusercontent.com/jhellingsdata/map-data/refs/heads/main/gbr/sa/msa001_greater_manchester/LAD.json",
+    "format": {
+     "type": "topojson",
+     "feature": "geog"
+    }
+   },
+   "transform": [
+    {
+     "calculate": "geoCentroid(null, datum)",
+     "as": "centre"
+    },
+    {
+     "calculate": "datum.centre[0]",
+     "as": "lon"
+    },
+    {
+     "calculate": "datum.centre[1]",
+     "as": "lat"
+    }
+   ],
+   "mark": {
+    "type": "text",
+    "fontSize": 11.5,
+    "fontWeight": 600,
+    "color": "#16191d"
+   },
+   "encoding": {
+    "longitude": {
+     "field": "lon",
+     "type": "quantitative"
+    },
+    "latitude": {
+     "field": "lat",
+     "type": "quantitative"
+    },
+    "text": {
+     "field": "properties.name"
+    }
+   }
+  },
+  {
+   "data": {
+    "values": [
+     {}
+    ]
+   },
+   "mark": {
+    "type": "text",
+    "align": "left",
+    "baseline": "top",
+    "fontSize": 10,
+    "color": "#666"
+   },
+   "encoding": {
+    "x": {
+     "value": 0
+    },
+    "y": {
+     "value": {
+      "expr": "height + 8"
+     }
+    },
+    "text": {
+     "value": "Data source:"
+    }
+   }
+  },
+  {
+   "data": {
+    "values": [
+     {}
+    ]
+   },
+   "mark": {
+    "type": "text",
+    "align": "left",
+    "baseline": "top",
+    "fontSize": 10,
+    "color": "#1a5fb4",
+    "cursor": "pointer"
+   },
+   "encoding": {
+    "x": {
+     "value": 64.1
+    },
+    "y": {
+     "value": {
+      "expr": "height + 8"
+     }
+    },
+    "text": {
+     "value": "LSE PP434 Course Github"
+    },
+    "href": {
+     "value": "https://github.com/jhellingsdata/LSE-PP434/tree/main/weeks/week07/data"
+    }
+   }
+  }
+ ],
+ "config": {
+  "view": {
+   "stroke": null
+  }
+ },
+ "padding": {
+  "left": 10,
+  "right": 4,
+  "top": 4,
+  "bottom": 4
+ },
+ "usermeta": {
+  "compactLegend": {
+   "orient": "bottom",
+   "direction": "horizontal",
+   "columns": 3,
+   "title": "Median price (£)"
+  },
+  "compactDropLayers": [
+   3,
+   4
+  ]
+ }
+}
