@@ -251,6 +251,31 @@
             
          </section>
 
+                 <section>
+            <div class="wrap">
+                <h2>CC8 Task 1: Big Data </h2>
+                <p class="rubric">I thought it would be interesting to use AutoCPI data on UK restaurant prices to look at pint inflation in London pubs. Specifically, I was curious to see if drink brands from different countries experienced price inflation differently.</p>
+                <p class="rubric">Using Claude, I was able to pull country-of-origin data for just over two thirds of the observations from London pubs. I manually spot-checked a few dozen of the AI's country assignments at random to ensure accuracy.</p>
+                <p class="rubric">The ten countries included in the below two visualizations represent just under 90% of all observations for which country data was retrievable.</p>
+                <p class="rubric">The first chart shows the percentage increase in the median pint price by country, from 2017 to 2026.</p>
+                <p class="rubric">The second chart uses an index to show the evolution of this increase over time, which allows us to identify patterns. Note for example Ireland's steady rise compared to Sweden's erratic movements.</p>
+            </div> 
+        
+        </div>
+
+        <figure id="Location14"></figure>
+            
+        </div>
+        
+        </div>
+
+        <figure id="Location15"></figure>
+            
+        </div>
+
+            
+         </section>
+
     <script>
 
         let figure_1_spec = "chartLine0.json"; 
@@ -288,6 +313,12 @@
 
         let figure_13_spec = "CC7_Part2.json"; 
         vegaEmbed('#Location13', figure_13_spec)
+
+        let figure_14_spec = "CC8_Part1.json"; 
+        vegaEmbed('#Location14', figure_14_spec)
+
+        let figure_15_spec = "CC8_Part2.json"; 
+        vegaEmbed('#Location15', figure_15_spec)
 
          //A TEMPLATE CHART FOR CC6 DASHBOARD: everything is the same for every chart, except the data link and title (left empty)
         let templateSpec = {
