@@ -1,0 +1,348 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Canadian labour productivity and real residential property prices, 1997 average = 100, side by side on a shared fixed y-axis, with one slider setting the end year of both charts.",
+  "data": {
+    "url": "https://raw.githubusercontent.com/tiordache1/tiordache1.github.io/refs/heads/main/canada_productivity_vs_house_prices_1997index.csv",
+    "format": {
+      "type": "csv"
+    }
+  },
+  "params": [
+    {
+      "name": "endYear",
+      "value": 2025,
+      "bind": {
+        "input": "range",
+        "min": 1997,
+        "max": 2025,
+        "step": 1,
+        "name": "End year: ",
+        "element": "#slider"
+      }
+    }
+  ],
+  "transform": [
+    {
+      "calculate": "toNumber(substring(datum.period, 0, 4))",
+      "as": "year"
+    },
+    {
+      "calculate": "toNumber(substring(datum.period, 6, 7))",
+      "as": "quarter"
+    },
+    {
+      "calculate": "datetime(datum.year, (datum.quarter - 1) * 3, 1)",
+      "as": "date"
+    },
+    {
+      "filter": "datum.year <= endYear"
+    }
+  ],
+  "hconcat": [
+    {
+      "title": {
+        "text": "Canada, Labour Productivity, Business Sector",
+        "subtitle": "Index, 1997 Average = 100",
+        "anchor": "start"
+      },
+      "width": 420,
+      "height": 320,
+      "transform": [
+        {
+          "fold": [
+            "labour_productivity_business_goods",
+            "labour_productivity_business_services",
+            "labour_productivity_other_business_services"
+          ],
+          "as": [
+            "series",
+            "value"
+          ]
+        },
+        {
+          "calculate": "toNumber(datum.value)",
+          "as": "value"
+        },
+        {
+          "calculate": "datum.series == 'labour_productivity_business_goods' ? 'Business Sector, Goods' : datum.series == 'labour_productivity_business_services' ? 'Business Sector, Services' : 'Other Business Services'",
+          "as": "Measure"
+        }
+      ],
+      "encoding": {
+        "x": {
+          "field": "date",
+          "type": "temporal",
+          "title": null,
+          "axis": {
+            "format": "%Y",
+            "tickCount": {
+              "expr": "{interval: 'year', step: (endYear - 1997) <= 10 ? 1 : (endYear - 1997) <= 20 ? 2 : 4}"
+            },
+            "labelOverlap": false,
+            "grid": false
+          }
+        },
+        "y": {
+          "field": "value",
+          "type": "quantitative",
+          "title": "Labour Productivity Index",
+          "scale": {
+            "domain": [
+              95,
+              335
+            ],
+            "nice": false,
+            "zero": false
+          },
+          "axis": {
+            "grid": false,
+            "titlePadding": 16
+          }
+        },
+        "color": {
+          "field": "Measure",
+          "type": "nominal",
+          "legend": {
+            "orient": "top-left",
+            "direction": "vertical",
+            "title": null,
+            "labelLimit": 250,
+            "fillColor": "white",
+            "padding": 6
+          }
+        }
+      },
+      "layer": [
+        {
+          "mark": {
+            "type": "line",
+            "strokeWidth": 2,
+            "clip": true
+          }
+        },
+        {
+          "mark": {
+            "type": "point",
+            "opacity": 0,
+            "size": 80,
+            "filled": true
+          },
+          "encoding": {
+            "tooltip": [
+              {
+                "field": "period",
+                "title": "Period"
+              },
+              {
+                "field": "Measure"
+              },
+              {
+                "field": "value",
+                "title": "Index",
+                "format": ".2f"
+              }
+            ]
+          }
+        },
+        {
+          "data": {
+            "values": [
+              {}
+            ]
+          },
+          "mark": {
+            "type": "text",
+            "text": "Data Source:",
+            "align": "right",
+            "baseline": "middle",
+            "fontSize": 11,
+            "color": "#555"
+          },
+          "encoding": {
+            "y": {
+              "value": 360
+            },
+            "x": {
+              "value": 66
+            },
+            "color": {
+              "value": "#555"
+            }
+          }
+        },
+        {
+          "data": {
+            "values": [
+              {}
+            ]
+          },
+          "mark": {
+            "type": "text",
+            "text": "Statistics Canada",
+            "align": "left",
+            "baseline": "middle",
+            "fontSize": 11,
+            "cursor": "pointer",
+            "href": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3610020701&pickMembers%5B0%5D=2.5&cubeTimeFrame.startMonth=01&cubeTimeFrame.startYear=1997&cubeTimeFrame.endMonth=10&cubeTimeFrame.endYear=2025&referencePeriods=19970101%2C20251001",
+            "color": "#1a5fb4"
+          },
+          "encoding": {
+            "y": {
+              "value": 360
+            },
+            "x": {
+              "value": 70
+            },
+            "color": {
+              "value": "#1a5fb4"
+            },
+            "href": {
+              "value": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3610020701&pickMembers%5B0%5D=2.5&cubeTimeFrame.startMonth=01&cubeTimeFrame.startYear=1997&cubeTimeFrame.endMonth=10&cubeTimeFrame.endYear=2025&referencePeriods=19970101%2C20251001"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "text": "Canada, Real Residential Property Prices",
+        "subtitle": "Index, 1997 Average = 100",
+        "anchor": "start"
+      },
+      "width": 420,
+      "height": 320,
+      "transform": [
+        {
+          "calculate": "toNumber(datum.real_residential_property_prices)",
+          "as": "value"
+        }
+      ],
+      "encoding": {
+        "x": {
+          "field": "date",
+          "type": "temporal",
+          "title": null,
+          "axis": {
+            "format": "%Y",
+            "tickCount": {
+              "expr": "{interval: 'year', step: (endYear - 1997) <= 10 ? 1 : (endYear - 1997) <= 20 ? 2 : 4}"
+            },
+            "labelOverlap": false,
+            "grid": false
+          }
+        },
+        "y": {
+          "field": "value",
+          "type": "quantitative",
+          "title": "Real Residential Property Price Index",
+          "scale": {
+            "domain": [
+              95,
+              335
+            ],
+            "nice": false,
+            "zero": false
+          },
+          "axis": {
+            "grid": false,
+            "titlePadding": 16
+          }
+        }
+      },
+      "layer": [
+        {
+          "mark": {
+            "type": "line",
+            "strokeWidth": 2,
+            "color": "#b5473a",
+            "clip": true
+          }
+        },
+        {
+          "mark": {
+            "type": "point",
+            "opacity": 0,
+            "size": 80,
+            "filled": true,
+            "color": "#b5473a"
+          },
+          "encoding": {
+            "tooltip": [
+              {
+                "field": "period",
+                "title": "Period"
+              },
+              {
+                "field": "value",
+                "title": "Index",
+                "format": ".2f"
+              }
+            ]
+          }
+        },
+        {
+          "data": {
+            "values": [
+              {}
+            ]
+          },
+          "mark": {
+            "type": "text",
+            "text": "Data Source:",
+            "align": "right",
+            "baseline": "middle",
+            "fontSize": 11,
+            "color": "#555"
+          },
+          "encoding": {
+            "y": {
+              "value": 360
+            },
+            "x": {
+              "value": 66
+            },
+            "color": {
+              "value": "#555"
+            }
+          }
+        },
+        {
+          "data": {
+            "values": [
+              {}
+            ]
+          },
+          "mark": {
+            "type": "text",
+            "text": "FRED",
+            "align": "left",
+            "baseline": "middle",
+            "fontSize": 11,
+            "cursor": "pointer",
+            "href": "https://fred.stlouisfed.org/series/qcar628bis#",
+            "color": "#1a5fb4"
+          },
+          "encoding": {
+            "y": {
+              "value": 360
+            },
+            "x": {
+              "value": 70
+            },
+            "color": {
+              "value": "#1a5fb4"
+            },
+            "href": {
+              "value": "https://fred.stlouisfed.org/series/qcar628bis#"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    }
+  }
+}
