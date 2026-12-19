@@ -1,4 +1,3 @@
-
 <html> 
 
 
@@ -15,7 +14,28 @@
         #chartGrid {
             display: flex;
         }
-        
+
+        /* CC9: the charts are wider than the 800px page column, so break out of it
+           and centre the charts + slider on the page itself */
+        #cc9Wrap {
+            width: max-content;
+            position: relative;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* CC9: vega-embed adds 38px of right padding for the "..." menu button;
+           matching it on the left keeps the charts themselves dead centre */
+        #Location16.has-actions {
+            padding-left: 38px;
+        }
+
+        /* CC9: centre the "End year" slider under the charts */
+        #slider {
+            text-align: center;
+            margin-top: 8px;
+        }
+
     </style>
 </head>
 
@@ -290,8 +310,12 @@
         
         </div>
 
-        <figure id="Location16"></figure>
-            
+        <!-- CC9: wrapper centres the side-by-side charts and the slider on the page -->
+        <div id="cc9Wrap">
+            <figure id="Location16"></figure>
+            <div id="slider"></div>
+        </div>
+
         </div>
 
          </section>
