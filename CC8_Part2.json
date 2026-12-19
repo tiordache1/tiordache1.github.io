@@ -1,0 +1,314 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "title": {
+    "text": "A Nationalist's Guide to Pint Inflation in London Pubs",
+    "subtitle": "Evolution in Median Pint Price in London Pubs, from 2017 to 2026, by Beer Brand Country of Origin",
+    "anchor": "start",
+    "fontSize": 16,
+    "subtitleFontSize": 12,
+    "subtitleColor": "#555555",
+    "offset": 12
+  },
+  "vconcat": [
+    {
+      "width": 560,
+      "height": 340,
+      "data": {
+        "url": "https://raw.githubusercontent.com/tiordache1/tiordache1.github.io/refs/heads/main/CC8_Chart2_Data.csv",
+        "format": {
+          "type": "csv"
+        }
+      },
+      "transform": [
+        {
+          "calculate": "toNumber(isValid(datum.Year) ? datum.Year : datum['﻿Year'])",
+          "as": "year"
+        },
+        {
+          "fold": [
+            "Ireland",
+            "Spain",
+            "Germany",
+            "Sweden",
+            "Mexico",
+            "Italy",
+            "Netherlands",
+            "UK",
+            "America",
+            "Belgium"
+          ],
+          "as": [
+            "country",
+            "index_raw"
+          ]
+        },
+        {
+          "calculate": "toNumber(datum.index_raw)",
+          "as": "index"
+        }
+      ],
+      "encoding": {
+        "x": {
+          "field": "year",
+          "type": "quantitative",
+          "title": null,
+          "scale": {
+            "domain": [
+              2017,
+              2026
+            ]
+          },
+          "axis": {
+            "format": "d",
+            "values": [
+              2017,
+              2018,
+              2019,
+              2020,
+              2021,
+              2022,
+              2023,
+              2024,
+              2025,
+              2026
+            ],
+            "grid": false,
+            "labelAngle": 0
+          }
+        },
+        "y": {
+          "field": "index",
+          "type": "quantitative",
+          "title": "Median Pint Price Index (2017 = 1)",
+          "scale": {
+            "domain": [
+              0.9,
+              1.8
+            ]
+          },
+          "axis": {
+            "grid": false,
+            "titlePadding": 16,
+            "format": ".1f"
+          }
+        },
+        "color": {
+          "field": "country",
+          "type": "nominal",
+          "title": "Country",
+          "scale": {
+            "domain": [
+              "Ireland",
+              "Spain",
+              "Germany",
+              "Sweden",
+              "Mexico",
+              "Italy",
+              "Netherlands",
+              "UK",
+              "America",
+              "Belgium"
+            ],
+            "range": [
+              "#1f5fa8",
+              "#e8702a",
+              "#0b9e7a",
+              "#d9a400",
+              "#e05a9b",
+              "#2e8b2e",
+              "#6a4ce2",
+              "#8b0a1f",
+              "#7a7a7a",
+              "#8c564b"
+            ]
+          },
+          "legend": {
+            "orient": "right",
+            "symbolType": "stroke",
+            "symbolStrokeWidth": 3
+          }
+        },
+        "opacity": {
+          "condition": [
+            {
+              "test": "length(data('hover_store')) && !vlSelectionTest('hover_store', datum)",
+              "value": 0.3
+            },
+            {
+              "param": "pick",
+              "value": 1
+            }
+          ],
+          "value": 0.12
+        }
+      },
+      "layer": [
+        {
+          "data": {
+            "values": [
+              {
+                "y": 1
+              }
+            ]
+          },
+          "mark": {
+            "type": "rule",
+            "strokeDash": [
+              6,
+              4
+            ],
+            "color": "#999999",
+            "strokeWidth": 1
+          },
+          "encoding": {
+            "y": {
+              "field": "y",
+              "type": "quantitative"
+            },
+            "x": null,
+            "color": null,
+            "opacity": null
+          }
+        },
+        {
+          "mark": {
+            "type": "line"
+          },
+          "params": [
+            {
+              "name": "pick",
+              "select": {
+                "type": "point",
+                "fields": [
+                  "country"
+                ]
+              },
+              "bind": "legend"
+            }
+          ],
+          "encoding": {
+            "strokeWidth": {
+              "condition": {
+                "param": "hover",
+                "empty": false,
+                "value": 4.5
+              },
+              "value": 2.2
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "line",
+            "strokeWidth": 14,
+            "strokeOpacity": 0.001,
+            "cursor": "pointer"
+          },
+          "params": [
+            {
+              "name": "hover",
+              "select": {
+                "type": "point",
+                "fields": [
+                  "country"
+                ],
+                "on": "pointerover",
+                "clear": "pointerout"
+              }
+            }
+          ],
+          "encoding": {
+            "opacity": {
+              "value": 1
+            },
+            "tooltip": [
+              {
+                "field": "country",
+                "title": "Country"
+              }
+            ]
+          }
+        },
+        {
+          "mark": {
+            "type": "point",
+            "filled": true,
+            "size": 28
+          },
+          "encoding": {
+            "tooltip": [
+              {
+                "field": "country",
+                "title": "Country"
+              },
+              {
+                "field": "year",
+                "title": "Year",
+                "format": "d"
+              },
+              {
+                "field": "index",
+                "title": "Index (2017 = 1)",
+                "format": ".2f"
+              }
+            ],
+            "size": {
+              "condition": {
+                "param": "hover",
+                "empty": false,
+                "value": 60
+              },
+              "value": 28
+            }
+          }
+        }
+      ]
+    },
+    {
+      "width": 560,
+      "height": 14,
+      "data": {
+        "values": [
+          {}
+        ]
+      },
+      "layer": [
+        {
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "baseline": "middle",
+            "fontSize": 11,
+            "color": "#555555",
+            "x": 0,
+            "y": 7,
+            "text": "Data Source:"
+          }
+        },
+        {
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "baseline": "middle",
+            "fontSize": 11,
+            "color": "#1a5fb4",
+            "x": 68,
+            "y": 7,
+            "text": "LSE PP434 Course Github",
+            "href": "https://github.com/jhellingsdata/LSE-PP434/blob/main/weeks/week08/data/menu_beer_cider.parquet",
+            "cursor": "pointer",
+            "tooltip": "https://github.com/jhellingsdata/LSE-PP434/blob/main/weeks/week08/data/menu_beer_cider.parquet"
+          }
+        }
+      ]
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "concat": {
+      "spacing": 8
+    }
+  }
+}
