@@ -252,7 +252,6 @@
          </section>
 
                  <section>
-                     <!-- For CC8 (portfolio) Task -- Big Data -->
             <div class="wrap">
                 <h2>CC8: Big Data </h2>
                 <p class="rubric">I thought it would be interesting to use AutoCPI data on UK restaurant prices to look at pint inflation in London pubs. Specifically, I was curious to see if drink brands from different countries experienced price inflation differently.</p>
@@ -275,6 +274,26 @@
         </div>
 
             
+         </section>
+
+                  </section>
+
+                 <section>
+            <div class="wrap">
+                <h2>CC9: Interactivity </h2>
+                <p class="rubric">For my exploration of interactive charts, I thought I'd do something similar to my project on the Canadian housing market, and explore the link between labour productivity and home prices.</p>
+                <p class="rubric">A common talking point these days is that rising real estate prices crowd out investment in small businesses and the like, since when the housing market is enjoying enormous appreciation, simply speculating on property is a far better way to make money than taking the risk to open a business.</p>
+                <p class="rubric">In other words, all our potential entrpreneurs are becoming landlords insteads, and productive economic activity is being replaced with unproductive activity. Hence, rising real estate prices go hand in hand with sluggish productivity figures.</p>
+                <p class="rubric">See below for two side-by-side charts: one shows three measures of business labour productivity and the other is a measure of residential real estate prices. Both are indexed to equal 100 in 1997, and a slider at the bottom allows users to dynamically explore how they evolved in parallel.</p>
+                <p class="rubric">As we can see, real estate prices more than doubled since the late 1990s (at their peak, they more than tripled). Meanwhile, no measure of labour productivity came anywhere close to that sort of increase.</p>
+            </div> 
+        
+        </div>
+
+        <figure id="Location16"></figure>
+            
+        </div>
+
          </section>
 
     <script>
@@ -320,6 +339,9 @@
 
         let figure_15_spec = "CC8_Part2.json"; 
         vegaEmbed('#Location15', figure_15_spec)
+
+        let figure_16_spec = "CC9_Charts.json"; 
+        vegaEmbed('#Location16', figure_16_spec)
 
          //A TEMPLATE CHART FOR CC6 DASHBOARD: everything is the same for every chart, except the data link and title (left empty)
         let templateSpec = {
