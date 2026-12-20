@@ -57,7 +57,7 @@
     <!-- For CC1 (portfolio) -->
     <section>
         <div class="chart-description">
-            <h2>CC1: A basic chart</h2>
+            <h2>CC1: A Basic Chart</h2>
             <p> 
                 This is a chart I've lifted from https://rdeconomist.github.io/library.
             </p>
@@ -68,7 +68,7 @@
     
     <section>
         <div class="chart-description">
-            <h2>CC1: A second basic chart</h2>
+            <h2>CC1: A Second Basic Chart</h2>
             <p> 
                 Another chart lifted from https://rdeconomist.github.io/library.
             </p>
@@ -80,7 +80,7 @@
     <!-- For CC2 (portfolio) -- created two charts from Economics Observatory Data Hub, making sections for them here -->
     <section>
         <div class="chart-description">
-            <h2>CC2: A chart created using the Economics Observatory Data Hub</h2>
+            <h2>CC2: A Chart Created Using the Economics Observatory Data Hub</h2>
             <p> 
                 This is a chart of the Canadian inflation rate, created using the Economics Observatory Data Hub.
             </p>
@@ -92,7 +92,7 @@
 
     <section>
         <div class="chart-description">
-            <h2>CC2: A second chart created using the Economics Observatory Data Hub</h2>
+            <h2>CC2: A Second Chart Created Using the Economics Observatory Data Hub</h2>
             <p> 
                 This is a chart of Canadian nuclear power output, also created using the Economics Observatory Data Hub.
             </p>
@@ -215,7 +215,7 @@
         <!-- For CC6 (portfolio) Task -- building a dashboard using loops (Stats on UK-devolved regions) -->
         <section>
             <div class="wrap">
-                <h2>CC6: Building a dashboard of six charts, with one loop </h2>
+                <h2>CC6: Building a Dashboard of Six Charts, with One Loop </h2>
                 <p class="rubric">Data was batch downloaded via a loop from the UK Data Atlas.</p>
                 <p class="rubric">These charts show nominal GDP (in millions of pounds) from 2000 to 2023 for various UK-devolved regions.</p>
                 <p> 
@@ -271,7 +271,7 @@
             
          </section>
 
-                 <section>
+                 <section>                  <!-- For CC8 (portfolio) Task -- Big Data -->
             <div class="wrap">
                 <h2>CC8: Big Data </h2>
                 <p class="rubric">I thought it would be interesting to use AutoCPI data on UK restaurant prices to look at pint inflation in London pubs. Specifically, I was curious to see if drink brands from different countries experienced price inflation differently.</p>
@@ -300,7 +300,7 @@
 
                  <section>
             <div class="wrap">
-                <h2>CC9: Interactivity </h2>
+                <h2>CC9: Interactivity </h2>                  <!-- For CC9 (portfolio) Task -- Interactive Charts -->
                 <p class="rubric">For my exploration of interactive charts, I thought I'd do something similar to my project on the Canadian housing market, and explore the link between labour productivity and home prices.</p>
                 <p class="rubric">A common talking point these days is that rising real estate prices crowd out investment in small businesses and the like, since when the housing market is enjoying enormous appreciation, simply speculating on property is a far better way to make money than taking the risk to open a business.</p>
                 <p class="rubric">In other words, all our potential entrpreneurs are becoming landlords insteads, and productive economic activity is being replaced with unproductive activity. Hence, rising real estate prices go hand in hand with sluggish productivity figures.</p>
@@ -309,8 +309,6 @@
             </div> 
         
         </div>
-
-        <!-- CC9: wrapper centres the side-by-side charts and the slider on the page -->
         <div id="cc9Wrap">
             <figure id="Location16"></figure>
             <div id="slider"></div>
@@ -319,6 +317,39 @@
         </div>
 
          </section>
+
+        <!-- For CC10 (portfolio) Task -- Advanced Analysis and Machine Learning -->
+        <section>
+        <div class="chart-description">
+            <h2>CC10: Advanced Analysis and Machine Learning </h2>
+
+            <p> 
+               <a href="https://colab.research.google.com/drive/1_bEd4BKM1EVPFQ_qG9I616LTPvtP_6kL" target="_blank" rel="noopener noreferrer">
+                  Link to Google Collab notebook
+                </a>
+            </p>
+
+            <p> 
+                I wanted to see how effective different models were at predicting London House prices. I started by visualizing: a scatterplot of monthly rents vs. sale prices, with a univariate OLS model fitted to the data.
+            </p>
+
+        </div>
+
+        <figure id="Location17"></figure>
+            
+        </div>
+
+            <p> 
+                I figured that more advanced models would have lower errors. This is true for multivariate OLS, but more sophisticated tools (Ridge, Lasso) didn't enjoy errors that were much smaller. This is likely because, with only 10 inputs and ~700 observations, overfitting isn't much of a problem, so the penalty settles near zero.
+            </p>
+
+        </div>
+
+        <figure id="Location18"></figure>
+            
+        </div>
+
+     </section>
 
     <script>
 
@@ -366,6 +397,12 @@
 
         let figure_16_spec = "CC9_Charts.json"; 
         vegaEmbed('#Location16', figure_16_spec)
+
+        let figure_17_spec = "CC10_Chart1.json"; 
+        vegaEmbed('#Location17', figure_17_spec)
+
+        let figure_18_spec = "CC10_Chart2.json"; 
+        vegaEmbed('#Location18', figure_18_spec)
 
          //A TEMPLATE CHART FOR CC6 DASHBOARD: everything is the same for every chart, except the data link and title (left empty)
         let templateSpec = {
