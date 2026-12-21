@@ -54,12 +54,28 @@
         a:hover { text-decoration-thickness: 2px; }
         :focus-visible { outline: 3px solid #2f9e78; outline-offset: 3px; }
 
-        /* ---------- HEADER ---------- */
+        /* ---------- SITE HEADER: name at left, links at right (same on every page) ---------- */
+        .topbar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 6px 32px;
+            padding: 26px 0 22px;
+        }
+
+        .topbar a { color: var(--ink); text-decoration: none; }
+        .topbar .name { font-size: 1.2rem; font-weight: 700; }
+        .topbar nav { display: flex; flex-wrap: wrap; gap: 4px 26px; }
+        .topbar nav a { padding-bottom: 2px; border-bottom: 2px solid transparent; font-weight: 600; font-size: 0.975rem; }
+        .topbar a:hover { color: var(--green); }
+        .topbar nav a:hover, .topbar nav a[aria-current] { border-bottom-color: var(--green); color: var(--green); }
+
+        /* ---------- GREEN BOX ---------- */
         /* the green box, the tracker bar, the challenges and the footer all share this width */
-        .site-header, .tracker, main, .footer { width: min(1120px, 100% - 80px); margin: 0 auto; }
+        .topbar, .site-header, .tracker, main, .footer { width: min(1120px, 100% - 80px); margin: 0 auto; }
 
         .site-header {
-            margin-top: 40px;
             background: var(--green-dark);
             border-radius: 10px;
             color: #ffffff;
@@ -67,10 +83,11 @@
 
         .site-header .inner {
             padding: 52px 40px 48px;
+            text-align: center;
         }
 
         .site-header h1 {
-            margin: 0;
+            margin: 0 0 24px;
             font-family: var(--serif);
             font-weight: 600;
             font-size: clamp(2.5rem, 6vw, 4rem);
@@ -78,16 +95,7 @@
             letter-spacing: -0.02em;
         }
 
-        .byline {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 4px 24px;
-            margin: 16px 0 32px;
-            font-weight: 600;
-        }
-
-        .byline a { color: #a9dcc6; }
-        .intro { max-width: 68ch; margin: 0 0 12px; color: #dbe8e2; }
+        .intro { max-width: 68ch; margin: 0 auto 12px; color: #dbe8e2; }
         .intro:last-child { margin-bottom: 0; }
 
         /* ---------- TRACKER BAR ---------- */
@@ -350,8 +358,9 @@
         }
 
         @media (max-width: 640px) {
-            .site-header, .tracker, main, .footer { width: calc(100% - 24px); }
-            .site-header { margin-top: 12px; }
+            .topbar, .site-header, .tracker, main, .footer { width: calc(100% - 24px); }
+            .topbar { padding: 16px 0 14px; }
+            .topbar nav { gap: 4px 18px; }
             .site-header .inner { padding: 36px 20px 32px; }
             .tracker { margin-top: 12px; }
             main { padding: 20px 0 36px; }
@@ -376,14 +385,21 @@
 
 <body>
 
+    <!-- SITE HEADER: same on every page. aria-current="page" underlines the link for the page you're on -->
+    <header class="topbar">
+        <a class="name" href="index.html">Theo Iordache</a>
+        <nav aria-label="Main">
+            <a href="index.html">Home</a>
+            <a href="UnderConstruction.html">About</a>
+            <a href="UnderConstruction.html">CV</a>
+            <a href="https://www.linkedin.com/in/theo-iordache-425997179/">LinkedIn</a>
+            <a href="https://www.github.com/tiordache1/tiordache1.github.io">GitHub</a>
+        </nav>
+    </header>
+
     <header class="site-header">
         <div class="inner">
             <h1>PP434 Portfolio</h1>
-            <p class="byline">
-                <span>Theo Iordache</span>
-                <a href="https://www.linkedin.com/in/theo-iordache-425997179/">LinkedIn</a>
-                <a href="https://www.github.com/tiordache1/tiordache1.github.io">GitHub</a>
-            </p>
             <p class="intro">
                 Welcome to my portfolio of coding challenges for PP434: Automated Data Visualization for Policymaking.
             </p>
