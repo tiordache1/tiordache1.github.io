@@ -15,8 +15,6 @@
             display: flex;
         }
 
-        /* CC9: the charts are wider than the 800px page column, so break out of it
-           and centre the charts + slider on the page itself */
         #cc9Wrap {
             width: max-content;
             position: relative;
@@ -24,16 +22,132 @@
             transform: translateX(-50%);
         }
 
-        /* CC9: vega-embed adds 38px of right padding for the "..." menu button;
-           matching it on the left keeps the charts themselves dead centre */
         #Location16.has-actions {
             padding-left: 38px;
         }
 
-        /* CC9: centre the "End year" slider under the charts */
         #slider {
             text-align: center;
             margin-top: 8px;
+            position: relative;   /* lets the year bubble sit above the slider */
+        }
+
+        /* CC9 slider: "End Year" on its own line above, 1997 | slider | 2025 below */
+        #slider .vega-bind label {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            column-gap: 10px;
+            width: 100%;
+            color: #555555;
+            font-size: 13px;
+        }
+
+        #slider .vega-bind-name {
+            flex-basis: 100%;
+            text-align: center;
+            font-weight: bold;
+            color: #555555;
+            font-size: 15px;
+            margin-bottom: 8px;
+        }
+
+        #slider .vega-bind label::before { content: "1997"; order: 1; }
+        #slider .vega-bind label::after  { content: "2025"; order: 3; }
+
+        /* hide the built-in number that changes as the slider moves */
+        #slider input[type="range"] + span { display: none; }
+
+        /* the slider itself: nearly two-thirds wide, plain white track, no blue fill */
+        #slider input[type="range"] {
+            order: 2;
+            -webkit-appearance: none;
+            appearance: none;
+            width: 60%;
+            height: 6px;
+            margin: 0;
+            background: #ffffff;
+            border: 1px solid #bbbbbb;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+
+        #slider input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 1px solid #888888;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+        }
+
+        #slider input[type="range"]::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 1px solid #888888;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+        }
+
+        #slider input[type="range"]::-moz-range-track    { background: transparent; }
+        #slider input[type="range"]::-moz-range-progress { background: transparent; }
+
+        /* the year bubble shown above the dot while it is held down */
+        #yearTip {
+            display: none;
+            position: absolute;
+            transform: translate(-50%, -100%);
+            background: #333333;
+            color: #ffffff;
+            font-size: 12px;
+            padding: 3px 7px;
+            border-radius: 4px;
+            white-space: nowrap;
+            pointer-events: none;
+        }
+
+        #yearTip::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            margin-left: -4px;
+            border: 4px solid transparent;
+            border-top-color: #333333;
+        }
+
+        .subtitle {
+    margin-top: -0.6em;   /* pulls it up closer to the heading */
+    font-size: 1.5em;
+    font-style: italic;
+    color: #555555;
+        }       
+
+        .image-with-caption {
+    margin: 1em 0;
+        }
+
+        .image-with-caption img {
+            display: block;
+        }
+
+        .image-with-caption figcaption {
+            margin-top: 6px;
+            font-size: 0.85em;
+            color: #6b6b6b;
+        }
+
+        .image-with-caption figcaption a {
+            color: #6b6b6b;
+            text-decoration: underline;
+        }
+
+        .image-with-caption figcaption a:hover {
+            color: #333333;
         }
 
     </style>
@@ -43,7 +157,7 @@
 
     <h1 class="big" style="margin-bottom: 0px;"> 
 
-        Theo Iordache
+        PP434 Portfolio
     </h1>
     <p style="margin-top: 0px; color: darkblue">
 
@@ -51,83 +165,72 @@
             href="https://www.github.com/tiordache1/tiordache1.github.io">GitHub</a>
     </p>
     <h3 class="small"> 
-        This page acts as my portfolio. I add to it week by week, and it will be evaulted in one shot at the end of the term. This can be considered a sort of "mirror" of my main website.  
+        Welcome to my portfolio of coding challenges for PP434: Automated Data Visualization for Policymaking.  
+    </h3>
+
+    <h3 class="small"> 
+        Below are ten coding challenges covering a variety of topics in data visualization and data science. Languages used include HTML, Javascript, Python, and Vega-Lite.
     </h3>
 
     <!-- For CC1 (portfolio) -->
     <section>
         <div class="chart-description">
-            <h2>CC1: A Basic Chart</h2>
+            <h2>Coding Challenge 1: Hosting Basic Charts</h2>
             <p> 
-                This is a chart I've lifted from https://rdeconomist.github.io/library.
+                Below are two charts originally from <a href="https://rdeconomist.github.io/library" target="_blank" rel="noopener noreferrer"> https://rdeconomist.github.io/library</a>, which I've hosted here on my website.
             </p>
-        </div>
+        <div id="chartGrid">
         <figure id="Location1"></figure> 
-
-    </section>
-    
-    <section>
-        <div class="chart-description">
-            <h2>CC1: A Second Basic Chart</h2>
-            <p> 
-                Another chart lifted from https://rdeconomist.github.io/library.
-            </p>
-        </div>
         <figure id="Location2"></figure>
+        </div>
 
     </section>
 
     <!-- For CC2 (portfolio) -- created two charts from Economics Observatory Data Hub, making sections for them here -->
     <section>
         <div class="chart-description">
-            <h2>CC2: A Chart Created Using the Economics Observatory Data Hub</h2>
+            <h2>Coding Challenge 2: Creating Visualizations</h2>
             <p> 
-                This is a chart of the Canadian inflation rate, created using the Economics Observatory Data Hub.
+                Here, I've created two simple line charts using the <a href="https://www.economicsobservatory.com/create" target="_blank" rel="noopener noreferrer"> Economics Observatory Data Hub</a>. The first is of Canadian inflation, and the second is of the country's nuclear power output.
             </p>
         </div>
-
         <figure id="Location3"></figure> 
-
-    </section>
-
-    <section>
-        <div class="chart-description">
-            <h2>CC2: A Second Chart Created Using the Economics Observatory Data Hub</h2>
-            <p> 
-                This is a chart of Canadian nuclear power output, also created using the Economics Observatory Data Hub.
-            </p>
         </div>
 
+        </div>
         <figure id="Location4"></figure>
+        </div>
 
     </section>
     
     <!-- For CC3 (portfolio) -- created two charts on OAS in Canada -->
     <section>
         <div class="chart-description">
-            <h2>CC3: Old Age Security (OAS) Payments in Canada </h2>
+            <h2>Coding Challenge 3: Policy Debate</h2>
+            <p class="subtitle">Old Age Security (OAS) Payments in Canada</p>
             <p>
                 Old Age Security payments are the largest single item in Canada's budget. Many argue they should be reduced, and that the money should go elsewhere.
             </p>
         </div>
 
-        <div id="chartGrid">
-            <figure id="Location5"></figure>
-            <figure id="Location6"></figure>
+        </div>
+        <figure id="Location5"></figure> 
+        </div>
+
+        </div>
+        <figure id="Location6"></figure>
         </div>
 
             <p> 
                 The above charts call into question whether these payments are needed. OAS has been increasing, yet seniors are significantly wealthier than non-seniors.
-
-                (Data is sourced from Statistics Canada and open.canada.ca)
             </p>
 
     </section>
 
-        <!-- For CC4 (portfolio) -- fixing a bad pie chart -->
-        <section>
+<!-- For CC4 (portfolio) -- fixing a bad pie chart -->
+<section>
     <div class="chart-description">
-        <h2>CC4: Re-creating and Improving Another Chart</h2>
+        <h2>Coding Challenge 4: Re-creating & Improving Another Chart</h2>
         <p>
             Week 4's portfolio task involved taking a bad chart
             from elsewhere and updating/fixing it. The below image
@@ -137,25 +240,36 @@
         </p>
     </div>
 
-    <img src="CC4_Example.png"
-         alt="Original CBC pie chart"
-         style="max-width: 100%; height: auto;">
+    <figure class="image-with-caption">
+        <img src="Images/CC4_Example.png"
+             alt="Original CBC pie chart"
+             style="max-width: 100%; height: auto;">
+        <figcaption>
+            Source:
+            <a href="https://www.reddit.com/r/ontario/comments/11dcorq/this_blew_my_mindand_from_cbc_to_boot_the_chart/"
+               target="_blank" rel="noopener noreferrer">Reddit</a>
+        </figcaption>
+    </figure>
 
-            <p> 
-                See the original chart replicated below at left, and my new chart at right. I adjusted the data to accurately reflect the results, and changed the colours to be more intuitively indicative of people's feelings.
-            </p>
+    <p>
+        See the original chart replicated below at left, and my new chart at right. I adjusted the data to accurately reflect the results, and changed the colours to be more intuitively indicative of people's feelings.
+    </p>
 
-        <div id="chartGrid">
-            <figure id="Location8"></figure>
-            <figure id="Location9"></figure>
-        </div>
-            
-    </section>
+    <div id="chartGrid">
+        <figure id="Location8"></figure>
+        <figure id="Location9"></figure>
+    </div>
+</section>
 
-    <!-- For CC5 (portfolio) Task 1 -- adding a chart that uses a live link to an API -->
+    <!-- For CC5 (portfolio) Task 5 -- Accessing Data via APIs and Scraping -->
         <section>
         <div class="chart-description">
-            <h2>CC5 Task 1: Accessing Data via an API </h2>
+            <h2>Coding Challenge 5: Accessing Data </h2>
+            <p class="subtitle">Accessing Data via an API</p>
+
+            <p>
+        The below chart calls the World Bank's API to pull data on infant mortality for various countries.
+            </p>
         </div>
 
         <figure id="Location10"></figure>
@@ -188,20 +302,17 @@
             
     </section>
 
-        <!-- For CC5 (portfolio) Task 2 -- Making a chart with scraped data -->
-        <section>
-        <div class="chart-description">
-            <h2>CC5 Task 2: Scraping </h2>
+         <p class="subtitle">Accessing Data via Web Scraping</p>
+
+
 
             <p> 
-               <a href="https://colab.research.google.com/drive/1cuFgPSqeZxrXoHtiCtzYloqHxHcDUUi2" target="_blank" rel="noopener noreferrer">
-                  Link to Google Collab notebook
-                </a>
+                I scraped data from a City of Toronto housing report and created a chart showing the numbers of new entrants to the city's homeless shelters by year.
             </p>
 
             <p> 
-                I scraped data from a City of Toronto housing report (available <a href="https://web.archive.org/web/20240114132436/https://www.toronto.ca/wp-content/uploads/2023/03/96be-HousingSecretariatDataBookMar20230320small.pdf" target="_blank" rel="noopener noreferrer"> here</a>) 
-                and created a chart showing the numbers of new entrants to the city's homeless shelters by year
+                The data analysis was done in a Google Collab notebook <a href="https://colab.research.google.com/drive/1cuFgPSqeZxrXoHtiCtzYloqHxHcDUUi2" target="_blank" rel="noopener noreferrer"> available here.</a>
+                </a>
             </p>
 
         </div>
@@ -215,14 +326,15 @@
         <!-- For CC6 (portfolio) Task -- building a dashboard using loops (Stats on UK-devolved regions) -->
         <section>
             <div class="wrap">
-                <h2>CC6: Building a Dashboard of Six Charts, with One Loop </h2>
-                <p class="rubric">Data was batch downloaded via a loop from the UK Data Atlas.</p>
+                <h2>Coding Challenge 6: Building a UK Devolution Dashboard with Loops </h2>
+                <p class="rubric">This data was batch downloaded via a loop from the <a href="https://ukdataatlas.com/docs/v1" target="_blank" rel="noopener noreferrer">
+                  UK Data Atlas.
+                </a></p>
                 <p class="rubric">These charts show nominal GDP (in millions of pounds) from 2000 to 2023 for various UK-devolved regions.</p>
                 <p> 
-               <a href="https://colab.research.google.com/drive/1VJdLjz5WrC1tZVZmLDeSEzhggWjbd4zs" target="_blank" rel="noopener noreferrer">
-                  Link to Google Collab notebook
+                The data analysis was done in a Google Collab notebook <a href="https://colab.research.google.com/drive/1VJdLjz5WrC1tZVZmLDeSEzhggWjbd4zs" target="_blank" rel="noopener noreferrer"> available here.</a>
                 </a>
-                </p>
+            </p>
                 <p id="message"></p>
             </div>
         
@@ -241,7 +353,8 @@
                  <!-- For CC7 (portfolio) Task -- Base maps and choropleths -->
         <section>
             <div class="wrap">
-                <h2>CC7 Task 1: Coordinate Map </h2>
+                <h2>Coding Challenge 7: Mapping </h2>
+                <p class="subtitle">Coordinates Map</p>
                 <p class="rubric">I've always been interested in housing markets (it's what my project is on) so I thought it appropriate to have my first mapping task be about housing in some way.</p>
                 <p class="rubric">Homes tend to be most expensive in major cities, so I thought it'd be useful to first put together a coordinate map of England's built-up areas of over 100,000 people.</p>
             </div> 
@@ -251,13 +364,7 @@
         <figure id="Location12"></figure>
             
         </div>
-
-            
-         </section>
-
-                 <section>
-            <div class="wrap">
-                <h2>CC7 Task 2: Choropleth </h2>
+                <p class="subtitle">Choropleth</p>
                 <p class="rubric">Zooming into one of England's MSA's to have a look at median home prices is always informative.</p>
                 <p class="rubric">London tends to get all the love when it comes to analyses like these, so I though to have a look at Greater Manchester instead. It seems the expensive dwellings are concentrated in the south.</p>
             </div> 
@@ -273,7 +380,7 @@
 
                  <section>                  <!-- For CC8 (portfolio) Task -- Big Data -->
             <div class="wrap">
-                <h2>CC8: Big Data </h2>
+                <h2>Coding Challenge 8: Big Data </h2>
                 <p class="rubric">I thought it would be interesting to use AutoCPI data on UK restaurant prices to look at pint inflation in London pubs. Specifically, I was curious to see if drink brands from different countries experienced price inflation differently.</p>
                 <p class="rubric">Using Claude, I was able to pull country-of-origin data for just over two thirds of the observations from London pubs. I manually spot-checked a few dozen of the AI's country assignments at random to ensure accuracy.</p>
                 <p class="rubric">The ten countries included in the below two visualizations represent just under 90% of all observations for which country data was retrievable.</p>
@@ -300,10 +407,10 @@
 
                  <section>
             <div class="wrap">
-                <h2>CC9: Interactivity </h2>                  <!-- For CC9 (portfolio) Task -- Interactive Charts -->
+                <h2>Coding Challenge 9: Interactivity </h2>                  <!-- For CC9 (portfolio) Task -- Interactive Charts -->
                 <p class="rubric">For my exploration of interactive charts, I thought I'd do something similar to my project on the Canadian housing market, and explore the link between labour productivity and home prices.</p>
                 <p class="rubric">A common talking point these days is that rising real estate prices crowd out investment in small businesses and the like, since when the housing market is enjoying enormous appreciation, simply speculating on property is a far better way to make money than taking the risk to open a business.</p>
-                <p class="rubric">In other words, all our potential entrpreneurs are becoming landlords insteads, and productive economic activity is being replaced with unproductive activity. Hence, rising real estate prices go hand in hand with sluggish productivity figures.</p>
+                <p class="rubric">In other words, all our potential entrpreneurs are becoming landlords instead, and productive economic activity is being replaced with unproductive activity. Hence, rising real estate prices go hand in hand with sluggish productivity figures.</p>
                 <p class="rubric">See below for two side-by-side charts: one shows three measures of business labour productivity and the other is a measure of residential real estate prices. Both are indexed to equal 100 in 1997, and a slider at the bottom allows users to dynamically explore how they evolved in parallel.</p>
                 <p class="rubric">As we can see, real estate prices more than doubled since the late 1990s (at their peak, they more than tripled). Meanwhile, no measure of labour productivity came anywhere close to that sort of increase.</p>
             </div> 
@@ -321,13 +428,7 @@
         <!-- For CC10 (portfolio) Task -- Advanced Analysis and Machine Learning -->
         <section>
         <div class="chart-description">
-            <h2>CC10: Advanced Analysis and Machine Learning </h2>
-
-            <p> 
-               <a href="https://colab.research.google.com/drive/1_bEd4BKM1EVPFQ_qG9I616LTPvtP_6kL" target="_blank" rel="noopener noreferrer">
-                  Link to Google Collab notebook
-                </a>
-            </p>
+            <h2>Coding Challenge 10: Advanced Analysis and Machine Learning </h2>
 
             <p> 
                 I wanted to see how effective different models were at predicting London House prices. I started by visualizing: a scatterplot of monthly rents vs. sale prices, with a univariate OLS model fitted to the data.
@@ -343,6 +444,12 @@
                 I figured that more advanced models would have lower errors. This is true for multivariate OLS, but more sophisticated tools (Ridge, Lasso) didn't enjoy errors that were much smaller. This is likely because, with only 10 inputs and ~700 observations, overfitting isn't much of a problem, so the penalty settles near zero.
             </p>
 
+            <p> 
+                The data analysis generating both of these charts is done in a Google Collab notebook <a href="https://colab.research.google.com/drive/1_bEd4BKM1EVPFQ_qG9I616LTPvtP_6kL" target="_blank" rel="noopener noreferrer">
+                  available here.
+                </a>
+            </p>
+
         </div>
 
         <figure id="Location18"></figure>
@@ -353,61 +460,91 @@
 
     <script>
 
-        let figure_1_spec = "chartLine0.json"; 
+        let figure_1_spec = "JSON Visualizations/chartLine0.json"; 
         vegaEmbed('#Location1', figure_1_spec)
         
-        let figure_2_spec = "chartLine1.json"; 
+        let figure_2_spec = "JSON Visualizations/chartLine1.json"; 
         vegaEmbed('#Location2', figure_2_spec) 
 
-        let figure_3_spec = "Can_Inf_TI_CC2.json"; 
+        let figure_3_spec = "JSON Visualizations/Can_Inf_TI_CC2.json"; 
         vegaEmbed('#Location3', figure_3_spec)
         
-        let figure_4_spec = "Can_Nuke_TI_CC2.json";
+        let figure_4_spec = "JSON Visualizations/Can_Nuke_TI_CC2.json";
         vegaEmbed('#Location4', figure_4_spec)
 
-        let figure_5_spec = "NetOASPaymentsChart.json";
+        let figure_5_spec = "JSON Visualizations/NetOASPaymentsChart.json";
         vegaEmbed('#Location5', figure_5_spec)
 
-        let figure_6_spec = "SeniorvsNon_MedianNetWorth.json";
+        let figure_6_spec = "JSON Visualizations/SeniorvsNon_MedianNetWorth.json";
         vegaEmbed('#Location6', figure_6_spec)
 
-        let figure_8_spec = "BadPieChart.json"; 
+        let figure_8_spec = "JSON Visualizations/BadPieChart.json"; 
         vegaEmbed('#Location8', figure_8_spec) 
 
-        let figure_9_spec = "GoodPieChart.json"; 
+        let figure_9_spec = "JSON Visualizations/GoodPieChart.json"; 
         vegaEmbed('#Location9', figure_9_spec)
 
-        let figure_10_spec = "CC5_1_Chart.json"; 
+        let figure_10_spec = "JSON Visualizations/CC5_1_Chart.json"; 
         vegaEmbed('#Location10', figure_10_spec) 
 
-        let figure_11_spec = "CC5_Chart2.json"; 
+        let figure_11_spec = "JSON Visualizations/CC5_Chart2.json"; 
         vegaEmbed('#Location11', figure_11_spec)
 
-        let figure_12_spec = "CC7_Part1.json"; 
+        let figure_12_spec = "JSON Visualizations/CC7_Part1.json"; 
         vegaEmbed('#Location12', figure_12_spec)
 
-        let figure_13_spec = "CC7_Part2.json"; 
+        let figure_13_spec = "JSON Visualizations/CC7_Part2.json"; 
         vegaEmbed('#Location13', figure_13_spec)
 
-        let figure_14_spec = "CC8_Part1.json"; 
+        let figure_14_spec = "JSON Visualizations/CC8_Part1.json"; 
         vegaEmbed('#Location14', figure_14_spec)
 
-        let figure_15_spec = "CC8_Part2.json"; 
+        let figure_15_spec = "JSON Visualizations/CC8_Part2.json"; 
         vegaEmbed('#Location15', figure_15_spec)
 
-        let figure_16_spec = "CC9_Charts.json"; 
-        vegaEmbed('#Location16', figure_16_spec)
+        let figure_16_spec = "JSON Visualizations/CC9_Charts.json"; 
+        vegaEmbed('#Location16', figure_16_spec).then(function () {
+            // Year bubble above the slider dot, shown only while the dot is held down
+            let holder = document.getElementById('slider');
+            let slider = holder.querySelector('input[type="range"]');
+            if (!slider) return;
 
-        let figure_17_spec = "CC10_Chart1.json"; 
+            let tip = document.createElement('div');
+            tip.id = 'yearTip';
+            holder.appendChild(tip);
+
+            let thumb = 18;   // must match the dot size in the CSS
+
+            function placeTip() {
+                let min = +slider.min, max = +slider.max, val = +slider.value;
+                let frac = (val - min) / (max - min);
+                let s = slider.getBoundingClientRect();
+                let h = holder.getBoundingClientRect();
+                tip.style.left = (s.left - h.left + thumb / 2 + frac * (s.width - thumb)) + 'px';
+                tip.style.top = (s.top - h.top - 10) + 'px';
+                tip.textContent = val;
+            }
+
+            slider.addEventListener('pointerdown', function () {
+                placeTip();
+                tip.style.display = 'block';
+            });
+            slider.addEventListener('input', placeTip);
+            window.addEventListener('pointerup', function () {
+                tip.style.display = 'none';
+            });
+        })
+
+        let figure_17_spec = "JSON Visualizations/CC10_Chart1.json"; 
         vegaEmbed('#Location17', figure_17_spec)
 
-        let figure_18_spec = "CC10_Chart2.json"; 
+        let figure_18_spec = "JSON Visualizations/CC10_Chart2.json"; 
         vegaEmbed('#Location18', figure_18_spec)
 
          //A TEMPLATE CHART FOR CC6 DASHBOARD: everything is the same for every chart, except the data link and title (left empty)
         let templateSpec = {
             "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
-            "title": {"text": "", "anchor": "start"},
+            "title": {"text": "", "subtitle": "Nominal GDP (Millions £), 2000-2023", "anchor": "start"},
             "view": {"stroke": "transparent"},
             "data": {
                 "url": "",                                   // filled in by the loop
@@ -429,7 +566,7 @@
         let seriesCodes = ["London", "North West", "Northern Ireland", "Scotland", "South East", "Wales"];
 
         // WHERE THE DATA FILES ARE
-        let baseUrl = "CC6 Data/";
+        let baseUrl = "Data/CC6 Data/";
 
         // A conditional: if the list is still empty, show a reminder on the page
         if (seriesCodes.length === 0) {
