@@ -16,7 +16,7 @@
         "min": 1997,
         "max": 2025,
         "step": 1,
-        "name": "End year: ",
+        "name": "End year",
         "element": "#slider"
       }
     }
