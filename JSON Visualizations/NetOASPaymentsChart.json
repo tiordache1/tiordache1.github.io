@@ -15,7 +15,7 @@
   "background": "#ffffff",
   "view": {"fill": "#ffffff", "strokeOpacity": 0},
   "data": {
-    "url": "https://raw.githubusercontent.com/tiordache1/tiordache1.github.io/refs/heads/main/NetOASPayments.csv"
+    "url": "https://raw.githubusercontent.com/tiordache1/tiordache1.github.io/refs/heads/main/Data/NetOASPayments.csv"
   },
   "layer": [
     {

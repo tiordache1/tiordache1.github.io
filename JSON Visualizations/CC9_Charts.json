@@ -2,7 +2,7 @@
   "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
   "description": "Canadian labour productivity and real residential property prices, 1997 average = 100, side by side on a shared fixed y-axis, with one slider setting the end year of both charts.",
   "data": {
-    "url": "https://raw.githubusercontent.com/tiordache1/tiordache1.github.io/refs/heads/main/canada_productivity_vs_house_prices_1997index.csv",
+    "url": "https://raw.githubusercontent.com/tiordache1/tiordache1.github.io/refs/heads/main/Data/canada_productivity_vs_house_prices_1997index.csv",
     "format": {"type": "csv"}
   },
   "params": [

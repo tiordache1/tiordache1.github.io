@@ -12,7 +12,7 @@
  "projection": {
   "type": "mercator"
  },
- "data": { "url": "https://raw.githubusercontent.com/tiordache1/tiordache1.github.io/refs/heads/main/england_cities_towns_100k.csv"},
+ "data": { "url": "https://raw.githubusercontent.com/tiordache1/tiordache1.github.io/refs/heads/main/Data/england_cities_towns_100k.csv"},
  "layer": [
   {
    "data": {

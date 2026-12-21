@@ -103,7 +103,7 @@
         }
       ],
       "data": {
-        "url": "https://raw.githubusercontent.com/tiordache1/tiordache1.github.io/refs/heads/main/CC8_Chart1_Data.csv",
+        "url": "https://raw.githubusercontent.com/tiordache1/tiordache1.github.io/refs/heads/main/Data/CC8_Chart1_Data.csv",
         "format": {
           "type": "csv"
         }
