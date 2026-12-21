@@ -1,6 +1,5 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
-
   "title": {
     "text": "New Entrants to Homeless Shelters",
     "subtitle": "Toronto, 2018-2022",
@@ -10,82 +9,81 @@
     "anchor": "start",
     "color": "black"
   },
-
   "data": {
     "url": "https://raw.githubusercontent.com/tiordache1/tiordache1.github.io/refs/heads/main/ShelterFlowData.csv"
   },
-
-  "transform": [
-    {
-      "calculate": "substring(datum.Year, 0, 4)",
-      "as": "YearOnly"
-    }
-  ],
-
   "height": 300,
   "width": 600,
-
-  "view": {
-    "stroke": null
-  },
-
-  "encoding": {
-    "x": {
-      "field": "YearOnly",
-      "type": "nominal",
-      "scale": {
-        "paddingInner": 0.5,
-        "paddingOuter": 0.25
-      },
-      "axis": {
-        "title": null,
-        "grid": false,
-        "ticks": false,
-        "labelAngle": 0
-      }
-    }
-  },
-
+  "view": {"stroke": null},
   "layer": [
     {
-      "mark": {
-        "type": "bar",
-        "color": "#063c7ab9",
-        "stroke": null
-      },
+      "transform": [{"calculate": "substring(datum.Year, 0, 4)", "as": "YearOnly"}],
       "encoding": {
-        "y": {
-          "field": "Newly Homeless",
-          "type": "quantitative",
-          "scale": {
-            "domain": [0, 20000]
+        "x": {
+          "field": "YearOnly",
+          "type": "nominal",
+          "scale": {"paddingInner": 0.5, "paddingOuter": 0.25},
+          "axis": {"title": null, "grid": false, "ticks": false, "labelAngle": 0}
+        }
+      },
+      "layer": [
+        {
+          "mark": {"type": "bar", "color": "#063c7ab9", "stroke": null},
+          "encoding": {
+            "y": {
+              "field": "Newly Homeless",
+              "type": "quantitative",
+              "scale": {"domain": [0, 20000]},
+              "axis": {"title": "", "grid": false, "tickCount": 5}
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "text",
+            "dy": -10,
+            "fontSize": 12,
+            "fontWeight": "bold",
+            "color": "black"
           },
-          "axis": {
-            "title": "",
-            "grid": false,
-            "tickCount": 5
+          "encoding": {
+            "y": {"field": "Newly Homeless", "type": "quantitative"},
+            "text": {
+              "field": "Newly Homeless",
+              "type": "quantitative",
+              "format": ",.0f"
+            }
           }
         }
+      ]
+    },
+    {
+      "data": {"values": [{}]},
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "middle",
+        "fontSize": 11,
+        "color": "#555555",
+        "x": 0,
+        "y": {"expr": "height + 34"},
+        "text": "Data Source:"
       }
     },
     {
+      "data": {"values": [{}]},
       "mark": {
         "type": "text",
-        "dy": -10,
-        "fontSize": 12,
-        "fontWeight": "bold",
-        "color": "black"
-      },
-      "encoding": {
-        "y": {
-          "field": "Newly Homeless",
-          "type": "quantitative"
-        },
-        "text": {
-          "field": "Newly Homeless",
-          "type": "quantitative",
-          "format": ",.0f"
-        }
+        "align": "left",
+        "baseline": "middle",
+        "fontSize": 11,
+        "color": "#1a5fb4",
+        "x": 68,
+        "y": {"expr": "height + 34"},
+        "text": "Internet Archive, City of Toronto Housing Data Book March 2023",
+        "href": "https://web.archive.org/web/20240114132436/https://www.toronto.ca/wp-content/uploads/2023/03/96be-HousingSecretariatDataBookMar20230320small.pdf",
+        "cursor": "pointer",
+        "tooltip": "https://web.archive.org/web/20240114132436/https://www.toronto.ca/wp-content/uploads/2023/03/96be-HousingSecretariatDataBookMar20230320small.pdf"
       }
     }
   ]

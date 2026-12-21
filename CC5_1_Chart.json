@@ -9,26 +9,53 @@
   },
   "width": 600,
   "height": 300,
-  "mark": {"type": "line", "color": "red"},
-  "encoding": {
-    "x": {
-      "field": "date",
-      "type": "temporal",
-      "axis": {"title": null}
-    },
-    "y": {
-      "field": "value",
-      "type": "quantitative",
-      "scale": {"domain": [0, 100]},
-      "axis": {
-        "title": "Infant Mortality Rate (per 1,000 live births)"
+  "layer": [
+    {
+      "mark": {"type": "line", "color": "red"},
+      "encoding": {
+        "x": {"field": "date", "type": "temporal", "axis": {"title": null}},
+        "y": {
+          "field": "value",
+          "type": "quantitative",
+          "scale": {"domain": [0, 100]},
+          "axis": {"title": "Infant Mortality Rate (per 1,000 live births)"}
+        },
+        "color": {
+          "field": "country.value",
+          "type": "nominal",
+          "legend": {"title": null},
+          "scale": {"scheme": "observable10"}
+        }
       }
     },
-    "color": {
-      "field": "country.value",
-      "type": "nominal",
-      "legend": {"title": null},
-      "scale": {"scheme": "observable10"}
+    {
+      "data": {"values": [{}]},
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "middle",
+        "fontSize": 11,
+        "color": "#555555",
+        "x": 0,
+        "y": {"expr": "height + 34"},
+        "text": "Data Source:"
+      }
+    },
+    {
+      "data": {"values": [{}]},
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "middle",
+        "fontSize": 11,
+        "color": "#1a5fb4",
+        "x": 68,
+        "y": {"expr": "height + 34"},
+        "text": "World Bank",
+        "href": "https://data.worldbank.org/indicator/SP.DYN.IMRT.IN",
+        "cursor": "pointer",
+        "tooltip": "https://data.worldbank.org/indicator/SP.DYN.IMRT.IN"
+      }
     }
-  }
+  ]
 }
