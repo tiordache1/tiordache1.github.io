@@ -2,34 +2,68 @@
   "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
   "data": {
     "url": "https://api.worldbank.org/v2/country/kor;jpn;chn/indicator/SP.DYN.IMRT.IN?format=json&per_page=1000&mrnev=1000",
-    "format": {"property": "[1]"}
+    "format": {
+      "property": "[1]"
+    }
   },
   "title": {
-    "text": "Infant Mortality (per 1,000 live births), Select East Asian Countries (1960-2024)"
+    "text": "Infant Mortality, Select East Asian Countries, 1960-2024",
+    "anchor": "start",
+    "subtitle": "Infant Mortality Rate (per 1,000 live births)",
+    "fontSize": 14,
+    "subtitleFontSize": 12,
+    "color": "#000000",
+    "subtitleColor": "#000000"
   },
   "width": 600,
   "height": 300,
   "layer": [
     {
-      "mark": {"type": "line", "color": "red"},
+      "mark": {
+        "type": "line",
+        "color": "red"
+      },
       "encoding": {
-        "x": {"field": "date", "type": "temporal", "axis": {"title": null}},
+        "x": {
+          "field": "date",
+          "type": "temporal",
+          "axis": {
+            "title": null,
+            "grid": false
+          }
+        },
         "y": {
           "field": "value",
           "type": "quantitative",
-          "scale": {"domain": [0, 100]},
-          "axis": {"title": "Infant Mortality Rate (per 1,000 live births)"}
+          "scale": {
+            "domain": [
+              0,
+              100
+            ]
+          },
+          "axis": {
+            "title": null,
+            "grid": false
+          }
         },
         "color": {
           "field": "country.value",
           "type": "nominal",
-          "legend": {"title": null},
-          "scale": {"scheme": "observable10"}
+          "legend": {
+            "title": null
+          },
+          "scale": {
+            "scheme": "observable10"
+          }
         }
       }
     },
     {
-      "data": {"values": [{}]},
+      "data": {
+        "values": [
+          {}
+        ]
+      },
       "mark": {
         "type": "text",
         "align": "left",
@@ -37,12 +71,18 @@
         "fontSize": 11,
         "color": "#555555",
         "x": 0,
-        "y": {"expr": "height + 34"},
+        "y": {
+          "expr": "height + 34"
+        },
         "text": "Data Source:"
       }
     },
     {
-      "data": {"values": [{}]},
+      "data": {
+        "values": [
+          {}
+        ]
+      },
       "mark": {
         "type": "text",
         "align": "left",
@@ -50,12 +90,17 @@
         "fontSize": 11,
         "color": "#1a5fb4",
         "x": 68,
-        "y": {"expr": "height + 34"},
+        "y": {
+          "expr": "height + 34"
+        },
         "text": "World Bank",
         "href": "https://data.worldbank.org/indicator/SP.DYN.IMRT.IN",
         "cursor": "pointer",
         "tooltip": "https://data.worldbank.org/indicator/SP.DYN.IMRT.IN"
       }
     }
-  ]
+  ],
+  "view": {
+    "stroke": null
+  }
 }

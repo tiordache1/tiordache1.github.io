@@ -1,8 +1,8 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
   "title": {
-    "text": "Unemployment level (16+)",
-    "subtitle": "United Kingdom (thousands) seasonally adjusted",
+    "text": "Unemployment Level (16+)",
+    "subtitle": "United Kingdom (thousands), Seasonally Adjusted",
     "subtitleFontStyle": "italic",
     "subtitleFontSize": 10,
     "anchor": "start",
@@ -12,20 +12,46 @@
     {
       "data": {
         "url": "https://api.economicsobservatory.com/gbr/unem",
-        "format": {"type": "json", "property": "raw.years"}
+        "format": {
+          "type": "json",
+          "property": "raw.years"
+        }
       },
       "width": 300,
       "height": 300,
-      "mark": {"type": "line", "color": "seagreen", "strokeWidth": 2, "opacity": 1},
+      "mark": {
+        "type": "line",
+        "color": "seagreen",
+        "strokeWidth": 2,
+        "opacity": 1
+      },
       "encoding": {
-        "x": {"field": "date", "type": "temporal", "title": null},
-        "y": {"field": "value", "type": "quantitative", "title": null}
+        "x": {
+          "field": "date",
+          "type": "temporal",
+          "title": null,
+          "axis": {
+            "grid": false
+          }
+        },
+        "y": {
+          "field": "value",
+          "type": "quantitative",
+          "title": null,
+          "axis": {
+            "grid": false
+          }
+        }
       }
     },
     {
       "width": 300,
       "height": 14,
-      "data": {"values": [{}]},
+      "data": {
+        "values": [
+          {}
+        ]
+      },
       "layer": [
         {
           "mark": {
@@ -58,7 +84,11 @@
     }
   ],
   "config": {
-    "view": {"stroke": null},
-    "concat": {"spacing": 8}
+    "view": {
+      "stroke": null
+    },
+    "concat": {
+      "spacing": 8
+    }
   }
 }
