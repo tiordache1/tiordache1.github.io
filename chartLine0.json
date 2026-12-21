@@ -1,17 +1,56 @@
-{"$schema": "https://vega.github.io/schema/vega-lite/v5.json",
-
-    "data": {
-       "url": "https://raw.githubusercontent.com/RDeconomist/RDeconomist.github.io/main/charts/library/ukProdOutPerWork.csv"},
-
-    "title": {"text": "UK Productivity 1960-2023"},
-
-    "width":300,
-    "height":300,
-
-    "mark":{"type": "line","color":"red"},
- 
-    "encoding": {
-      "x": {"field": "Year","type": "temporal"},
-      "y": {"field": "outputPerWorker","type": "quantitative"}
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {"text": "UK Productivity 1960-2023"},
+  "vconcat": [
+    {
+      "data": {
+        "url": "https://raw.githubusercontent.com/RDeconomist/RDeconomist.github.io/main/charts/library/ukProdOutPerWork.csv"
+      },
+      "width": 300,
+      "height": 300,
+      "mark": {"type": "line", "color": "red"},
+      "encoding": {
+        "x": {"field": "Year", "type": "temporal"},
+        "y": {"field": "outputPerWorker", "type": "quantitative"}
+      }
+    },
+    {
+      "width": 300,
+      "height": 14,
+      "data": {"values": [{}]},
+      "layer": [
+        {
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "baseline": "middle",
+            "fontSize": 11,
+            "color": "#555555",
+            "x": 0,
+            "y": 7,
+            "text": "Data Source:"
+          }
+        },
+        {
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "baseline": "middle",
+            "fontSize": 11,
+            "color": "#1a5fb4",
+            "x": 68,
+            "y": 7,
+            "text": "https://rdeconomist.github.io/library",
+            "href": "https://rdeconomist.github.io/library",
+            "cursor": "pointer",
+            "tooltip": "https://rdeconomist.github.io/library"
+          }
+        }
+      ]
     }
+  ],
+  "config": {
+    "view": {"stroke": null},
+    "concat": {"spacing": 8}
+  }
 }

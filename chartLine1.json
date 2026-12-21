@@ -1,38 +1,64 @@
 {
-    "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
-
-    "data": {
-       "url": "https://api.economicsobservatory.com/gbr/unem",
-       "format": {
-           "type":"json",
-           "property": "raw.years"}},
-
-
-    "title": {
-        "text": "Unemployment level (16+)",
-        "subtitle": "United Kingdom (thousands) seasonally adjusted",
-        "subtitleFontStyle":"italic",
-        "subtitleFontSize":10,
-        "anchor": "start",
-        "color": "black"},
-
-    "width":300,
-    "height":300,
-
-    "mark":{
-        "type": "line",
-        "color":"seagreen",
-        "strokeWidth":2,
-        "opacity":1},
- 
-    "encoding": {
-      "x": {
-          "field": "date",
-          "type": "temporal",
-          "title":null},
-      "y": {
-          "field": "value",
-          "type": "quantitative",
-          "title":null}
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Unemployment level (16+)",
+    "subtitle": "United Kingdom (thousands) seasonally adjusted",
+    "subtitleFontStyle": "italic",
+    "subtitleFontSize": 10,
+    "anchor": "start",
+    "color": "black"
+  },
+  "vconcat": [
+    {
+      "data": {
+        "url": "https://api.economicsobservatory.com/gbr/unem",
+        "format": {"type": "json", "property": "raw.years"}
+      },
+      "width": 300,
+      "height": 300,
+      "mark": {"type": "line", "color": "seagreen", "strokeWidth": 2, "opacity": 1},
+      "encoding": {
+        "x": {"field": "date", "type": "temporal", "title": null},
+        "y": {"field": "value", "type": "quantitative", "title": null}
+      }
+    },
+    {
+      "width": 300,
+      "height": 14,
+      "data": {"values": [{}]},
+      "layer": [
+        {
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "baseline": "middle",
+            "fontSize": 11,
+            "color": "#555555",
+            "x": 0,
+            "y": 7,
+            "text": "Data Source:"
+          }
+        },
+        {
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "baseline": "middle",
+            "fontSize": 11,
+            "color": "#1a5fb4",
+            "x": 68,
+            "y": 7,
+            "text": "https://rdeconomist.github.io/library",
+            "href": "https://rdeconomist.github.io/library",
+            "cursor": "pointer",
+            "tooltip": "https://rdeconomist.github.io/library"
+          }
+        }
+      ]
     }
+  ],
+  "config": {
+    "view": {"stroke": null},
+    "concat": {"spacing": 8}
+  }
 }
