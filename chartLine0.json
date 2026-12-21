@@ -10,7 +10,7 @@
       "height": 300,
       "mark": {"type": "line", "color": "red"},
       "encoding": {
-        "x": {"field": "Year", "type": "temporal"},
+        "x": {"field": "Year", "type": "temporal", "title": null},
         "y": {"field": "outputPerWorker", "type": "quantitative"}
       }
     },
@@ -49,8 +49,5 @@
       ]
     }
   ],
-  "config": {
-    "view": {"stroke": null},
-    "concat": {"spacing": 8}
-  }
+  "config": {"view": {"stroke": null}, "concat": {"spacing": 8}}
 }
