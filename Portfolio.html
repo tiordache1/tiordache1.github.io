@@ -55,12 +55,18 @@
         :focus-visible { outline: 3px solid #2f9e78; outline-offset: 3px; }
 
         /* ---------- HEADER ---------- */
-        .site-header { background: var(--green-dark); color: #ffffff; }
+        /* the green box, the tracker bar, the challenges and the footer all share this width */
+        .site-header, .tracker, main, .footer { width: min(1120px, 100% - 80px); margin: 0 auto; }
+
+        .site-header {
+            margin-top: 40px;
+            background: var(--green-dark);
+            border-radius: 10px;
+            color: #ffffff;
+        }
 
         .site-header .inner {
-            max-width: 1120px;
-            margin: 0 auto;
-            padding: 64px 40px 56px;
+            padding: 52px 40px 48px;
         }
 
         .site-header h1 {
@@ -89,18 +95,20 @@
             position: sticky;
             top: 0;
             z-index: 1500;
+            margin-top: 20px;
             background: #ffffff;
-            border-bottom: 1px solid var(--line);
+            border: 1px solid var(--line);
+            border-radius: 6px;
         }
 
         .tracker ol {
             position: relative;
             display: flex;
             justify-content: space-between;
-            max-width: 1240px;
             height: var(--bar);
-            margin: 0 auto;
-            padding: 0 16px;
+            margin: 0;
+            padding: 0;
+            border-radius: 5px;
             list-style: none;
             overflow-x: auto;
             scrollbar-width: none;
@@ -132,11 +140,7 @@
         .tracker a.current { border-bottom-color: var(--green); color: var(--green); }
 
         /* ---------- OUTER BOX: one per coding challenge ---------- */
-        main {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 56px 40px 72px;
-        }
+        main { padding: 36px 0 56px; }
 
         .challenge {
             margin-bottom: 56px;
@@ -319,6 +323,21 @@
             border-top-color: var(--ink);
         }
 
+        /* ---------- FOOTER: copyright at left, email at right ---------- */
+        .footer {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 4px 24px;
+            padding: 20px 0 36px;
+            border-top: 1px solid #b4c3bc;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .footer a { color: var(--green); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+        .footer a:hover { text-decoration-thickness: 2px; }
+
         /* ---------- SMALLER SCREENS ---------- */
         /* below this width the CC3 net worth title no longer fits side by side, so stack the two charts */
         @media (max-width: 1100px) {
@@ -331,8 +350,11 @@
         }
 
         @media (max-width: 640px) {
-            .site-header .inner { padding: 44px 20px 36px; }
-            main { padding: 28px 12px 40px; }
+            .site-header, .tracker, main, .footer { width: calc(100% - 24px); }
+            .site-header { margin-top: 12px; }
+            .site-header .inner { padding: 36px 20px 32px; }
+            .tracker { margin-top: 12px; }
+            main { padding: 20px 0 36px; }
             .challenge { margin-bottom: 28px; padding: 28px 16px 20px; }
             .panel { padding: 32px 12px 16px; }
             .panel .vega-embed summary { right: -6px; }
@@ -595,6 +617,11 @@
         </section>
 
     </main>
+
+    <footer class="footer">
+        <span>&copy; 2026 Theo Iordache</span>
+        <a href="mailto:theo.g.iordache@gmail.com">theo.g.iordache@gmail.com</a>
+    </footer>
 
     <script>
 
