@@ -1,50 +1,67 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
   "title": {
-    "text": "Nuclear Power",
+    "text": "Nuclear Power, Canada",
     "anchor": "start",
-    "subtitle": "Output, GWh, | IEA via ECO-API",
-    "fontSize": "14",
-    "subtitleFontSize": "12",
+    "subtitle": "Output, GWh",
+    "fontSize": 14,
+    "subtitleFontSize": 12,
     "color": "#000000",
     "subtitleColor": "#000000"
   },
-  "height": "250",
+  "height": 250,
   "width": "container",
+  "autosize": {"type": "fit", "contains": "padding"},
   "background": "#ffffff",
-  "view": {
-    "fill": "#ffffff",
-    "strokeOpacity": 0
-  },
+  "view": {"fill": "#ffffff", "strokeOpacity": 0},
   "data": {
     "url": "https://api.economicsobservatory.com/can/nGwh?vega",
-    "format": {
-      "type": "json"
-    }
+    "format": {"type": "json"}
   },
-  "mark": {
-    "type": "line",
-    "color": "#f4134d",
-    "strokeWidth": "2"
-  },
-  "encoding": {
-    "x": {
-      "field": "date",
-      "type": "temporal",
-      "axis": {
-        "title": "",
-        "titleColor": "#122B39",
-        "grid": false
+  "layer": [
+    {
+      "mark": {"type": "line", "color": "#f4134d", "strokeWidth": 2},
+      "encoding": {
+        "x": {
+          "field": "date",
+          "type": "temporal",
+          "axis": {"title": "", "titleColor": "#122B39", "grid": false}
+        },
+        "y": {
+          "field": "value",
+          "type": "quantitative",
+          "axis": {"title": "", "titleColor": "#122B39", "grid": false}
+        }
       }
     },
-    "y": {
-      "field": "value",
-      "type": "quantitative",
-      "axis": {
-        "title": "",
-        "titleColor": "#122B39",
-        "grid": false
+    {
+      "data": {"values": [{}]},
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "middle",
+        "fontSize": 11,
+        "color": "#555555",
+        "x": 0,
+        "y": {"expr": "height + 34"},
+        "text": "Data Source:"
+      }
+    },
+    {
+      "data": {"values": [{}]},
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "middle",
+        "fontSize": 11,
+        "color": "#1a5fb4",
+        "x": 68,
+        "y": {"expr": "height + 34"},
+        "text": "IEA through ECO API",
+        "href": "https://www.economicsobservatory.com/create",
+        "cursor": "pointer",
+        "tooltip": "https://www.economicsobservatory.com/create"
       }
     }
-  }
+  ]
 }
