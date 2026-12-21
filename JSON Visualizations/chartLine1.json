@@ -2,7 +2,7 @@
   "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
   "title": {
     "text": "Unemployment Level (16+)",
-    "subtitle": "United Kingdom (thousands), Seasonally Adjusted",
+    "subtitle": "United Kingdom (%), Seasonally Adjusted",
     "subtitleFontStyle": "italic",
     "subtitleFontSize": 10,
     "anchor": "start",
