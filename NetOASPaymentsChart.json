@@ -1,57 +1,78 @@
-
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Net OAS Payments, Canada",
+    "anchor": "start",
+    "subtitle": "Nominal Canadian dollars, 1980–2025",
+    "fontSize": 14,
+    "subtitleFontSize": 12,
+    "color": "#000000",
+    "subtitleColor": "#000000"
+  },
+  "height": 250,
+  "width": "container",
+  "autosize": {"type": "fit", "contains": "padding"},
+  "background": "#ffffff",
+  "view": {"fill": "#ffffff", "strokeOpacity": 0},
   "data": {
     "url": "https://raw.githubusercontent.com/tiordache1/tiordache1.github.io/refs/heads/main/NetOASPayments.csv"
   },
-  "title": {
-  "text": "Net OAS Payments",
-  "subtitle": "Canada, 1980 - 2025",
-  "font": "Arial",
-  "fontSize": 16,
-  "fontWeight": "normal",
-  "subtitleFont": "Arial",
-  "subtitleFontSize": 16,
-  "subtitleFontWeight": "normal",
-  "subtitleFontStyle": "normal"
-},
-  "width": 400,
-  "height": 300,
-  "mark": {
-    "type": "line",
-    "color": "black"
-  },
-  "encoding": {
-    "x": {
-      "field": "Year",
-      "type": "temporal",
-      "axis": {
-        "title": null,
-        "format": "%Y",
-        "tickCount": {
-          "interval": "year",
-          "step": 5
+  "layer": [
+    {
+      "mark": {"type": "line", "color": "black", "strokeWidth": 2},
+      "encoding": {
+        "x": {
+          "field": "Year",
+          "type": "temporal",
+          "axis": {
+            "title": "",
+            "titleColor": "#122B39",
+            "grid": false,
+            "format": "%Y",
+            "tickCount": {"interval": "year", "step": 5},
+            "labelAngle": 0
+          }
         },
-        "labelAngle": 0,
-        "grid": false
+        "y": {
+          "field": "Net OAS Payments",
+          "type": "quantitative",
+          "axis": {
+            "title": "",
+            "titleColor": "#122B39",
+            "grid": false,
+            "labelExpr": "format(datum.value / 1000000000, '.0f') + 'B'"
+          }
+        }
       }
     },
-    "y": {
-      "field": "Net OAS Payments",
-      "type": "quantitative",
-      "axis": {
-        "title": "Net OAS Payments (Nominal Canadian Dollars)",
-        "titlePadding": 20,
-        "titleFontWeight": "normal",
-        "labelExpr": "format(datum.value / 1000000000, '.0f') + 'B'",
-        "grid": true
+    {
+      "data": {"values": [{}]},
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "middle",
+        "fontSize": 11,
+        "color": "#555555",
+        "x": 0,
+        "y": {"expr": "height + 34"},
+        "text": "Data Source:"
+      }
+    },
+    {
+      "data": {"values": [{}]},
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "middle",
+        "fontSize": 11,
+        "color": "#1a5fb4",
+        "x": 68,
+        "y": {"expr": "height + 34"},
+        "text": "open.canada.ca",
+        "href": "https://open.canada.ca/data/en/dataset/f064a144-b4e0-4e9b-9970-e0fc2f84d1a8?res_page=1#resources",
+        "cursor": "pointer",
+        "tooltip": "https://open.canada.ca/data/en/dataset/f064a144-b4e0-4e9b-9970-e0fc2f84d1a8?res_page=1#resources"
       }
     }
-  },
-  "config": {
-    "axis": {
-      "domainColor": "black",
-      "tickColor": "black"
-    }
-  }
+  ]
 }
