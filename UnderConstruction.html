@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Under construction | Theo Iordache</title>
+    <style>
+        body { display: flex; min-height: 100vh; margin: 0; padding: 24px; box-sizing: border-box; background: #ffffff; }
+        img { width: 624px; max-width: 100%; height: auto; margin: auto; }
+    </style>
+</head>
+
+<body>
+    <img src="Images/underconstruction.jpg" alt="Website under construction">
+
+    <script>
+        // Same as on the homepage: use the copy on GitHub when this page isn't opened from the website
+        if (!/(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)) {
+            let img = document.querySelector('img');
+            img.src = "https://raw.githubusercontent.com/tiordache1/tiordache1.github.io/main/" + img.getAttribute('src');
+        }
+    </script>
+</body>
+
+</html>
