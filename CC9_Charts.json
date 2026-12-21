@@ -3,9 +3,7 @@
   "description": "Canadian labour productivity and real residential property prices, 1997 average = 100, side by side on a shared fixed y-axis, with one slider setting the end year of both charts.",
   "data": {
     "url": "https://raw.githubusercontent.com/tiordache1/tiordache1.github.io/refs/heads/main/canada_productivity_vs_house_prices_1997index.csv",
-    "format": {
-      "type": "csv"
-    }
+    "format": {"type": "csv"}
   },
   "params": [
     {
@@ -22,27 +20,19 @@
     }
   ],
   "transform": [
-    {
-      "calculate": "toNumber(substring(datum.period, 0, 4))",
-      "as": "year"
-    },
-    {
-      "calculate": "toNumber(substring(datum.period, 6, 7))",
-      "as": "quarter"
-    },
+    {"calculate": "toNumber(substring(datum.period, 0, 4))", "as": "year"},
+    {"calculate": "toNumber(substring(datum.period, 6, 7))", "as": "quarter"},
     {
       "calculate": "datetime(datum.year, (datum.quarter - 1) * 3, 1)",
       "as": "date"
     },
-    {
-      "filter": "datum.year <= endYear"
-    }
+    {"filter": "datum.year <= endYear"}
   ],
   "hconcat": [
     {
       "title": {
         "text": "Canada, Labour Productivity, Business Sector",
-        "subtitle": "Index, 1997 Average = 100",
+        "subtitle": "Labour Productivity Index, 1997 Average = 100",
         "anchor": "start"
       },
       "width": 420,
@@ -54,15 +44,9 @@
             "labour_productivity_business_services",
             "labour_productivity_other_business_services"
           ],
-          "as": [
-            "series",
-            "value"
-          ]
+          "as": ["series", "value"]
         },
-        {
-          "calculate": "toNumber(datum.value)",
-          "as": "value"
-        },
+        {"calculate": "toNumber(datum.value)", "as": "value"},
         {
           "calculate": "datum.series == 'labour_productivity_business_goods' ? 'Business Sector, Goods' : datum.series == 'labour_productivity_business_services' ? 'Business Sector, Services' : 'Other Business Services'",
           "as": "Measure"
@@ -85,19 +69,9 @@
         "y": {
           "field": "value",
           "type": "quantitative",
-          "title": "Labour Productivity Index",
-          "scale": {
-            "domain": [
-              95,
-              335
-            ],
-            "nice": false,
-            "zero": false
-          },
-          "axis": {
-            "grid": false,
-            "titlePadding": 16
-          }
+          "title": null,
+          "scale": {"domain": [95, 335], "nice": false, "zero": false},
+          "axis": {"grid": false}
         },
         "color": {
           "field": "Measure",
@@ -113,43 +87,19 @@
         }
       },
       "layer": [
+        {"mark": {"type": "line", "strokeWidth": 2, "clip": true}},
         {
-          "mark": {
-            "type": "line",
-            "strokeWidth": 2,
-            "clip": true
-          }
-        },
-        {
-          "mark": {
-            "type": "point",
-            "opacity": 0,
-            "size": 80,
-            "filled": true
-          },
+          "mark": {"type": "point", "opacity": 0, "size": 80, "filled": true},
           "encoding": {
             "tooltip": [
-              {
-                "field": "period",
-                "title": "Period"
-              },
-              {
-                "field": "Measure"
-              },
-              {
-                "field": "value",
-                "title": "Index",
-                "format": ".2f"
-              }
+              {"field": "period", "title": "Period"},
+              {"field": "Measure"},
+              {"field": "value", "title": "Index", "format": ".2f"}
             ]
           }
         },
         {
-          "data": {
-            "values": [
-              {}
-            ]
-          },
+          "data": {"values": [{}]},
           "mark": {
             "type": "text",
             "text": "Data Source:",
@@ -159,23 +109,13 @@
             "color": "#555"
           },
           "encoding": {
-            "y": {
-              "value": 360
-            },
-            "x": {
-              "value": 66
-            },
-            "color": {
-              "value": "#555"
-            }
+            "y": {"value": 360},
+            "x": {"value": 66},
+            "color": {"value": "#555"}
           }
         },
         {
-          "data": {
-            "values": [
-              {}
-            ]
-          },
+          "data": {"values": [{}]},
           "mark": {
             "type": "text",
             "text": "Statistics Canada",
@@ -187,15 +127,9 @@
             "color": "#1a5fb4"
           },
           "encoding": {
-            "y": {
-              "value": 360
-            },
-            "x": {
-              "value": 70
-            },
-            "color": {
-              "value": "#1a5fb4"
-            },
+            "y": {"value": 360},
+            "x": {"value": 70},
+            "color": {"value": "#1a5fb4"},
             "href": {
               "value": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3610020701&pickMembers%5B0%5D=2.5&cubeTimeFrame.startMonth=01&cubeTimeFrame.startYear=1997&cubeTimeFrame.endMonth=10&cubeTimeFrame.endYear=2025&referencePeriods=19970101%2C20251001"
             }
@@ -206,7 +140,7 @@
     {
       "title": {
         "text": "Canada, Real Residential Property Prices",
-        "subtitle": "Index, 1997 Average = 100",
+        "subtitle": "Real Residential Property Price Index, 1997 Average = 100",
         "anchor": "start"
       },
       "width": 420,
@@ -234,19 +168,9 @@
         "y": {
           "field": "value",
           "type": "quantitative",
-          "title": "Real Residential Property Price Index",
-          "scale": {
-            "domain": [
-              95,
-              335
-            ],
-            "nice": false,
-            "zero": false
-          },
-          "axis": {
-            "grid": false,
-            "titlePadding": 16
-          }
+          "title": null,
+          "scale": {"domain": [95, 335], "nice": false, "zero": false},
+          "axis": {"grid": false}
         }
       },
       "layer": [
@@ -268,24 +192,13 @@
           },
           "encoding": {
             "tooltip": [
-              {
-                "field": "period",
-                "title": "Period"
-              },
-              {
-                "field": "value",
-                "title": "Index",
-                "format": ".2f"
-              }
+              {"field": "period", "title": "Period"},
+              {"field": "value", "title": "Index", "format": ".2f"}
             ]
           }
         },
         {
-          "data": {
-            "values": [
-              {}
-            ]
-          },
+          "data": {"values": [{}]},
           "mark": {
             "type": "text",
             "text": "Data Source:",
@@ -295,23 +208,13 @@
             "color": "#555"
           },
           "encoding": {
-            "y": {
-              "value": 360
-            },
-            "x": {
-              "value": 66
-            },
-            "color": {
-              "value": "#555"
-            }
+            "y": {"value": 360},
+            "x": {"value": 66},
+            "color": {"value": "#555"}
           }
         },
         {
-          "data": {
-            "values": [
-              {}
-            ]
-          },
+          "data": {"values": [{}]},
           "mark": {
             "type": "text",
             "text": "FRED",
@@ -323,26 +226,14 @@
             "color": "#1a5fb4"
           },
           "encoding": {
-            "y": {
-              "value": 360
-            },
-            "x": {
-              "value": 70
-            },
-            "color": {
-              "value": "#1a5fb4"
-            },
-            "href": {
-              "value": "https://fred.stlouisfed.org/series/qcar628bis#"
-            }
+            "y": {"value": 360},
+            "x": {"value": 70},
+            "color": {"value": "#1a5fb4"},
+            "href": {"value": "https://fred.stlouisfed.org/series/qcar628bis#"}
           }
         }
       ]
     }
   ],
-  "config": {
-    "view": {
-      "stroke": null
-    }
-  }
+  "config": {"view": {"stroke": null}}
 }
