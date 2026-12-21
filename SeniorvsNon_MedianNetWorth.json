@@ -1,142 +1,109 @@
-
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
-
   "title": {
-    "text": "Median Net Worth, Senior Families vs. Non-Senior Families",
-    "subtitle": ["Canada, 1999 - 2023"],
-    "subtitleFont": "Arial",
-    "subtitleFontSize": 16,
-    "subtitleFontStyle": "normal",
-    "subtitleFontWeight": "normal",
-    "subtitleColor": "#555555",
-    "font": "Arial",
-    "fontSize": 16,
-    "fontWeight": "normal",
-    "anchor": "middle",
-    "color": "#555555"
+    "text": "Median Net Worth, Senior vs. Non-Senior Families, Canada",
+    "anchor": "start",
+    "subtitle": "2023 dollars, 1999–2023",
+    "fontSize": 14,
+    "subtitleFontSize": 12,
+    "color": "#000000",
+    "subtitleColor": "#000000"
   },
-
-  "width": 400,
-  "height": 300,
-
+  "height": 250,
+  "width": "container",
+  "autosize": {"type": "fit", "contains": "padding"},
+  "background": "#ffffff",
+  "view": {"fill": "#ffffff", "strokeOpacity": 0},
   "data": {
     "url": "https://raw.githubusercontent.com/tiordache1/tiordache1.github.io/refs/heads/main/SeniorvsNon_MedianNetWorth.csv"
   },
-
-  "transform": [
+  "layer": [
     {
-      "fold": [
-        "Senior Families",
-        "Non-Senior Families"
-      ],
-      "as": ["Family Type", "Median Net Worth"]
-    }
-  ],
-
-  "mark": {
-    "type": "line",
-    "smooth": false,
-    "strokeWidth": 2.5,
-    "opacity": 1,
-    "point": {
-      "filled": true,
-      "size": 45
-    }
-  },
-
-  "encoding": {
-    "x": {
-      "field": "Year",
-      "type": "temporal",
-      "title": null,
-      "axis": {
-        "format": "%Y",
-        "tickCount": 6,
-        "labelAngle": 0,
-        "labelFontSize": 10,
-        "grid": false,
-        "domainColor": "#D9D9D9",
-        "tickColor": "#D9D9D9"
-      }
-    },
-
-    "y": {
-      "field": "Median Net Worth",
-      "type": "quantitative",
-      "title": "Median Net Worth (2023 Dollars)",
-      "scale": {
-        "zero": true
-      },
-      "axis": {
-        "format": "$,.0f",
-        "labelFontSize": 10,
-        "titleFontWeight": "normal",
-        "titlePadding": 12,
-        "grid": true,
-        "gridColor": "#D9D9D9",
-        "gridWidth": 1,
-        "domain": false,
-        "tickColor": "transparent"
-      }
-    },
-
-    "color": {
-      "field": "Family Type",
-      "type": "nominal",
-      "title": null,
-      "scale": {
-        "domain": [
-          "Senior Families",
-          "Non-Senior Families"
-        ],
-        "range": [
-          "#176A8A",
-          "#F36B32"
-        ]
-      },
-      "legend": {
-        "orient": "bottom",
-        "direction": "horizontal",
-        "labelFontSize": 10,
-        "symbolType": "stroke",
-        "symbolStrokeWidth": 3,
-        "symbolSize": 150,
-        "offset": 10,
-        "layout": {
-          "anchor": "middle"
+      "transform": [
+        {
+          "fold": ["Senior Families", "Non-Senior Families"],
+          "as": ["Family Type", "Median Net Worth"]
         }
+      ],
+      "mark": {
+        "type": "line",
+        "strokeWidth": 2,
+        "point": {"filled": true, "size": 45}
+      },
+      "encoding": {
+        "x": {
+          "field": "Year",
+          "type": "temporal",
+          "axis": {
+            "title": "",
+            "titleColor": "#122B39",
+            "grid": false,
+            "format": "%Y",
+            "tickCount": 6,
+            "labelAngle": 0
+          }
+        },
+        "y": {
+          "field": "Median Net Worth",
+          "type": "quantitative",
+          "scale": {"zero": true},
+          "axis": {
+            "title": "",
+            "titleColor": "#122B39",
+            "grid": false,
+            "format": "$,.0f"
+          }
+        },
+        "color": {
+          "field": "Family Type",
+          "type": "nominal",
+          "scale": {
+            "domain": ["Senior Families", "Non-Senior Families"],
+            "range": ["#176A8A", "#F36B32"]
+          },
+          "legend": {
+            "title": null,
+            "orient": "top-left",
+            "direction": "vertical",
+            "offset": 8,
+            "symbolType": "stroke",
+            "symbolStrokeWidth": 3,
+            "symbolSize": 150,
+            "labelFontSize": 11,
+            "fillColor": "#ffffff"
+          }
+        },
+        "order": {"field": "Year", "type": "temporal"}
       }
     },
-
-    "order": {
-      "field": "Year",
-      "type": "temporal"
+    {
+      "data": {"values": [{}]},
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "middle",
+        "fontSize": 11,
+        "color": "#555555",
+        "x": 0,
+        "y": {"expr": "height + 34"},
+        "text": "Data Source:"
+      }
     },
-
-    "detail": {
-      "field": "Family Type"
-    }
-  },
-
-  "config": {
-    "view": {
-      "stroke": null
-    },
-    "axis": {
-      "labelColor": "#555555",
-      "titleColor": "#555555",
-      "labelFont": "Arial",
-      "titleFont": "Arial"
-    },
-    "legend": {
-      "labelColor": "#555555",
-      "labelFont": "Arial",
-      "orient": "bottom",
-      "direction": "horizontal",
-      "layout": {
-        "anchor": "middle"
+    {
+      "data": {"values": [{}]},
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "middle",
+        "fontSize": 11,
+        "color": "#1a5fb4",
+        "x": 68,
+        "y": {"expr": "height + 34"},
+        "text": "Statistics Canada",
+        "href": "https://www150.statcan.gc.ca/n1/daily-quotidien/241029/t001a-eng.htm",
+        "cursor": "pointer",
+        "tooltip": "https://www150.statcan.gc.ca/n1/daily-quotidien/241029/t001a-eng.htm"
       }
     }
-  }
+  ]
 }
