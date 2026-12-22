@@ -94,12 +94,19 @@
             border-radius: 4px;
         }
 
-        /* ---------- LINKS, with the line underneath ---------- */
+        /* longer introduction, between the green box and the links */
+        .more { max-width: 820px; margin: 32px auto 0; text-align: center; }
+        .more p { margin: 0; color: var(--ink); font-size: 0.975rem; text-wrap: balance; }
+        .more p + p { margin-top: 14px; }
+
+        /* ---------- LINKS, with a line above and below ---------- */
         .links {
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            padding: 24px 0;
+            margin-top: 32px;
+            padding: 20px 0;
+            border-top: 2px solid var(--green);
             border-bottom: 2px solid var(--green);
         }
 
@@ -191,6 +198,7 @@
             .intro h1 { margin-bottom: 28px; }
             .hello { grid-template-columns: minmax(0, 1fr); gap: 28px; text-align: center; }
             .headshot { width: 220px; margin: 0 auto; }
+            .more { margin-top: 24px; padding: 0 6px; }
             .links a { padding: 0 13px; }
             .boxes { gap: 20px; padding-top: 28px; }
         }
@@ -212,9 +220,13 @@
         </div>
     </header>
 
-    <!-- About points to the "under construction" page until that page exists -->
-    <nav class="links" aria-label="About and contact links">
-        <a href="UnderConstruction.html">About</a>
+    <!-- Longer introduction, centred under the green box. -->
+    <div class="more">
+        <p>I hold Romanian and EU citizenship, but have spent most of my life in Toronto, Canada. During my bachelor’s degree at the University of Toronto, I studied Economics, English Literature, and Drama. After I graduated, I moved to Montreal and worked in consulting for three years. I’ve also spent time tutoring economics in a variety of contexts.</p>
+        <p>For several years now, I’ve been interested in using econometric tools and big data to evaluate public policies. It’s why I’m pursuing this dual master’s degree. I’m particularly focused on housing these days, though I’ve written and conducted research on a variety of topics. For more details, see my CV or Writing Samples on Economic Policy, linked below.</p>
+    </div>
+
+    <nav class="links" aria-label="CV and contact links">
         <a href="CV.html">CV</a>
         <a href="https://www.linkedin.com/in/theo-iordache-425997179/">LinkedIn</a>
         <a href="https://www.github.com/tiordache1/tiordache1.github.io">GitHub</a>
