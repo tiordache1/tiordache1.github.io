@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Theo Iordache | Writing Samples</title>
+    <meta name="description" content="Writing samples on economic policy by Theo Iordache: housing, labour markets and trade finance.">
+
+    <!-- Fonts: Source Serif 4 for headings, Public Sans for everything else -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
+
+    <style>
+        /* ---------- COLOURS AND SIZES: change these to re-theme the whole page ---------- */
+        :root {
+            --page: #e3eae7;         /* furthest back: the page itself */
+            --card: #f6f9f7;         /* middle: one box per category of writing */
+            --panel: #ffffff;        /* closest: one box per article */
+            --line: #d0dad5;         /* thin borders */
+            --ink: #17231f;          /* headings and body text */
+            --muted: #55645d;        /* captions and secondary text */
+            --green: #065f46;        /* links and accents */
+            --green-dark: #0a3a2d;   /* the header band */
+            --serif: 'Source Serif 4', Georgia, serif;
+            --sans: 'Public Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        }
+
+        /* ---------- BASICS ---------- */
+        *, *::before, *::after { box-sizing: border-box; }
+
+        html {
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            margin: 0;
+            background: var(--page);
+            color: var(--ink);
+            font-family: var(--sans);
+            font-size: 16px;
+            line-height: 1.65;
+        }
+
+        a { color: var(--green); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+        a:hover { text-decoration-thickness: 2px; }
+        :focus-visible { outline: 3px solid #2f9e78; outline-offset: 3px; }
+
+        /* ---------- SITE HEADER: name at left, links at right (same on every page) ---------- */
+        .topbar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 6px 32px;
+            padding: 26px 0 22px;
+        }
+
+        .topbar a { color: var(--ink); text-decoration: none; }
+        .topbar .name { font-size: 1.2rem; font-weight: 700; }
+        .topbar nav { display: flex; flex-wrap: wrap; gap: 4px 26px; }
+        .topbar nav a { padding-bottom: 2px; border-bottom: 2px solid transparent; font-weight: 600; font-size: 0.975rem; }
+        .topbar a:hover { color: var(--green); }
+        .topbar nav a:hover, .topbar nav a[aria-current] { border-bottom-color: var(--green); color: var(--green); }
+
+        /* ---------- GREEN BOX ---------- */
+        /* everything on the page shares this width */
+        .topbar, .site-header, main, .footer { width: min(992px, 100% - 80px); margin: 0 auto; }
+
+        .site-header {
+            background: var(--green-dark);
+            border-radius: 10px;
+            color: #ffffff;
+        }
+
+        .site-header .inner {
+            padding: 52px 40px 48px;
+            text-align: center;
+        }
+
+        .site-header h1 {
+            margin: 0 0 18px;
+            font-family: var(--serif);
+            font-weight: 600;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            line-height: 1.05;
+            letter-spacing: -0.02em;
+        }
+
+        .intro { max-width: 60ch; margin: 0 auto; color: #dbe8e2; font-size: 1.05rem; text-wrap: balance; }
+
+        /* ---------- ONE BOX PER SECTION ---------- */
+        main { padding: 28px 0 44px; }
+
+        .section {
+            margin-bottom: 28px;
+            padding: 36px 40px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+        }
+
+        .section:last-child { margin-bottom: 0; }
+
+        .section h2 {
+            margin: 0 0 24px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--green);
+            font-family: var(--serif);
+            font-weight: 600;
+            font-size: clamp(1.5rem, 3.4vw, 1.9rem);
+            line-height: 1.2;
+        }
+
+        /* category name at left, year at right */
+        .section h2 { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 32px; }
+        .section h2 .year { flex: none; color: var(--green); font-family: var(--sans); font-size: 1rem; }
+        .section > p { max-width: 78ch; margin: 0 0 22px; }
+
+        /* ---------- INNER BOX: one clickable box per article ---------- */
+        .article {
+            display: block;
+            padding: 22px 26px 24px;
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            color: var(--ink);
+            text-decoration: none;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+
+        .article + .article { margin-top: 16px; }
+
+        .article:hover, .article:focus-visible {
+            transform: translateY(-4px);
+            border-color: var(--green);
+            box-shadow: 0 14px 24px -12px rgba(10, 58, 45, 0.4);
+        }
+
+        .article h3 {
+            margin: 0;
+            font-family: var(--serif);
+            font-weight: 600;
+            font-size: 1.25rem;
+            line-height: 1.35;
+            transition: color 0.2s ease;
+        }
+
+        .article:hover h3, .article:focus-visible h3 { color: var(--green); }
+        .article p { max-width: 78ch; margin: 8px 0 0; }
+        .article .published { max-width: none; margin-top: 4px; color: var(--muted); font-size: 0.925rem; }
+
+        /* ---------- FOOTER: copyright at left, email at right ---------- */
+        .footer {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 4px 24px;
+            padding: 20px 0 36px;
+            border-top: 1px solid #b4c3bc;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .footer a { color: var(--green); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+        .footer a:hover { text-decoration-thickness: 2px; }
+
+        /* ---------- SMALLER SCREENS ---------- */
+        @media (max-width: 640px) {
+            .topbar, .site-header, main, .footer { width: calc(100% - 24px); }
+            .topbar { padding: 16px 0 14px; }
+            .topbar nav { gap: 4px 18px; }
+            .site-header .inner { padding: 36px 20px 32px; }
+            main { padding: 16px 0 32px; }
+            .section { margin-bottom: 16px; padding: 26px 18px; }
+            .section h2 { flex-direction: column; }
+            .article { padding: 18px 18px 20px; }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- SITE HEADER: same on every page. aria-current="page" underlines the link for the page you're on -->
+    <header class="topbar">
+        <a class="name" href="index.html">Theo Iordache</a>
+        <nav aria-label="Main">
+            <a href="index.html">Home</a>
+            <a href="CV.html">CV</a>
+            <a href="https://www.linkedin.com/in/theo-iordache-425997179/">LinkedIn</a>
+            <a href="https://www.github.com/tiordache1/tiordache1.github.io">GitHub</a>
+        </nav>
+    </header>
+
+    <header class="site-header">
+        <div class="inner">
+            <h1>Writing Samples</h1>
+        </div>
+    </header>
+
+    <main>
+
+        <section class="section" id="housing">
+            <h2>LSE Public Sphere Journal Blog <span class="year">2026</span></h2>
+            <p>
+                I’m a staff writer for LSE's Public Sphere Journal (PSJ), where students blog about a variety of policy issues. I mostly write about housing. My first post is below, and another piece on rent controls is forthcoming.
+            </p>
+            <a class="article" href="https://blogs.lse.ac.uk/psj/2026/11/26/the-case-for-more-corporate-landlords-why-rentalcorp-inc-might-be-better-for-you-than-johnny-landlord/" target="_blank" rel="noopener noreferrer">
+                <h3>The Case for More Corporate Landlords: Why RentalCorp Inc. Might be Better for You Than Johnny Landlord</h3>
+                <p class="published">Public Sphere Journal, 26 November 2026</p>
+                <p>Why large rental companies can be better for tenants than individual landlords, from steadier rents to clearer ways to complain.</p>
+            </a>
+        </section>
+
+        <section class="section" id="labour">
+            <h2>Labour Market Research <span class="year">2021</span></h2>
+            <p>
+                As part of a thesis project, my team investigated how the Canada Child Benefit affects whether, and how much, parents work.
+            </p>
+            <a class="article" href="https://financesofthenation.ca/2021/10/28/is-the-canada-child-benefit-an-effective-policy-impacts-on-earnings-and-incomes/" target="_blank" rel="noopener noreferrer">
+                <h3>Is the Canada Child Benefit an effective policy? Impacts on earnings and incomes</h3>
+                <p class="published">Finances of the Nation, 28 October 2021. Co-authored with Alison Dudu, Zeus Eden and Nathan McLean</p>
+                <p>A difference-in-differences study using Canadian Income Survey data. In middle-income families, secondary earners reduced their labour supply after the benefit was introduced. This did not happen for lower-income families.</p>
+            </a>
+        </section>
+
+        <section class="section" id="trade">
+            <h2>Trade Finance <span class="year">2019</span></h2>
+            <p>
+                As an undergraduate, I won Trade Finance Global’s Student Writer Programme, which involved writing one article a month for six months. I wrote about macroeconomic developments and global trade. These are my three most circulated articles.
+            </p>
+            <a class="article" href="https://www.tradefinanceglobal.com/posts/lebanons-banking-turmoil-no-end-in-sight/" target="_blank" rel="noopener noreferrer">
+                <h3>Lebanon’s banking turmoil: no end in sight?</h3>
+                <p class="published">Trade Finance Global, 20 November 2019</p>
+                <p>How political unrest and a reliance on foreign dollars put Lebanon’s long-standing currency peg under strain, and what it would take to ease the crisis.</p>
+            </a>
+            <a class="article" href="https://www.tradefinanceglobal.com/posts/trade-conflicts-abound-the-politics-of-protectionism/" target="_blank" rel="noopener noreferrer">
+                <h3>Trade conflicts abound: the politics of protectionism</h3>
+                <p class="published">Trade Finance Global, 18 September 2019</p>
+                <p>Why disputes such as those between the US and China, and Japan and South Korea, owe more to politics than to economics.</p>
+            </a>
+            <a class="article" href="https://www.tradefinanceglobal.com/posts/guide-to-belt-and-road-initiative/" target="_blank" rel="noopener noreferrer">
+                <h3>A guide to China’s Belt and Road Initiative</h3>
+                <p class="published">Trade Finance Global, 26 July 2019</p>
+                <p>What the infrastructure and trade network could mean for global trade, along with the concerns about debt, geopolitics and access to finance for smaller businesses.</p>
+            </a>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <span>&copy; 2026 Theo Iordache</span>
+        <a href="mailto:theo.g.iordache@gmail.com">theo.g.iordache@gmail.com</a>
+    </footer>
+
+</body>
+
+</html>
