@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Theo Iordache | CV</title>
+    <meta name="description" content="CV of Theo Iordache: education, experience, research and skills.">
+
+    <!-- Fonts: Source Serif 4 for headings, Public Sans for everything else -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
+
+    <style>
+        /* ---------- COLOURS AND SIZES: change these to re-theme the whole page ---------- */
+        :root {
+            --page: #e3eae7;         /* furthest back: the page itself */
+            --card: #f6f9f7;         /* middle: one box per CV section */
+            --line: #d0dad5;         /* thin borders */
+            --ink: #17231f;          /* headings and body text */
+            --muted: #55645d;        /* captions and secondary text */
+            --green: #065f46;        /* links and the tracker */
+            --green-dark: #0a3a2d;   /* the header band */
+            --serif: 'Source Serif 4', Georgia, serif;
+            --sans: 'Public Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            --bar: 46px;             /* height of the tracker bar */
+        }
+
+        /* ---------- BASICS ---------- */
+        *, *::before, *::after { box-sizing: border-box; }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: calc(var(--bar) + 24px);   /* so headings don't hide under the bar */
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            margin: 0;
+            background: var(--page);
+            color: var(--ink);
+            font-family: var(--sans);
+            font-size: 16px;
+            line-height: 1.65;
+        }
+
+        a { color: var(--green); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+        a:hover { text-decoration-thickness: 2px; }
+        :focus-visible { outline: 3px solid #2f9e78; outline-offset: 3px; }
+
+        /* ---------- SITE HEADER: name at left, links at right (same on every page) ---------- */
+        .topbar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 6px 32px;
+            padding: 26px 0 22px;
+        }
+
+        .topbar a { color: var(--ink); text-decoration: none; }
+        .topbar .name { font-size: 1.2rem; font-weight: 700; }
+        .topbar nav { display: flex; flex-wrap: wrap; gap: 4px 26px; }
+        .topbar nav a { padding-bottom: 2px; border-bottom: 2px solid transparent; font-weight: 600; font-size: 0.975rem; }
+        .topbar a:hover { color: var(--green); }
+        .topbar nav a:hover, .topbar nav a[aria-current] { border-bottom-color: var(--green); color: var(--green); }
+
+        /* ---------- GREEN BOX ---------- */
+        /* everything on the page shares this width */
+        .topbar, .site-header, .tracker, main, .footer { width: min(992px, 100% - 80px); margin: 0 auto; }
+
+        .site-header {
+            background: var(--green-dark);
+            border-radius: 10px;
+            color: #ffffff;
+        }
+
+        .site-header .inner {
+            padding: 52px 40px 48px;
+            text-align: center;
+        }
+
+        .site-header h1 {
+            margin: 0 0 18px;
+            font-family: var(--serif);
+            font-weight: 600;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            line-height: 1.05;
+            letter-spacing: -0.02em;
+        }
+
+        .contact { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 28px; margin: 0; color: #dbe8e2; }
+        .contact a { color: #a9dcc6; }
+
+        /* ---------- TRACKER BAR ---------- */
+        .tracker {
+            position: sticky;
+            top: 0;
+            z-index: 1500;
+            margin-top: 20px;
+            background: #ffffff;
+            border: 1px solid var(--line);
+            border-radius: 6px;
+        }
+
+        .tracker ol {
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            height: var(--bar);
+            margin: 0;
+            padding: 0;
+            border-radius: 5px;
+            list-style: none;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .tracker ol::-webkit-scrollbar { display: none; }
+        .tracker li { flex: 1 0 auto; }
+
+        .tracker a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            height: 100%;
+            padding: 3px 10px 0;
+            border-bottom: 3px solid transparent;
+            color: var(--muted);
+            font-size: 13.5px;
+            font-weight: 600;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .tracker a:hover { color: var(--ink); background: var(--card); }
+        .tracker a:focus-visible { outline-offset: -3px; }
+
+        /* the line fills in behind you as you move down the page */
+        .tracker a.done { border-bottom-color: #b5d3c6; }
+        .tracker a.current { border-bottom-color: var(--green); color: var(--green); }
+
+        /* ---------- ONE BOX PER SECTION ---------- */
+        main { padding: 28px 0 44px; }
+
+        .section {
+            margin-bottom: 28px;
+            padding: 36px 40px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+        }
+
+        .section:last-child { margin-bottom: 0; }
+
+        .section h2 {
+            margin: 0 0 24px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--green);
+            font-family: var(--serif);
+            font-weight: 600;
+            font-size: clamp(1.5rem, 3.4vw, 1.9rem);
+            line-height: 1.2;
+        }
+
+        /* ---------- ENTRIES: one per degree, employer or paper ---------- */
+        .entry + .entry { margin-top: 26px; padding-top: 26px; border-top: 1px solid var(--line); }
+        .role { margin-top: 14px; }
+
+        /* title at left, dates at right */
+        .row { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 32px; }
+        .dates { flex: none; color: var(--green); font-size: 0.925rem; font-weight: 600; }
+
+        .entry h3 { margin: 0; font-size: 1.1rem; line-height: 1.4; }
+        .entry h4 { margin: 0; font-size: 1rem; line-height: 1.5; }
+        .place { margin: 0; color: var(--muted); }
+
+        .section ul { max-width: 78ch; margin: 8px 0 0; padding-left: 20px; }
+        .section li { margin-bottom: 5px; }
+        .section li::marker { color: var(--green); }
+
+        .details { margin: 0; }
+        .details > div { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 2px 24px; }
+        .details > div + div { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+        .details dt { font-weight: 700; }
+        .details dd { margin: 0; }
+        .details p { margin: 0; }
+        .details p + p { margin-top: 8px; }
+
+        /* ---------- FOOTER: copyright at left, email at right ---------- */
+        .footer {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 4px 24px;
+            padding: 20px 0 36px;
+            border-top: 1px solid #b4c3bc;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .footer a { color: var(--green); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+        .footer a:hover { text-decoration-thickness: 2px; }
+
+        /* ---------- SMALLER SCREENS ---------- */
+        @media (max-width: 640px) {
+            .topbar, .site-header, .tracker, main, .footer { width: calc(100% - 24px); }
+            .topbar { padding: 16px 0 14px; }
+            .topbar nav { gap: 4px 18px; }
+            .site-header .inner { padding: 36px 20px 32px; }
+            .tracker { margin-top: 12px; }
+            main { padding: 16px 0 32px; }
+            .section { margin-bottom: 16px; padding: 26px 18px; }
+            .row { flex-direction: column; }
+            .details > div { grid-template-columns: minmax(0, 1fr); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SITE HEADER: same on every page. aria-current="page" underlines the link for the page you're on -->
+    <header class="topbar">
+        <a class="name" href="index.html">Theo Iordache</a>
+        <nav aria-label="Main">
+            <a href="index.html">Home</a>
+            <a href="UnderConstruction.html">About</a>
+            <a href="CV.html" aria-current="page">CV</a>
+            <a href="https://www.linkedin.com/in/theo-iordache-425997179/">LinkedIn</a>
+            <a href="https://www.github.com/tiordache1/tiordache1.github.io">GitHub</a>
+        </nav>
+    </header>
+
+    <header class="site-header">
+        <div class="inner">
+            <h1>Curriculum Vitae</h1>
+            <p class="contact">
+                <span>London, UK</span>
+                <a href="mailto:theo.g.iordache@gmail.com">theo.g.iordache@gmail.com</a>
+                <a href="https://www.linkedin.com/in/theo-iordache-425997179/">LinkedIn</a>
+            </p>
+        </div>
+    </header>
+
+    <!-- TRACKER BAR: works the same way as the one on the portfolio -->
+    <nav class="tracker" aria-label="CV sections">
+        <ol>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#experience">Relevant experience</a></li>
+            <li><a href="#other">Other experience</a></li>
+            <li><a href="#research">Research</a></li>
+            <li><a href="#skills">Skills and languages</a></li>
+            <li><a href="#activities">Activities and interests</a></li>
+        </ol>
+    </nav>
+
+    <main>
+
+        <section class="section" id="education">
+            <h2>Education &amp; Certifications</h2>
+
+            <article class="entry">
+                <div class="row"><h3>Master of Global Affairs, University of Toronto</h3><span class="dates">Sep 2027 – Expected Jun 2028</span></div>
+                <p class="place">Munk School of Global Affairs and Public Policy, dual-degree with London School of Economics</p>
+            </article>
+
+            <article class="entry">
+                <div class="row"><h3>Master of Public Administration, London School of Economics</h3><span class="dates">Sep 2026 – Expected Jun 2027</span></div>
+                <p class="place">School of Public Policy, dual-degree with University of Toronto</p>
+                <ul>
+                    <li><strong>Relevant Courses:</strong> Advanced Empirical Methods for Policy Analysis; Public Economics; Automated Data Visualization for Policymaking; Topics in Model Based Quantitative Analysis for Public Policy; History of Economics</li>
+                </ul>
+            </article>
+
+            <article class="entry">
+                <div class="row"><h3>Master of Arts, Economics, University of Toronto</h3><span class="dates">Aug 2025 – Dec 2025</span></div>
+                <p class="place">Department of Economics</p>
+                <ul>
+                    <li><strong>Honors/Awards:</strong> Master of Economics Graduate Admission Award (2025, $3000)</li>
+                    <li><strong>Relevant Courses:</strong> Econometrics; Microeconomic Theory; Financial Economics</li>
+                </ul>
+            </article>
+
+            <article class="entry">
+                <div class="row"><h3>Industry Certifications and Courses, University of Oxford</h3><span class="dates">Sep 2024 – Mar 2025</span></div>
+                <ul>
+                    <li>R Programming for Data Science; Python Programming for Data Science</li>
+                </ul>
+            </article>
+
+            <article class="entry">
+                <div class="row"><h3>Bachelor of Arts, University of Toronto, Trinity College</h3><span class="dates">Sep 2017 – Jun 2021</span></div>
+                <p class="place">Major in Economics; Double Minor in English and Drama</p>
+                <ul>
+                    <li><strong>cGPA:</strong> 3.84/4.0</li>
+                    <li><strong>Honors/Awards:</strong> Dean’s List Scholar (2019–2021); Trinity College Admission Scholarship (2017, $2000); University of Toronto Scholar (2017, $7000); Drew Thompson Scholarship (2019 and 2020, $200, high academic achievement)</li>
+                    <li><strong>Relevant Courses:</strong> Advanced Public Economics; Economics of Inequality; Labour Economics; Data Analysis in Practice; Quantitative Methods in Economics; Macroeconomic Theory; Microeconomic Theory; Linear Algebra</li>
+                </ul>
+            </article>
+        </section>
+
+        <section class="section" id="experience">
+            <h2>Relevant Experience</h2>
+
+            <article class="entry">
+                <h3>Analysis Group, Montreal, Quebec, Canada</h3>
+                <div class="role">
+                    <div class="row"><h4>Senior Research Professional</h4><span class="dates">Jun 2024 – Mar 2025</span></div>
+                    <ul>
+                        <li>Provided economic consulting services for high-profile litigation cases, supporting expert testimony from renowned Yale and Stanford economists, as well as Nobel laureates in economics</li>
+                        <li>Conducted extensive research, data analysis, and created visualizations for expert reports, leveraging advanced econometric methods such as Seemingly Unrelated Regressions and Vector Autoregression to uncover insights and craft compelling narratives</li>
+                        <li>Trained and mentored junior analysts</li>
+                    </ul>
+                </div>
+                <div class="role">
+                    <div class="row"><h4>Research Professional</h4><span class="dates">Apr 2022 – Jun 2024</span></div>
+                    <ul>
+                        <li>Integrated micro and macroeconomic models to inform data-driven solutions to complex questions</li>
+                        <li>Performed pro bono data collection, analysis, and visualization for Quebec women’s shelters</li>
+                    </ul>
+                </div>
+                <div class="role">
+                    <div class="row"><h4>Summer Research Professional Intern</h4><span class="dates">Jul 2020 – Aug 2020</span></div>
+                    <ul>
+                        <li>Collaborated with a six-person team to provide analytical support for a healthcare litigation case, including data analysis and preparation, developing skills in Stata, R, Python, SAS, and Excel</li>
+                    </ul>
+                </div>
+            </article>
+        </section>
+
+        <section class="section" id="other">
+            <h2>Other Experience</h2>
+
+            <article class="entry">
+                <h3>London School of Economics, London, United Kingdom</h3>
+                <div class="role">
+                    <div class="row"><h4>Staff Writer, Public Sphere Journal</h4><span class="dates">Sep 2026 – Present</span></div>
+                    <ul>
+                        <li>Wrote articles and opinion pieces for the Public Sphere Journal’s online blog covering a wide variety of policy areas, emphasizing data-driven analysis and evaluation</li>
+                    </ul>
+                </div>
+            </article>
+
+            <article class="entry">
+                <h3>Goodenough College, London, United Kingdom</h3>
+                <div class="role">
+                    <div class="row"><h4>Founder and President, Economics Society</h4><span class="dates">Sep 2026 – Present</span></div>
+                    <ul>
+                        <li>Founded a student society which meets weekly to discuss both classical and modern economics literature, as well as empirical research methods</li>
+                    </ul>
+                </div>
+                <div class="role">
+                    <div class="row"><h4>Faculty Representative, Politics and Social Sciences</h4><span class="dates">Sep 2026 – Present</span></div>
+                    <ul>
+                        <li>Appointed as student representative for the Faculty of Politics and Social Sciences</li>
+                        <li>Responsibilities included organising faculty lectures, assisting the Dean’s office with externally facing events, and facilitating academic programming</li>
+                    </ul>
+                </div>
+            </article>
+
+            <article class="entry">
+                <div class="row"><h3>Economics Tutoring and Mentorship, Various Employers, Toronto, Ontario, Canada</h3><span class="dates">Feb 2022 – Jul 2026</span></div>
+                <ul>
+                    <li>Designed and taught an ECO101 course through an academic summer camp for high school students (Immerse Education)</li>
+                    <li>Employed as a Teaching Assistant for an undergraduate course at the University of Toronto in data analysis and applied econometrics; responsibilities included leading tutorials, tutoring, and grading assessments (Department of Economics)</li>
+                    <li>Tutored high school and undergraduate students in economics and statistics (Varsity Tutors)</li>
+                </ul>
+            </article>
+
+            <article class="entry">
+                <h3>University of Toronto, Department of Economics, Toronto, Ontario, Canada</h3>
+                <div class="role">
+                    <div class="row"><h4>Lead Learning Assistant</h4><span class="dates">Sep 2020 – May 2021</span></div>
+                    <ul>
+                        <li>Managed the daily operations of a drop-in study centre for undergraduate economics students</li>
+                        <li>Trained 13 other tutors and oversaw the transition of the study centre to a virtual format during the COVID-19 pandemic</li>
+                    </ul>
+                </div>
+                <div class="role">
+                    <div class="row"><h4>Learning Assistant</h4><span class="dates">Sep 2019 – May 2020</span></div>
+                    <ul>
+                        <li>Tutored undergraduate economics students in intermediate micro and macroeconomics, and statistics</li>
+                    </ul>
+                </div>
+            </article>
+
+            <article class="entry">
+                <h3>University of Toronto, Trinity College, Toronto, Ontario, Canada</h3>
+                <div class="role">
+                    <div class="row"><h4>Co-President, Trinity College Dramatic Society</h4><span class="dates">Sep 2020 – Apr 2021</span></div>
+                    <ul>
+                        <li>Oversaw the entire season of theatrical productions during the COVID-19 pandemic, including simultaneous project planning, budgeting, and resource allocation</li>
+                        <li>Demonstrated strong leadership by directing two theatrical productions, managing teams of 20+ people</li>
+                    </ul>
+                </div>
+            </article>
+
+            <article class="entry">
+                <div class="row"><h3>Student Writer, Trade Finance Global, Toronto, Ontario, Canada</h3><span class="dates">Jun 2019 – Dec 2019</span></div>
+                <ul>
+                    <li>Won the Student Writer Program for best portfolio of articles</li>
+                    <li>Authored and published six articles analyzing topics including forex markets regarding the Lebanese currency crisis, the Irish Backstop, China’s Belt and Road Initiative, and the links between political tension and trade conflicts</li>
+                </ul>
+            </article>
+        </section>
+
+        <section class="section" id="research">
+            <h2>Research Experience</h2>
+
+            <article class="entry">
+                <h3><em>The Effect of Migration on Wages: A Debiased Approach to Evidence from a Natural Experiment</em></h3>
+                <p class="place">Research paper</p>
+                <ul>
+                    <li>Implemented double machine learning models to generate a modernized version of dated academic findings regarding the migration-induced wage effect following Hurricane Katrina</li>
+                </ul>
+            </article>
+
+            <article class="entry">
+                <h3><em>The Canada Child Benefit: Differential Effects on Labour Supply among Low-Income and Middle-Income Dual-Parent Households</em></h3>
+                <p class="place">Research paper (Grade received: A+)</p>
+                <ul>
+                    <li>Ran Difference-in-Difference regression models on Canadian Income Survey data to analyze the labour supply impact of the Canada Child Benefit</li>
+                    <li>Abridged version published in <a href="https://financesofthenation.ca/2021/10/28/is-the-canada-child-benefit-an-effective-policy-impacts-on-earnings-and-incomes/" target="_blank" rel="noopener noreferrer">Finances of the Nation</a> (October 2021)</li>
+                    <li>Nominated for 2021 Canadian Tax Federation-Fasken Martineau DuMoulin Award</li>
+                </ul>
+            </article>
+
+            <article class="entry">
+                <h3><em>Our Home and Native Land: The Economic Assimilation of Immigrants to Canada</em></h3>
+                <p class="place">Research paper (Grade received: A+)</p>
+                <ul>
+                    <li>Ran Ordinary Least Squares regression models on Canadian census data to investigate factors driving the earnings gap between immigrants and native Canadians</li>
+                </ul>
+            </article>
+
+            <article class="entry">
+                <h3><em>Performing Westernized Indigeneity: E. Pauline Johnson’s “Ojistoh”</em></h3>
+                <p class="place">Analysis of Canadian poetry (Grade received: A+)</p>
+                <ul>
+                    <li>Nominated for Avie Bennett Prize in Canadian Literature</li>
+                </ul>
+            </article>
+        </section>
+
+        <section class="section" id="skills">
+            <h2>Skills and Languages</h2>
+
+            <dl class="details">
+                <div><dt>Technical skills</dt><dd><p><strong>Stata:</strong> Expert proficiency in operationalizing advanced econometric methods</p><p><strong>Other Statistical Packages (R, Python, SAS, Excel, ArcGIS):</strong> Advanced proficiency cleaning, manipulating, visualizing, and analyzing datasets</p></dd></div>
+                <div><dt>Languages</dt><dd>Fluent in Romanian, proficient in French</dd></div>
+                <div><dt>Citizenship</dt><dd>Canadian and Romanian</dd></div>
+            </dl>
+        </section>
+
+        <section class="section" id="activities">
+            <h2>Activities and Interests</h2>
+
+            <dl class="details">
+                <div><dt>Theatre</dt><dd>Theatre enthusiast with extensive experience directing, acting, and producing; co-wrote a play in Early Modern English about King Henry II in the style of a Shakespearean history play</dd></div>
+                <div><dt>Interests</dt><dd>Cooking, karaoke, designing and building custom PCs</dd></div>
+            </dl>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <span>&copy; 2026 Theo Iordache</span>
+        <a href="mailto:theo.g.iordache@gmail.com">theo.g.iordache@gmail.com</a>
+    </footer>
+
+    <script>
+        // ---------- TRACKER BAR ----------
+        // Finds the last section whose top has passed under the bar, and highlights its link
+        let trackerList = document.querySelector('.tracker ol');
+        let trackerLinks = Array.from(trackerList.querySelectorAll('a'));
+        let sections = trackerLinks.map(link => document.querySelector(link.getAttribute('href')));
+        let currentIndex = null;
+
+        function updateTracker() {
+            let index = -1;   // -1 means we're still in the header
+            sections.forEach(function (section, i) {
+                if (section.getBoundingClientRect().top <= window.innerHeight * 0.3) index = i;
+            });
+            // at the very bottom of the page, the last section is always the current one
+            if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) index = sections.length - 1;
+
+            if (index === currentIndex) return;
+            currentIndex = index;
+
+            trackerLinks.forEach(function (link, i) {
+                link.classList.toggle('done', i < index);
+                link.classList.toggle('current', i === index);
+                if (i === index) link.setAttribute('aria-current', 'location');
+                else link.removeAttribute('aria-current');
+            });
+
+            // on narrow screens the bar scrolls sideways, so keep the current link in view
+            let link = trackerLinks[Math.max(index, 0)];
+            trackerList.scrollTo({left: link.offsetLeft - (trackerList.clientWidth - link.offsetWidth) / 2});
+        }
+
+        window.addEventListener('scroll', updateTracker, {passive: true});
+        window.addEventListener('resize', updateTracker);
+        updateTracker();
+
+    </script>
+
+</body>
+
+</html>
