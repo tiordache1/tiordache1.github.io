@@ -233,9 +233,8 @@
 
         #citiesChart { margin-top: 28px; }
 
-        /* the condo chart's slider sits in the gap the chart leaves under its subtitle */
-        #condoPlot { position: relative; }
-        #condoSlider { position: absolute; top: 60px; left: 0; right: 0; margin: 0; }
+        /* the condo chart's slider sits under the chart */
+        #condoSlider { margin-top: 20px; padding-bottom: 34px; }   /* the padding leaves room for the year bubble */
         #condoSlider .vega-bind-name { margin-bottom: 2px; }
 
         /* "Year" sits close above this slider, so its year bubble goes below the dot instead */
@@ -268,8 +267,6 @@
         .footer a:hover { text-decoration-thickness: 2px; }
 
         /* ---------- SMALLER SCREENS ---------- */
-        @media (max-width: 860px) { #condoSlider { top: 40px; } }   /* the chart shrinks here, and so does its gap */
-
         @media (max-width: 640px) {
             .topbar, .site-header, main, .footer { width: calc(100% - 24px); }
             .topbar { padding: 16px 0 14px; }
@@ -318,17 +315,17 @@
                 <div class="scroll"><figure class="chart" id="citiesChart"></figure></div>
             </div>
 
-            <h3>Data sources</h3>
+            <h3>Data Sources and Notes</h3>
             <p>
                 Median home values for 2001 and 2006 are from census tables
                 <a href="https://www12.statcan.gc.ca/english/census01/products/standard/themes/Rp-eng.cfm?LANG=E&amp;APATH=3&amp;DETAIL=1&amp;DIM=0&amp;FL=A&amp;FREE=0&amp;GC=0&amp;GID=0&amp;GK=0&amp;GRP=1&amp;PID=67532&amp;PRID=0&amp;PTYPE=55430,53293,55440,55496,71090&amp;S=0&amp;SHOWALL=0&amp;SUB=0&amp;Temporal=2001&amp;THEME=55&amp;VID=0&amp;VNAMEE=&amp;VNAMEF=">95F0446XCB01006</a> and
                 <a href="https://www12.statcan.gc.ca/census-recensement/2006/dp-pd/tbt/Rp-eng.cfm?LANG=E&amp;APATH=3&amp;DETAIL=0&amp;DIM=0&amp;FL=A&amp;FREE=0&amp;GC=0&amp;GID=0&amp;GK=0&amp;GRP=1&amp;PID=93626&amp;PRID=0&amp;PTYPE=88971,97154&amp;S=0&amp;SHOWALL=0&amp;SUB=0&amp;Temporal=2006&amp;THEME=69&amp;VID=0">97-554-XCB2006043</a>;
                 all other figures were retrieved through <a href="https://censusmapper.ca/maps/897?z=10.13&lat=49.2204&lng=-123.0125">CensusMapper's API</a>.
                 Boundaries are adapted from <a href="https://github.com/pachadotdev/canadamaps">canadamaps</a>.
+            <p>
                 Median home values are owners' own estimates of what their home would sell for.
                 Household income is before tax, for the year before each census.
                 A few divisions were created or redrawn after the 2001 or 2006 census. For those years, they show the figures of the earlier division, which is named when you hover over them.
-            </p>
 
             <p>
                 The Python notebook used to pull and create the data is available <a href="https://github.com/tiordache1/tiordache1.github.io/blob/main/Notebooks/Make_Vis1_Data.ipynb">here</a>, and the notebook used to build the data visualization is available <a href="https://github.com/tiordache1/tiordache1.github.io/blob/main/Notebooks/Make_Vis1.ipynb">here</a>.
@@ -343,14 +340,15 @@
                 <div class="scroll"><figure class="chart" id="montrealChart"></figure></div>
             </div>
 
-            <h3>Data sources</h3>
+            <h3>Data Sources and Notes</h3>
             <p>
                 Data is from Statistics Canada, tables <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710014801">17-10-0148-01</a> (population),
                 <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710014901">17-10-0149-01</a> (immigration) and
                 <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3410014801">34-10-0148-01</a> (housing starts, collected by the Canada Mortgage and Housing Corporation).
+            <p>
                 Immigrants are new permanent residents only (i.e, no temporary workers), counted from July of the year shown to the following June.
                 Housing starts are counted by calendar year. Cities are ranked on each rate, year by year.
-            </p>
+             </p> 
             <p>
                 The Python notebook used to pull and create the data is available <a href="https://github.com/tiordache1/tiordache1.github.io/blob/main/Notebooks/Make_Vis2_Data.ipynb">here</a>, and the notebook used to build the data visualization is available <a href="https://github.com/tiordache1/tiordache1.github.io/blob/main/Notebooks/Make_Vis2.ipynb">here</a>.
             </p>
@@ -369,16 +367,24 @@
                 </div>
             </div>
 
-            <h3>Data sources</h3>
+            <h3>Data Sources and Notes</h3>
             <p>
                 The share of condo apartments rented out and median two-bedroom rents are from the Canada Mortgage and Housing Corporation's
                 <a href="https://www03.cmhc-schl.gc.ca/hmip-pimh/en">Housing Market Information Portal</a>.
                 Median household income before tax is from <a href="https://www.cmhc-schl.gc.ca/professionals/housing-markets-data-and-research/housing-data/data-tables/household-characteristics/real-median-total-household-income-before-taxes">CMHC's income tables</a>.
-                Rents were adjusted for inflation using Statistics Canada table <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000501">18-10-0005-01</a>.
-                Income covers all households, owners included, so the percentage compares rent with what a typical household earns, not with what renters earn.
-                Rents are for purpose-built rentals, not condos, and include long-term tenants.
-                Cities appear in the year they join CMHC's condo survey.
+                Rents were adjusted for inflation using Statistics Canada's table <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000501">18-10-0005-01</a>.
             </p>
+            <p>
+                The median income figure is for all households, owners included, so the y-axis reflects what a typical household earns (i.e. not only renter households).
+                Data on median renter household income is available as well, but is of lower quality. Comparing against all households also addresses selection effects:
+                when home prices are high, renters may be locked out of ownership markets 
+            </p>
+            <p>
+                Rents are for purpose-built rentals, not condos, and include long-term tenants.
+            </p>
+            <p>  
+                Cities appear in the year they join CMHC's condo survey.
+            </p> 
             <p>
                 The Python notebook used to pull and create the data is available <a href="https://github.com/tiordache1/tiordache1.github.io/blob/main/Notebooks/Make_Vis3_Data.ipynb">here</a>, and the notebook used to build the data visualization is available <a href="https://github.com/tiordache1/tiordache1.github.io/blob/main/Notebooks/Make_Vis3.ipynb">here</a>.
             </p>
