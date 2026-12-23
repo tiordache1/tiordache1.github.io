@@ -1,0 +1,241 @@
+city,province,year,condos_rented_pct,rent_pct_of_income,median_monthly_rent_2bed,median_monthly_rent_2bed_2024_dollars,median_annual_household_income_2024_dollars,condos_quality,rent_quality,income_quality
+Halifax,Nova Scotia,2016,27.2,17.54,975,1222,83600,a,a,c
+Halifax,Nova Scotia,2017,24.1,16.32,1000,1234,90700,a,a,b
+Halifax,Nova Scotia,2018,33.3,17.18,1065,1285,89700,a,a,b
+Halifax,Nova Scotia,2019,25.7,18.17,1130,1337,88300,a,a,b
+Halifax,Nova Scotia,2020,25.5,17.73,1200,1409,95400,a,a,b
+Halifax,Nova Scotia,2021,27.2,17.75,1295,1472,99500,a,a,b
+Halifax,Nova Scotia,2022,28.9,20.96,1425,1516,86800,a,a,a
+Halifax,Nova Scotia,2023,26.2,21.54,1600,1639,91300,a,a,a
+Halifax,Nova Scotia,2024,29.4,20.5,1664,1664,97400,a,a,b
+Québec,Quebec,2007,9.2,13.59,610,880,77700,a,a,c
+Québec,Quebec,2008,8.4,11.87,625,881,89100,a,a,c
+Québec,Quebec,2009,8.0,12.57,650,914,87300,a,a,c
+Québec,Quebec,2010,8.1,12.67,660,912,86300,a,a,c
+Québec,Quebec,2011,6.3,12.81,689,925,86600,a,a,c
+Québec,Quebec,2012,9.0,14.17,710,939,79500,a,a,c
+Québec,Quebec,2013,9.9,12.85,725,950,88700,a,a,c
+Québec,Quebec,2014,10.2,14.07,740,951,81100,a,a,c
+Québec,Quebec,2015,11.3,14.76,750,953,77500,a,a,c
+Québec,Quebec,2016,11.4,13.73,758,950,83000,a,a,c
+Québec,Quebec,2017,13.4,12.56,770,950,90800,a,a,c
+Québec,Quebec,2018,14.0,13.25,780,941,85200,a,a,b
+Québec,Quebec,2019,15.6,13.87,799,945,81800,a,a,c
+Québec,Quebec,2020,16.2,12.49,820,963,92500,a,a,b
+Québec,Quebec,2021,16.6,13.62,858,975,85900,a,a,b
+Québec,Quebec,2022,15.9,12.39,875,931,90200,a,a,b
+Québec,Quebec,2023,15.1,12.63,918,940,89300,a,a,b
+Québec,Quebec,2024,15.8,14.77,1045,1045,84900,a,a,b
+Montréal,Quebec,2007,9.0,14.31,600,866,72600,a,a,b
+Montréal,Quebec,2008,9.4,14.48,610,860,71300,a,a,a
+Montréal,Quebec,2009,9.7,14.59,625,879,72300,a,a,b
+Montréal,Quebec,2010,9.4,15.11,650,898,71300,a,a,b
+Montréal,Quebec,2011,9.3,14.46,660,886,73500,a,a,b
+Montréal,Quebec,2012,11.0,13.41,660,873,78100,a,a,b
+Montréal,Quebec,2013,12.1,13.91,675,884,76300,a,a,b
+Montréal,Quebec,2014,13.3,12.91,695,893,83000,a,a,b
+Montréal,Quebec,2015,14.8,13.92,700,890,76700,a,a,b
+Montréal,Quebec,2016,15.7,13.97,720,902,77500,a,a,b
+Montréal,Quebec,2017,17.0,13.49,725,895,79600,a,a,b
+Montréal,Quebec,2018,17.5,13.45,750,905,80700,a,a,b
+Montréal,Quebec,2019,17.5,13.63,790,935,82300,a,a,b
+Montréal,Quebec,2020,19.5,12.96,810,951,88100,a,a,a
+Montréal,Quebec,2021,19.2,12.8,844,959,89900,a,a,b
+Montréal,Quebec,2022,20.5,13.16,920,979,89300,a,a,a
+Montréal,Quebec,2023,20.2,13.67,980,1004,88100,a,a,a
+Montréal,Quebec,2024,21.7,13.64,1000,1000,88000,a,a,a
+Gatineau,Quebec,2015,27.7,12.06,745,947,94200,a,a,c
+Gatineau,Quebec,2016,30.9,12.82,750,940,88000,a,a,c
+Gatineau,Quebec,2017,33.0,12.04,765,944,94100,a,a,c
+Gatineau,Quebec,2018,36.4,11.98,765,923,92400,a,a,b
+Gatineau,Quebec,2019,31.0,12.7,815,964,91100,a,a,c
+Gatineau,Quebec,2020,33.9,12.15,875,1028,101500,a,a,c
+Gatineau,Quebec,2021,31.9,12.53,950,1079,103400,a,a,c
+Gatineau,Quebec,2022,23.0,15.67,1200,1277,97800,a,a,b
+Gatineau,Quebec,2023,31.1,13.8,1150,1178,102400,a,b,b
+Gatineau,Quebec,2024,27.2,14.76,1250,1250,101600,a,b,b
+Ottawa,Ontario,2007,18.8,14.63,905,1306,107100,a,a,c
+Ottawa,Ontario,2008,19.1,14.9,942,1328,107000,a,a,d
+Ottawa,Ontario,2009,19.0,15.36,970,1364,106600,a,a,d
+Ottawa,Ontario,2010,18.8,15.65,999,1380,105800,a,a,d
+Ottawa,Ontario,2011,19.3,14.44,1031,1384,115000,a,a,c
+Ottawa,Ontario,2012,20.7,15.17,1069,1413,111800,a,a,c
+Ottawa,Ontario,2013,24.0,15.41,1092,1431,111400,a,a,c
+Ottawa,Ontario,2014,24.2,14.65,1095,1407,115300,a,a,c
+Ottawa,Ontario,2015,22.9,14.88,1128,1434,115600,a,a,c
+Ottawa,Ontario,2016,28.7,15.31,1173,1470,115200,a,a,c
+Ottawa,Ontario,2017,30.3,15.83,1175,1450,109900,a,a,c
+Ottawa,Ontario,2018,29.4,16.21,1230,1484,109800,a,a,c
+Ottawa,Ontario,2019,29.9,16.13,1300,1538,114400,a,a,c
+Ottawa,Ontario,2020,29.8,17.23,1399,1643,114400,a,a,c
+Ottawa,Ontario,2021,29.8,16.84,1450,1648,117400,a,a,b
+Ottawa,Ontario,2022,28.7,17.55,1520,1618,110600,a,a,a
+Ottawa,Ontario,2023,29.9,16.95,1600,1639,116000,a,a,b
+Ottawa,Ontario,2024,28.8,17.82,1760,1760,118500,a,a,b
+Toronto,Ontario,2007,18.7,18.66,999,1442,92700,a,a,b
+Toronto,Ontario,2008,19.1,18.49,1025,1445,93800,a,a,b
+Toronto,Ontario,2009,20.3,18.39,1036,1457,95100,a,a,b
+Toronto,Ontario,2010,19.8,17.51,1050,1450,99400,a,a,b
+Toronto,Ontario,2011,22.3,18.33,1080,1449,94900,a,a,b
+Toronto,Ontario,2012,22.6,18.99,1111,1469,92800,a,a,b
+Toronto,Ontario,2013,26.1,19.53,1150,1507,92600,a,a,b
+Toronto,Ontario,2014,29.3,18.88,1185,1523,96800,a,a,b
+Toronto,Ontario,2015,30.5,18.76,1220,1551,99200,a,a,b
+Toronto,Ontario,2016,32.6,19.56,1250,1566,96100,a,a,b
+Toronto,Ontario,2017,33.2,18.79,1322,1631,104200,a,a,b
+Toronto,Ontario,2018,33.2,19.1,1374,1657,104100,a,a,a
+Toronto,Ontario,2019,33.9,20.12,1451,1717,102400,a,a,b
+Toronto,Ontario,2020,34.3,20.42,1550,1820,107000,a,a,a
+Toronto,Ontario,2021,35.1,20.51,1620,1841,107700,a,a,b
+Toronto,Ontario,2022,36.6,20.52,1750,1862,108900,a,a,a
+Toronto,Ontario,2023,38.4,21.28,1889,1935,109100,a,a,a
+Toronto,Ontario,2024,40.6,20.88,1900,1900,109200,a,a,a
+Hamilton,Ontario,2015,22.0,15.1,974,1238,98400,d,a,c
+Hamilton,Ontario,2016,21.3,15.63,995,1247,95700,a,a,c
+Hamilton,Ontario,2017,18.2,15.72,1050,1296,98900,a,a,c
+Hamilton,Ontario,2018,18.4,15.52,1100,1327,102600,a,a,c
+Hamilton,Ontario,2019,19.2,15.61,1136,1344,103300,a,a,c
+Hamilton,Ontario,2020,22.4,15.79,1201,1411,107200,a,a,c
+Hamilton,Ontario,2021,21.9,16.14,1300,1477,109800,a,a,c
+Hamilton,Ontario,2022,24.6,17.35,1314,1398,96700,d,a,b
+Hamilton,Ontario,2023,27.1,18.23,1571,1609,105900,a,a,b
+Hamilton,Ontario,2024,28.8,18.51,1544,1544,100100,a,a,b
+Kitchener-Cambridge-Waterloo,Ontario,2015,23.3,13.51,944,1200,106600,d,a,c
+Kitchener-Cambridge-Waterloo,Ontario,2016,27.2,14.62,993,1244,102100,a,a,c
+Kitchener-Cambridge-Waterloo,Ontario,2017,30.3,14.51,1033,1275,105400,a,a,c
+Kitchener-Cambridge-Waterloo,Ontario,2018,29.3,14.47,1095,1321,109500,a,a,c
+Kitchener-Cambridge-Waterloo,Ontario,2019,29.9,16.74,1157,1369,98100,a,a,c
+Kitchener-Cambridge-Waterloo,Ontario,2020,31.6,14.88,1210,1421,114600,a,a,b
+Kitchener-Cambridge-Waterloo,Ontario,2021,32.8,14.72,1277,1451,118300,a,a,b
+Kitchener-Cambridge-Waterloo,Ontario,2022,32.8,16.88,1400,1490,105900,a,a,b
+Kitchener-Cambridge-Waterloo,Ontario,2023,33.1,17.86,1600,1639,110100,a,a,b
+Kitchener-Cambridge-Waterloo,Ontario,2024,30.8,18.31,1700,1700,111400,a,a,b
+London,Ontario,2015,33.6,18.59,875,1112,71800,a,a,c
+London,Ontario,2016,35.6,20.48,895,1122,65700,a,a,c
+London,Ontario,2017,31.0,18.08,933,1151,76400,a,a,c
+London,Ontario,2018,28.4,18.38,983,1186,77400,a,a,c
+London,Ontario,2019,32.9,17.79,1025,1213,81800,a,a,c
+London,Ontario,2020,33.9,16.96,1123,1319,93300,a,a,c
+London,Ontario,2021,40.4,18.64,1211,1376,88600,a,a,c
+London,Ontario,2022,35.4,19.19,1333,1419,88700,a,a,b
+London,Ontario,2023,36.9,18.81,1405,1439,91800,a,a,b
+London,Ontario,2024,38.0,19.4,1513,1513,93600,a,a,b
+Winnipeg,Manitoba,2011,13.8,15.81,856,1149,87200,d,a,b
+Winnipeg,Manitoba,2012,14.5,16.43,900,1190,86900,c,a,b
+Winnipeg,Manitoba,2013,13.9,16.8,933,1222,87300,d,a,b
+Winnipeg,Manitoba,2014,17.8,17.35,982,1262,87300,d,a,b
+Winnipeg,Manitoba,2015,18.8,17.1,1008,1281,89900,d,a,b
+Winnipeg,Manitoba,2016,18.0,17.08,1046,1311,92100,d,a,a
+Winnipeg,Manitoba,2017,21.7,17.81,1085,1339,90200,a,a,a
+Winnipeg,Manitoba,2018,20.4,17.75,1149,1386,93700,a,a,b
+Winnipeg,Manitoba,2019,20.3,18.48,1195,1414,91800,a,a,b
+Winnipeg,Manitoba,2020,23.3,18.18,1241,1457,96200,a,a,a
+Winnipeg,Manitoba,2021,23.9,18.4,1294,1470,95900,a,a,b
+Winnipeg,Manitoba,2022,22.8,18.29,1329,1414,92800,a,a,a
+Winnipeg,Manitoba,2023,24.4,18.06,1387,1421,94400,a,a,a
+Winnipeg,Manitoba,2024,23.9,19.09,1481,1481,93100,a,a,a
+Regina,Saskatchewan,2008,11.7,12.92,750,1058,98200,a,a,c
+Regina,Saskatchewan,2009,15.8,12.97,840,1181,109300,a,a,d
+Regina,Saskatchewan,2010,15.2,13.53,897,1239,109900,a,a,c
+Regina,Saskatchewan,2011,23.2,14.12,935,1255,106600,d,a,c
+Regina,Saskatchewan,2012,25.2,14.29,990,1309,109900,a,a,c
+Regina,Saskatchewan,2013,22.8,14.57,1040,1363,112200,a,a,c
+Regina,Saskatchewan,2014,24.7,14.81,1090,1401,113500,a,a,c
+Regina,Saskatchewan,2015,27.2,14.56,1100,1398,115200,a,a,b
+Regina,Saskatchewan,2016,25.7,16.0,1134,1421,106600,a,a,c
+Regina,Saskatchewan,2017,20.4,14.24,1150,1419,119600,d,a,c
+Regina,Saskatchewan,2018,25.6,16.05,1150,1387,103700,a,a,b
+Regina,Saskatchewan,2019,30.1,15.94,1150,1361,102400,a,a,c
+Regina,Saskatchewan,2020,33.1,16.94,1174,1379,97700,a,a,b
+Regina,Saskatchewan,2021,29.8,14.77,1174,1334,108400,a,a,c
+Regina,Saskatchewan,2022,32.9,16.41,1216,1294,94600,a,a,b
+Regina,Saskatchewan,2023,21.6,16.32,1328,1360,100000,d,a,b
+Regina,Saskatchewan,2024,24.4,17.96,1450,1450,96900,d,a,b
+Saskatoon,Saskatchewan,2008,11.5,16.15,839,1183,87900,a,a,c
+Saskatoon,Saskatchewan,2009,14.2,17.46,900,1266,87000,a,a,c
+Saskatoon,Saskatchewan,2010,19.5,17.42,930,1284,88500,a,a,c
+Saskatoon,Saskatchewan,2011,22.4,15.04,950,1275,101700,a,a,c
+Saskatoon,Saskatchewan,2012,20.6,16.08,975,1289,96200,a,a,c
+Saskatoon,Saskatchewan,2013,20.0,14.54,1005,1317,108700,a,a,c
+Saskatoon,Saskatchewan,2014,21.8,14.94,1050,1349,108400,d,a,c
+Saskatoon,Saskatchewan,2015,20.7,15.59,1050,1334,102700,a,a,c
+Saskatoon,Saskatchewan,2016,22.6,16.4,1095,1372,100400,a,a,c
+Saskatoon,Saskatchewan,2017,25.3,16.49,1079,1331,96900,a,a,b
+Saskatoon,Saskatchewan,2018,24.1,16.76,1106,1334,95500,a,a,c
+Saskatoon,Saskatchewan,2019,30.4,17.36,1120,1325,91600,a,a,c
+Saskatoon,Saskatchewan,2020,28.6,16.34,1150,1351,99200,a,a,b
+Saskatoon,Saskatchewan,2021,32.1,16.4,1185,1347,98500,a,a,c
+Saskatoon,Saskatchewan,2022,31.9,14.92,1257,1338,107600,a,a,b
+Saskatoon,Saskatchewan,2023,31.8,16.76,1376,1409,100900,a,a,b
+Saskatoon,Saskatchewan,2024,30.1,17.55,1515,1515,103600,a,a,b
+Calgary,Alberta,2007,21.4,17.05,1084,1564,110100,a,a,b
+Calgary,Alberta,2008,18.0,16.85,1149,1620,115400,a,a,c
+Calgary,Alberta,2009,25.6,16.48,1075,1512,110100,a,a,c
+Calgary,Alberta,2010,27.6,15.33,1050,1450,113500,a,a,c
+Calgary,Alberta,2011,26.2,13.99,1060,1422,122000,a,a,c
+Calgary,Alberta,2012,30.4,14.46,1150,1520,126200,a,a,c
+Calgary,Alberta,2013,30.1,14.56,1200,1572,129600,a,a,b
+Calgary,Alberta,2014,30.6,15.37,1300,1671,130400,a,a,c
+Calgary,Alberta,2015,30.9,16.19,1299,1651,122400,a,a,c
+Calgary,Alberta,2016,31.1,16.25,1204,1509,111400,a,a,c
+Calgary,Alberta,2017,34.0,14.55,1200,1481,122100,a,a,c
+Calgary,Alberta,2018,35.3,15.66,1225,1478,113200,a,a,b
+Calgary,Alberta,2019,37.6,15.42,1275,1508,117400,a,a,c
+Calgary,Alberta,2020,37.2,16.21,1295,1521,112600,a,a,b
+Calgary,Alberta,2021,38.8,16.38,1300,1477,108200,a,a,b
+Calgary,Alberta,2022,38.6,15.19,1400,1490,117700,a,a,b
+Calgary,Alberta,2023,38.4,17.31,1599,1638,113500,a,a,a
+Calgary,Alberta,2024,36.3,19.47,1845,1845,113700,a,a,b
+Edmonton,Alberta,2007,24.5,15.12,950,1371,108800,d,a,c
+Edmonton,Alberta,2008,23.3,15.74,1025,1445,110200,a,a,b
+Edmonton,Alberta,2009,24.2,14.75,999,1405,114300,a,a,c
+Edmonton,Alberta,2010,28.7,15.26,999,1380,108500,a,a,b
+Edmonton,Alberta,2011,28.5,15.21,1025,1376,108500,a,a,b
+Edmonton,Alberta,2012,31.8,13.88,1050,1388,120000,a,a,b
+Edmonton,Alberta,2013,32.2,14.92,1140,1494,120100,a,a,c
+Edmonton,Alberta,2014,33.5,15.43,1239,1592,123800,a,a,c
+Edmonton,Alberta,2015,32.7,14.97,1260,1601,128400,a,a,b
+Edmonton,Alberta,2016,32.1,13.69,1229,1540,135000,a,a,b
+Edmonton,Alberta,2017,38.2,14.73,1209,1492,121500,a,a,c
+Edmonton,Alberta,2018,37.5,15.73,1239,1494,114000,a,a,b
+Edmonton,Alberta,2019,38.6,15.23,1249,1478,116400,a,a,c
+Edmonton,Alberta,2020,39.0,15.12,1250,1468,116500,a,a,b
+Edmonton,Alberta,2021,40.0,15.64,1250,1420,109000,a,a,b
+Edmonton,Alberta,2022,40.7,15.3,1289,1372,107600,a,a,b
+Edmonton,Alberta,2023,42.6,15.78,1375,1408,107100,a,a,b
+Edmonton,Alberta,2024,33.4,17.66,1511,1511,102700,a,a,b
+Vancouver,British Columbia,2007,22.3,19.48,973,1404,86500,a,a,c
+Vancouver,British Columbia,2008,22.1,18.46,1011,1426,92700,a,a,c
+Vancouver,British Columbia,2009,23.8,20.27,1064,1496,88600,a,a,c
+Vancouver,British Columbia,2010,24.7,21.42,1100,1519,85100,a,a,b
+Vancouver,British Columbia,2011,25.7,20.52,1110,1490,87100,a,a,b
+Vancouver,British Columbia,2012,25.9,20.52,1150,1520,88900,a,a,b
+Vancouver,British Columbia,2013,26.3,19.97,1175,1540,92500,a,a,b
+Vancouver,British Columbia,2014,25.3,19.58,1200,1542,94500,a,a,c
+Vancouver,British Columbia,2015,26.9,19.84,1250,1589,96100,a,a,b
+Vancouver,British Columbia,2016,25.4,20.38,1305,1635,96300,a,a,b
+Vancouver,British Columbia,2017,25.8,20.9,1400,1727,99200,a,a,b
+Vancouver,British Columbia,2018,24.5,23.24,1519,1832,94600,a,a,b
+Vancouver,British Columbia,2019,28.0,21.76,1600,1893,104400,a,a,b
+Vancouver,British Columbia,2020,29.6,22.62,1650,1938,102800,a,a,b
+Vancouver,British Columbia,2021,29.4,22.38,1720,1954,104800,a,a,b
+Vancouver,British Columbia,2022,30.5,23.51,1900,2022,103200,a,a,a
+Vancouver,British Columbia,2023,31.8,24.56,2100,2151,105100,a,a,a
+Vancouver,British Columbia,2024,33.3,24.84,2200,2200,106300,a,a,a
+Victoria,British Columbia,2008,16.9,17.2,925,1304,91000,a,a,c
+Victoria,British Columbia,2009,17.5,18.84,969,1363,86800,a,a,c
+Victoria,British Columbia,2010,19.3,20.09,995,1374,82100,a,a,d
+Victoria,British Columbia,2011,20.0,19.44,1003,1346,83100,a,a,c
+Victoria,British Columbia,2012,20.7,20.08,1025,1355,81000,a,a,c
+Victoria,British Columbia,2013,21.5,18.63,1020,1336,86100,a,a,c
+Victoria,British Columbia,2014,21.3,20.79,1050,1349,77900,a,a,c
+Victoria,British Columbia,2015,20.8,20.95,1095,1392,79700,a,a,d
+Victoria,British Columbia,2016,23.4,18.6,1138,1426,92000,a,a,c
+Victoria,British Columbia,2017,24.1,19.41,1228,1515,93700,a,a,c
+Victoria,British Columbia,2018,22.3,21.83,1350,1628,89500,a,a,c
+Victoria,British Columbia,2019,22.4,20.77,1400,1656,95700,a,a,c
+Victoria,British Columbia,2020,23.6,20.5,1450,1703,99700,a,a,c
+Victoria,British Columbia,2021,23.0,21.26,1550,1761,99400,a,a,b
+Victoria,British Columbia,2022,23.2,22.31,1649,1755,94400,a,a,b
+Victoria,British Columbia,2023,23.2,22.42,1762,1805,96600,a,a,b
+Victoria,British Columbia,2024,26.4,23.06,1929,1929,100400,a,a,b
