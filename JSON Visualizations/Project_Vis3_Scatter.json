@@ -732,7 +732,7 @@
     },
     "anchor": "start",
     "offset": 118,
-    "subtitle": "Median Two-Bedroom Rent as % of Median Household Income, Annual",
+    "subtitle": "Median Two-Bedroom Rent (Purpose-Built Rentals) as % of Median Household Income, Annual",
     "subtitlePadding": 5
   },
   "transform": [
