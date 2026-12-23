@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Theo Iordache | Canada's Housing Crisis</title>
+    <meta name="description" content="A data analysis project on Canada's housing crisis by Theo Iordache.">
+
+    <!-- Fonts: Source Serif 4 for headings, Public Sans for everything else -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
+
+    <script src="https://cdn.jsdelivr.net/npm/vega@6.4.0"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vega-lite@6.4.3"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vega-embed@7.3.0"></script>
+
+    <style>
+        /* ---------- COLOURS AND SIZES: change these to re-theme the whole page ---------- */
+        :root {
+            --page: #e3eae7;         /* furthest back: the page itself */
+            --card: #f6f9f7;         /* middle: one box per section */
+            --panel: #ffffff;        /* closest: one box per chart */
+            --line: #d0dad5;         /* thin borders */
+            --ink: #17231f;          /* headings and body text */
+            --muted: #55645d;        /* captions and secondary text */
+            --green: #065f46;        /* links and accents */
+            --green-dark: #0a3a2d;   /* the header band */
+            --serif: 'Source Serif 4', Georgia, serif;
+            --sans: 'Public Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        }
+
+        /* ---------- BASICS ---------- */
+        *, *::before, *::after { box-sizing: border-box; }
+
+        html {
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            margin: 0;
+            background: var(--page);
+            color: var(--ink);
+            font-family: var(--sans);
+            font-size: 16px;
+            line-height: 1.65;
+        }
+
+        a { color: var(--green); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+        a:hover { text-decoration-thickness: 2px; }
+        :focus-visible { outline: 3px solid #2f9e78; outline-offset: 3px; }
+
+        /* ---------- SITE HEADER: name at left, links at right (same on every page) ---------- */
+        .topbar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 6px 32px;
+            padding: 26px 0 22px;
+        }
+
+        .topbar a { color: var(--ink); text-decoration: none; }
+        .topbar .name { font-size: 1.2rem; font-weight: 700; }
+        .topbar nav { display: flex; flex-wrap: wrap; gap: 4px 26px; }
+        .topbar nav a { padding-bottom: 2px; border-bottom: 2px solid transparent; font-weight: 600; font-size: 0.975rem; }
+        .topbar a:hover { color: var(--green); }
+        .topbar nav a:hover, .topbar nav a[aria-current] { border-bottom-color: var(--green); color: var(--green); }
+
+        /* ---------- GREEN BOX ---------- */
+        /* everything on the page shares this width */
+        .topbar, .site-header, main, .footer { width: min(992px, 100% - 80px); margin: 0 auto; }
+
+        .site-header {
+            background: var(--green-dark);
+            border-radius: 10px;
+            color: #ffffff;
+        }
+
+        .site-header .inner {
+            padding: 52px 40px 48px;
+            text-align: center;
+        }
+
+        .site-header h1 {
+            margin: 0;
+            font-family: var(--serif);
+            font-weight: 600;
+            font-size: clamp(1.9rem, 4.4vw, 3rem);
+            line-height: 1.15;
+            text-wrap: balance;
+            letter-spacing: -0.02em;
+        }
+
+        .subtitle { margin: 16px 0 0; color: #dbe8e2; font-size: clamp(1.1rem, 2.4vw, 1.4rem); line-height: 1.4; }
+
+        /* ---------- ONE BOX PER SECTION ---------- */
+        main { padding: 28px 0 44px; }
+
+        .section {
+            margin-bottom: 28px;
+            padding: 36px 40px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+        }
+
+        .section:last-child { margin-bottom: 0; }
+
+        .section h2 {
+            margin: 0 0 20px;
+            font-family: var(--serif);
+            font-weight: 600;
+            font-size: clamp(1.5rem, 3.4vw, 1.9rem);
+            line-height: 1.2;
+        }
+
+        .section h3 { margin: 0 0 6px; color: var(--muted); font-size: 1rem; font-weight: 600; line-height: 1.4; }
+        .section p { max-width: 72ch; margin: 0 0 14px; }
+        .section > :last-child { margin-bottom: 0; }
+
+        /* ---------- INNER BOX: one per chart ---------- */
+        .panel {
+            position: relative;
+            min-width: 0;
+            margin: 24px 0;
+            padding: 32px 28px 24px;
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 4px;
+            box-shadow: 0 1px 2px rgba(10, 58, 45, 0.05), 0 8px 20px -12px rgba(10, 58, 45, 0.22);
+        }
+
+        .chart { margin: 0; }
+
+        /* charts are centred in their box and shrink to fit it */
+        .panel .vega-embed.vega-embed { display: block; width: 100%; padding: 0; text-align: center; }
+        .panel .vega-embed svg.marks { max-width: 100%; height: auto; }
+
+        /* the "..." export menu sits in the corner of the box, clear of the chart */
+        .panel .vega-embed summary { top: -24px; right: -20px; opacity: 0.45; }
+        .panel .vega-embed:hover summary, .panel .vega-embed summary:focus-visible { opacity: 1; }
+        .panel .vega-embed .vega-actions { top: 12px; right: -22px; text-align: left; }
+        .chart-error { margin: 0; color: var(--muted); }
+
+        /* ---------- YEAR SLIDER: same as Coding Challenge 9 ---------- */
+        #slider { position: relative; margin-top: 16px; text-align: center; }   /* relative: lets the year bubble sit above the slider */
+
+        /* "Census year" on its own line above, 2001 | slider | 2021 below */
+        #slider .vega-bind label {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            column-gap: 12px;
+            width: 100%;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        #slider .vega-bind-name { flex-basis: 100%; margin-bottom: 26px; font-size: 15px; font-weight: 700; text-align: center; }
+        #slider .vega-bind label::before { content: "2001"; order: 1; }
+        #slider .vega-bind label::after  { content: "2021"; order: 3; }
+
+        /* hide the built-in number that changes as the slider moves */
+        #slider input[type="range"] + span { display: none; }
+
+        #slider input[type="range"] {
+            order: 2;
+            -webkit-appearance: none;
+            appearance: none;
+            width: 60%;
+            height: 6px;
+            margin: 10px 0;
+            background: var(--page);
+            border: 1px solid #b4c3bc;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+
+        #slider input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border: 2px solid #ffffff;
+            border-radius: 50%;
+            background: var(--green);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+        }
+
+        #slider input[type="range"]::-moz-range-thumb {
+            box-sizing: border-box;
+            width: 18px;
+            height: 18px;
+            border: 2px solid #ffffff;
+            border-radius: 50%;
+            background: var(--green);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+        }
+
+        #slider input[type="range"]::-moz-range-track    { background: transparent; }
+        #slider input[type="range"]::-moz-range-progress { background: transparent; }
+
+        /* the year bubble shown above the dot while it is held down */
+        #yearTip {
+            display: none;
+            position: absolute;
+            transform: translate(-50%, -100%);
+            padding: 3px 7px;
+            border-radius: 4px;
+            background: var(--ink);
+            color: #ffffff;
+            font-size: 12px;
+            white-space: nowrap;
+            pointer-events: none;
+        }
+
+        #yearTip::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            margin-left: -4px;
+            border: 4px solid transparent;
+            border-top-color: var(--ink);
+        }
+
+        #citiesChart { margin-top: 28px; }
+
+        /* ---------- TOGGLE: two joined buttons that switch the rank chart ---------- */
+        #measure { margin-bottom: 26px; text-align: center; }
+        #measure .vega-bind-name { display: none; }
+        #measure .vega-bind-radio { display: inline-flex; border: 1px solid #b4c3bc; border-radius: 6px; overflow: hidden; }
+        #measure .vega-bind-radio label { position: relative; margin: 0; padding: 7px 18px; color: var(--muted); font-size: 15px; font-weight: 600; cursor: pointer; }
+        #measure .vega-bind-radio label:hover { color: var(--green); }
+        #measure .vega-bind-radio label:has(input:checked) { background: var(--green); color: #ffffff; }
+        #measure .vega-bind-radio label:has(input:focus-visible) { outline: 3px solid #2f9e78; outline-offset: -3px; }
+        #measure input { position: absolute; opacity: 0; margin: 0; pointer-events: none; }
+
+        /* ---------- FOOTER: copyright at left, email at right ---------- */
+        .footer {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 4px 24px;
+            padding: 20px 0 36px;
+            border-top: 1px solid #b4c3bc;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .footer a { color: var(--green); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+        .footer a:hover { text-decoration-thickness: 2px; }
+
+        /* ---------- SMALLER SCREENS ---------- */
+        @media (max-width: 640px) {
+            .topbar, .site-header, main, .footer { width: calc(100% - 24px); }
+            .topbar { padding: 16px 0 14px; }
+            .topbar nav { gap: 4px 18px; }
+            .site-header .inner { padding: 36px 20px 32px; }
+            main { padding: 16px 0 32px; }
+            .section { margin-bottom: 16px; padding: 26px 18px; }
+            .panel { padding: 32px 12px 18px; }
+            .scroll { overflow-x: auto; }
+            #citiesChart, #montrealChart { min-width: 620px; }   /* swipe sideways rather than shrink the text away */
+            .scroll .vega-embed details { display: none; }
+            #slider input[type="range"] { width: 55%; }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- SITE HEADER: same on every page. aria-current="page" underlines the link for the page you're on -->
+    <header class="topbar">
+        <a class="name" href="index.html">Theo Iordache</a>
+        <nav aria-label="Main">
+            <a href="index.html">Home</a>
+            <a href="CV.html">CV</a>
+            <a href="https://www.linkedin.com/in/theo-iordache-425997179/">LinkedIn</a>
+            <a href="https://www.github.com/tiordache1/tiordache1.github.io">GitHub</a>
+        </nav>
+    </header>
+
+    <header class="site-header">
+        <div class="inner">
+            <h1>How to Kill Growth and Disenfranchise People</h1>
+            <p class="subtitle">Investigating Canada's Housing Crisis</p>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- MAP: price-to-income ratios, 2001-2021 -->
+        <section class="section" id="map">
+            <h2>Price-to-Income Ratios Across Canada</h2>
+            <div class="panel">
+                <div class="scroll"><figure class="chart" id="mapChart"></figure></div>
+                <div id="slider"></div>
+                <div class="scroll"><figure class="chart" id="citiesChart"></figure></div>
+            </div>
+
+            <!-- DATA SOURCES: placeholder, to be written -->
+            <h3>Data sources</h3>
+            <p>
+                [Placeholder: discussion of data sources goes here.]
+            </p>
+        </section>
+
+        <!-- RANK CHART: Montréal against the 19 other largest metropolitan areas, 2001-2021 -->
+        <section class="section" id="montreal">
+            <h2>Montréal Compared With Other Cities</h2>
+            <div class="panel">
+                <div id="measure"></div>
+                <div class="scroll"><figure class="chart" id="montrealChart"></figure></div>
+            </div>
+
+            <h3>Data sources</h3>
+            <p>
+                Statistics Canada, tables <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710014801">17-10-0148-01</a> (population),
+                <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710014901">17-10-0149-01</a> (immigrants) and
+                <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3410014801">34-10-0148-01</a> (housing starts, collected by CMHC).
+                Immigrants are new permanent residents, counted from July of the year shown to the following June.
+                Housing starts are counted by calendar year. Cities are ranked on each rate, year by year.
+            </p>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <span>&copy; 2026 Theo Iordache</span>
+        <a href="mailto:theo.g.iordache@gmail.com">theo.g.iordache@gmail.com</a>
+    </footer>
+
+    <script>
+
+        // ---------- WHERE THE FILES ARE ----------
+        // On the website (or a local server) the chart files sit next to this page. If the page is opened
+        // straight from a downloads folder they don't, so fetch them from the GitHub repository instead.
+        let onSite = /(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
+        let root = onSite ? "" : "https://raw.githubusercontent.com/tiordache1/tiordache1.github.io/main/";
+
+        // ---------- DRAWING A CHART ----------
+        // Same as calling vegaEmbed directly, but leaves a message in the box if a chart can't load
+        function drawChart(place, spec) {
+            return vegaEmbed(place, spec, {renderer: "svg"}).catch(function (error) {
+                console.error(place, error);
+                document.querySelector(place).innerHTML =
+                    '<p class="chart-error">This chart could not be loaded. Refresh the page to try again.</p>';
+            });
+        }
+
+        // ---------- MAP WITH YEAR SLIDER ----------
+        let folder = root + "JSON Visualizations/";
+
+        drawChart('#mapChart', folder + "Project_Vis1_CanMap.json").then(function (map) {
+
+            // Close-ups of the three cities: a second chart that follows the main map's slider
+            drawChart('#citiesChart', folder + "Project_Vis1_CityMap.json").then(function (cities) {
+                if (!map || !cities) return;
+                function matchYear() { cities.view.signal('censusYear', map.view.signal('censusYear')).runAsync(); }
+                map.view.addSignalListener('censusYear', matchYear);
+                matchYear();
+            });
+
+            // Year bubble above the slider dot, shown only while the dot is held down
+            let holder = document.getElementById('slider');
+            let slider = holder.querySelector('input[type="range"]');
+            if (!slider) return;
+
+            let tip = document.createElement('div');
+            tip.id = 'yearTip';
+            holder.appendChild(tip);
+
+            let thumb = 18;   // must match the dot size in the CSS
+
+            function placeTip() {
+                let min = +slider.min, max = +slider.max, val = +slider.value;
+                let frac = (val - min) / (max - min);
+                let s = slider.getBoundingClientRect();
+                let h = holder.getBoundingClientRect();
+                tip.style.left = (s.left - h.left + thumb / 2 + frac * (s.width - thumb)) + 'px';
+                tip.style.top = (s.top - h.top - 10) + 'px';
+                tip.textContent = val;
+            }
+
+            slider.addEventListener('pointerdown', function () {
+                placeTip();
+                tip.style.display = 'block';
+            });
+            slider.addEventListener('input', placeTip);
+            function hideTip() { tip.style.display = 'none'; }
+            window.addEventListener('pointerup', hideTip);
+            window.addEventListener('pointercancel', hideTip);
+        });
+
+        // ---------- MONTRÉAL AGAINST OTHER CITIES ----------
+        drawChart('#montrealChart', folder + "Project_Vis2_Ranks.json");
+
+    </script>
+
+</body>
+
+</html>
