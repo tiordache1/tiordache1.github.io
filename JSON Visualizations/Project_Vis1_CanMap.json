@@ -1,0 +1,261 @@
+{
+  "config": {
+    "view": {
+      "continuousWidth": 300,
+      "continuousHeight": 300,
+      "stroke": null
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "geoshape",
+        "clip": true,
+        "stroke": "white",
+        "strokeJoin": "round",
+        "strokeWidth": 0.4
+      },
+      "encoding": {
+        "color": {
+          "field": "band",
+          "legend": {
+            "orient": "top-right",
+            "symbolSize": 140,
+            "symbolStrokeColor": "#999",
+            "symbolStrokeWidth": 0.5,
+            "symbolType": "square",
+            "title": "Price-to-income ratio"
+          },
+          "scale": {
+            "domain": [
+              "Under 2",
+              "2–3",
+              "3–4",
+              "4–5",
+              "5–7",
+              "7–9",
+              "9+"
+            ],
+            "range": [
+              "#2b6ca3",
+              "#6ba6cd",
+              "#b4d4e4",
+              "#f7e0a0",
+              "#f3aa5e",
+              "#dc5f3d",
+              "#981b2d"
+            ]
+          },
+          "type": "ordinal"
+        },
+        "shape": {
+          "field": "geo",
+          "type": "geojson"
+        },
+        "tooltip": [
+          {
+            "field": "division",
+            "title": "Census division",
+            "type": "nominal"
+          },
+          {
+            "field": "geo.properties.province",
+            "title": "Province / territory",
+            "type": "nominal"
+          },
+          {
+            "field": "price_income_ratio",
+            "format": ".1f",
+            "title": "Price-to-income ratio",
+            "type": "quantitative"
+          },
+          {
+            "field": "median_home_value",
+            "format": "$,.0f",
+            "title": "Median home value",
+            "type": "quantitative"
+          },
+          {
+            "field": "median_income",
+            "format": "$,.0f",
+            "title": "Median household income",
+            "type": "quantitative"
+          }
+        ]
+      },
+      "transform": [
+        {
+          "filter": "datum.olderDivision == ''"
+        }
+      ]
+    },
+    {
+      "mark": {
+        "type": "geoshape",
+        "clip": true,
+        "stroke": "white",
+        "strokeJoin": "round",
+        "strokeWidth": 0.4
+      },
+      "encoding": {
+        "color": {
+          "field": "band",
+          "legend": {
+            "orient": "top-right",
+            "symbolSize": 140,
+            "symbolStrokeColor": "#999",
+            "symbolStrokeWidth": 0.5,
+            "symbolType": "square",
+            "title": "Price-to-income ratio"
+          },
+          "scale": {
+            "domain": [
+              "Under 2",
+              "2–3",
+              "3–4",
+              "4–5",
+              "5–7",
+              "7–9",
+              "9+"
+            ],
+            "range": [
+              "#2b6ca3",
+              "#6ba6cd",
+              "#b4d4e4",
+              "#f7e0a0",
+              "#f3aa5e",
+              "#dc5f3d",
+              "#981b2d"
+            ]
+          },
+          "type": "ordinal"
+        },
+        "shape": {
+          "field": "geo",
+          "type": "geojson"
+        },
+        "tooltip": [
+          {
+            "field": "division",
+            "title": "Census division",
+            "type": "nominal"
+          },
+          {
+            "field": "geo.properties.province",
+            "title": "Province / territory",
+            "type": "nominal"
+          },
+          {
+            "field": "price_income_ratio",
+            "format": ".1f",
+            "title": "Price-to-income ratio",
+            "type": "quantitative"
+          },
+          {
+            "field": "median_home_value",
+            "format": "$,.0f",
+            "title": "Median home value",
+            "type": "quantitative"
+          },
+          {
+            "field": "median_income",
+            "format": "$,.0f",
+            "title": "Median household income",
+            "type": "quantitative"
+          },
+          {
+            "field": "olderDivision",
+            "title": "Figures from former division",
+            "type": "nominal"
+          }
+        ]
+      },
+      "transform": [
+        {
+          "filter": "datum.olderDivision != ''"
+        }
+      ]
+    }
+  ],
+  "data": {
+    "url": "https://raw.githubusercontent.com/tiordache1/tiordache1.github.io/refs/heads/main/Data/canada_price_income_ratios.csv",
+    "format": {
+      "parse": {
+        "id": "string",
+        "year": "number",
+        "median_home_value": "number",
+        "median_income": "number",
+        "price_income_ratio": "number"
+      },
+      "type": "csv"
+    }
+  },
+  "description": "Map of Canada's 293 census divisions, coloured by median home value divided by median household income before tax, with a slider for the 2001, 2006, 2011, 2016 and 2021 censuses.",
+  "height": 600,
+  "params": [
+    {
+      "name": "censusYear",
+      "bind": {
+        "input": "range",
+        "max": 2021,
+        "min": 2001,
+        "name": "Census year",
+        "step": 5,
+        "element": "#slider"
+      },
+      "value": 2021
+    }
+  ],
+  "projection": {
+    "parallels": [
+      49,
+      77
+    ],
+    "rotate": [
+      96,
+      0
+    ],
+    "type": "conicConformal"
+  },
+  "title": {
+    "text": {
+      "expr": "'Canada, Price-to-Income Ratio by Census Division, ' + censusYear"
+    },
+    "anchor": "start",
+    "offset": 10,
+    "subtitle": "Median Home Value Divided by Median Household Income Before Tax"
+  },
+  "transform": [
+    {
+      "filter": "(datum.year === censusYear)"
+    },
+    {
+      "lookup": "id",
+      "as": "geo",
+      "from": {
+        "data": {
+          "url": "https://raw.githubusercontent.com/tiordache1/tiordache1.github.io/refs/heads/main/Data/canada_census_divisions.topojson",
+          "format": {
+            "feature": "census_divisions",
+            "type": "topojson"
+          }
+        },
+        "key": "id"
+      }
+    },
+    {
+      "calculate": "trim(replace(replace(datum.name, / \\([^)]*\\)$/, ''), /\\s+/g, ' '))",
+      "as": "division"
+    },
+    {
+      "calculate": "datum.figures_from ? trim(replace(replace(datum.figures_from, / \\([^)]*\\)$/, ''), /\\s+/g, ' ')) : ''",
+      "as": "olderDivision"
+    },
+    {
+      "calculate": "if((datum.price_income_ratio < 2),'Under 2',if((datum.price_income_ratio < 3),'2–3',if((datum.price_income_ratio < 4),'3–4',if((datum.price_income_ratio < 5),'4–5',if((datum.price_income_ratio < 7),'5–7',if((datum.price_income_ratio < 9),'7–9','9+'))))))",
+      "as": "band"
+    }
+  ],
+  "width": 850,
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json"
+}
