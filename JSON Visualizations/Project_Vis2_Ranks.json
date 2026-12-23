@@ -92,7 +92,7 @@
       },
       "transform": [
         {
-          "filter": "datum.city != (hoveredCity.city ? hoveredCity.city[0] : 'Montréal')"
+          "filter": "datum.city != ((hoveredName.city && hoveredName.city[0]) || (nearestLine.city && nearestLine.city[0]) || 'Montréal')"
         }
       ]
     },
@@ -178,7 +178,7 @@
       },
       "transform": [
         {
-          "filter": "datum.city == (hoveredCity.city ? hoveredCity.city[0] : 'Montréal')"
+          "filter": "datum.city == ((hoveredName.city && hoveredName.city[0]) || (nearestLine.city && nearestLine.city[0]) || 'Montréal')"
         }
       ]
     },
@@ -263,7 +263,7 @@
       },
       "transform": [
         {
-          "filter": "datum.city != (hoveredCity.city ? hoveredCity.city[0] : 'Montréal')"
+          "filter": "datum.city != ((hoveredName.city && hoveredName.city[0]) || (nearestLine.city && nearestLine.city[0]) || 'Montréal')"
         },
         {
           "filter": "(datum.year === 2021)"
@@ -352,7 +352,7 @@
       },
       "transform": [
         {
-          "filter": "datum.city == (hoveredCity.city ? hoveredCity.city[0] : 'Montréal')"
+          "filter": "datum.city == ((hoveredName.city && hoveredName.city[0]) || (nearestLine.city && nearestLine.city[0]) || 'Montréal')"
         },
         {
           "filter": "(datum.year === 2021)"
@@ -361,90 +361,10 @@
     },
     {
       "mark": {
-        "type": "line",
-        "interpolate": "monotone",
-        "opacity": 0,
-        "strokeCap": "round",
-        "strokeJoin": "round",
-        "strokeWidth": 12
-      },
-      "encoding": {
-        "detail": {
-          "field": "city",
-          "type": "nominal"
-        },
-        "x": {
-          "axis": {
-            "domain": true,
-            "domainColor": "black",
-            "domainWidth": 1,
-            "format": "d",
-            "grid": false,
-            "labelPadding": 5,
-            "tickColor": "black",
-            "tickSize": 6,
-            "tickWidth": 1,
-            "ticks": true,
-            "values": [
-              2001,
-              2005,
-              2009,
-              2013,
-              2017,
-              2021
-            ]
-          },
-          "field": "year",
-          "scale": {
-            "domain": [
-              2000.5,
-              2021.2
-            ],
-            "nice": false
-          },
-          "title": null,
-          "type": "quantitative"
-        },
-        "y": {
-          "axis": {
-            "domain": true,
-            "domainColor": "black",
-            "domainWidth": 1,
-            "gridColor": "#e6ebe8",
-            "labelPadding": 5,
-            "tickColor": "black",
-            "tickSize": 6,
-            "tickWidth": 1,
-            "ticks": true,
-            "values": [
-              1,
-              5,
-              10,
-              15,
-              20
-            ]
-          },
-          "field": "rank",
-          "scale": {
-            "domain": [
-              0.4,
-              20.6
-            ],
-            "nice": false,
-            "reverse": true,
-            "zero": false
-          },
-          "title": null,
-          "type": "quantitative"
-        }
-      }
-    },
-    {
-      "mark": {
         "type": "point",
         "filled": true,
         "opacity": 0,
-        "size": 110
+        "size": 70
       },
       "encoding": {
         "tooltip": [
@@ -536,7 +456,8 @@
           "title": null,
           "type": "quantitative"
         }
-      }
+      },
+      "name": "view_bebb778459b9edce_4"
     },
     {
       "mark": {
@@ -559,7 +480,7 @@
           "field": "bottom"
         }
       },
-      "name": "view_b94f5746577b64ac_6",
+      "name": "view_b94f5746577b64ac_5",
       "transform": [
         {
           "filter": "(datum.year === 2021)"
@@ -592,7 +513,22 @@
   "height": 500,
   "params": [
     {
-      "name": "hoveredCity",
+      "name": "nearestLine",
+      "select": {
+        "type": "point",
+        "clear": "pointerout",
+        "fields": [
+          "city"
+        ],
+        "nearest": true,
+        "on": "pointerover"
+      },
+      "views": [
+        "view_bebb778459b9edce_4"
+      ]
+    },
+    {
+      "name": "hoveredName",
       "select": {
         "type": "point",
         "clear": "pointerout",
@@ -602,7 +538,7 @@
         "on": "pointerover"
       },
       "views": [
-        "view_b94f5746577b64ac_6"
+        "view_b94f5746577b64ac_5"
       ]
     },
     {
@@ -625,10 +561,7 @@
     },
     "anchor": "start",
     "offset": 22,
-    "subtitle": [
-      "Canada's 20 Largest Metropolitan Areas, 1 = Highest Rate That Year",
-      "Hover over a city's name to highlight it"
-    ],
+    "subtitle": "Canada's 20 Largest Metropolitan Areas, 1 = Highest Rate That Year",
     "subtitlePadding": 5
   },
   "transform": [
