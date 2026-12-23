@@ -144,11 +144,11 @@
         .panel .vega-embed .vega-actions { top: 12px; right: -22px; text-align: left; }
         .chart-error { margin: 0; color: var(--muted); }
 
-        /* ---------- YEAR SLIDER: same as Coding Challenge 9 ---------- */
-        #slider { position: relative; margin-top: 16px; text-align: center; }   /* relative: lets the year bubble sit above the slider */
+        /* ---------- YEAR SLIDERS: same as Coding Challenge 9. Shared by the map and the condo chart ---------- */
+        .year-slider { position: relative; margin-top: 16px; text-align: center; }   /* relative: lets the year bubble sit above the slider */
 
-        /* "Census year" on its own line above, 2001 | slider | 2021 below */
-        #slider .vega-bind label {
+        /* the slider's name on its own line above; first year | slider | last year below */
+        .year-slider .vega-bind label {
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
@@ -159,14 +159,18 @@
             font-size: 13px;
         }
 
-        #slider .vega-bind-name { flex-basis: 100%; margin-bottom: 26px; font-size: 15px; font-weight: 700; text-align: center; }
-        #slider .vega-bind label::before { content: "2001"; order: 1; }
-        #slider .vega-bind label::after  { content: "2021"; order: 3; }
+        .year-slider .vega-bind-name { flex-basis: 100%; margin-bottom: 26px; font-size: 15px; font-weight: 700; text-align: center; }
+        .year-slider .vega-bind label::before { order: 1; }
+        .year-slider .vega-bind label::after  { order: 3; }
+        #slider .vega-bind label::before { content: "2001"; }
+        #slider .vega-bind label::after  { content: "2021"; }
+        #condoSlider .vega-bind label::before { content: "2007"; }
+        #condoSlider .vega-bind label::after  { content: "2024"; }
 
         /* hide the built-in number that changes as the slider moves */
-        #slider input[type="range"] + span { display: none; }
+        .year-slider input[type="range"] + span { display: none; }
 
-        #slider input[type="range"] {
+        .year-slider input[type="range"] {
             order: 2;
             -webkit-appearance: none;
             appearance: none;
@@ -179,7 +183,7 @@
             cursor: pointer;
         }
 
-        #slider input[type="range"]::-webkit-slider-thumb {
+        .year-slider input[type="range"]::-webkit-slider-thumb {
             -webkit-appearance: none;
             appearance: none;
             width: 18px;
@@ -190,7 +194,7 @@
             box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
         }
 
-        #slider input[type="range"]::-moz-range-thumb {
+        .year-slider input[type="range"]::-moz-range-thumb {
             box-sizing: border-box;
             width: 18px;
             height: 18px;
@@ -200,11 +204,11 @@
             box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
         }
 
-        #slider input[type="range"]::-moz-range-track    { background: transparent; }
-        #slider input[type="range"]::-moz-range-progress { background: transparent; }
+        .year-slider input[type="range"]::-moz-range-track    { background: transparent; }
+        .year-slider input[type="range"]::-moz-range-progress { background: transparent; }
 
         /* the year bubble shown above the dot while it is held down */
-        #yearTip {
+        .year-tip {
             display: none;
             position: absolute;
             transform: translate(-50%, -100%);
@@ -217,7 +221,7 @@
             pointer-events: none;
         }
 
-        #yearTip::after {
+        .year-tip::after {
             content: "";
             position: absolute;
             top: 100%;
@@ -228,6 +232,10 @@
         }
 
         #citiesChart { margin-top: 28px; }
+
+        /* the condo chart's slider sits in the gap the chart leaves under its subtitle */
+        #condoPlot { position: relative; }
+        #condoSlider { position: absolute; top: 42px; left: 0; right: 0; margin: 0; }
 
         /* ---------- TOGGLE: two joined buttons that switch the rank chart ---------- */
         #measure { margin-bottom: 26px; text-align: center; }
@@ -264,9 +272,9 @@
             .section { margin-bottom: 16px; padding: 26px 18px; }
             .panel { padding: 32px 12px 18px; }
             .scroll { overflow-x: auto; }
-            #citiesChart, #montrealChart { min-width: 620px; }   /* swipe sideways rather than shrink the text away */
+            #citiesChart, #montrealChart, #condoPlot { min-width: 620px; }   /* swipe sideways rather than shrink the text away */
             .scroll .vega-embed details { display: none; }
-            #slider input[type="range"] { width: 55%; }
+            .year-slider input[type="range"] { width: 55%; }
         }
 
     </style>
@@ -299,7 +307,7 @@
             <h2>Price-to-Income Ratios Across Canada</h2>
             <div class="panel">
                 <div class="scroll"><figure class="chart" id="mapChart"></figure></div>
-                <div id="slider"></div>
+                <div class="year-slider" id="slider"></div>
                 <div class="scroll"><figure class="chart" id="citiesChart"></figure></div>
             </div>
 
@@ -342,6 +350,33 @@
 
         </section>
 
+        <!-- SCATTERPLOT: rented condos against rent as a share of income, 16 metropolitan areas, 2007-2024 -->
+        <section class="section" id="condos">
+            <h2>Rented Condos and Rent Burden</h2>
+            <div class="panel">
+                <div class="scroll">
+                    <div id="condoPlot">
+                        <figure class="chart" id="condoChart"></figure>
+                        <div class="year-slider" id="condoSlider"></div>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Data sources</h3>
+            <p>
+                The share of condo apartments rented out and median two-bedroom rents are from the Canada Mortgage and Housing Corporation's
+                <a href="https://www03.cmhc-schl.gc.ca/hmip-pimh/en">Housing Market Information Portal</a>.
+                Median household income before tax is from <a href="https://www.cmhc-schl.gc.ca/professionals/housing-markets-data-and-research/housing-data/data-tables/household-characteristics/real-median-total-household-income-before-taxes">CMHC's income tables</a>.
+                Rents were adjusted for inflation using Statistics Canada table <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000501">18-10-0005-01</a>.
+                Income covers all households, owners included, so the percentage compares rent with what a typical household earns, not with what renters earn.
+                Rents are for purpose-built rentals, not condos, and include long-term tenants.
+                Cities appear in the year they join CMHC's condo survey.
+            </p>
+            <p>
+                The Python notebook used to pull and create the data is available <a href="https://github.com/tiordache1/tiordache1.github.io/blob/main/Notebooks/Make_Vis3_Data.ipynb">here</a>, and the notebook used to build the data visualization is available <a href="https://github.com/tiordache1/tiordache1.github.io/blob/main/Notebooks/Make_Vis3.ipynb">here</a>.
+            </p>
+        </section>
+
     </main>
 
     <footer class="footer">
@@ -367,26 +402,15 @@
             });
         }
 
-        // ---------- MAP WITH YEAR SLIDER ----------
-        let folder = root + "JSON Visualizations/";
-
-        drawChart('#mapChart', folder + "Project_Vis1_CanMap.json").then(function (map) {
-
-            // Close-ups of the three cities: a second chart that follows the main map's slider
-            drawChart('#citiesChart', folder + "Project_Vis1_CityMap.json").then(function (cities) {
-                if (!map || !cities) return;
-                function matchYear() { cities.view.signal('censusYear', map.view.signal('censusYear')).runAsync(); }
-                map.view.addSignalListener('censusYear', matchYear);
-                matchYear();
-            });
-
-            // Year bubble above the slider dot, shown only while the dot is held down
-            let holder = document.getElementById('slider');
+        // ---------- YEAR BUBBLE ----------
+        // Shows the year above a slider's dot, only while the dot is held down
+        function addYearBubble(holderId) {
+            let holder = document.getElementById(holderId);
             let slider = holder.querySelector('input[type="range"]');
             if (!slider) return;
 
             let tip = document.createElement('div');
-            tip.id = 'yearTip';
+            tip.className = 'year-tip';
             holder.appendChild(tip);
 
             let thumb = 18;   // must match the dot size in the CSS
@@ -409,10 +433,29 @@
             function hideTip() { tip.style.display = 'none'; }
             window.addEventListener('pointerup', hideTip);
             window.addEventListener('pointercancel', hideTip);
+        }
+
+        // ---------- MAP WITH YEAR SLIDER ----------
+        let folder = root + "JSON Visualizations/";
+
+        drawChart('#mapChart', folder + "Project_Vis1_CanMap.json").then(function (map) {
+
+            // Close-ups of the three cities: a second chart that follows the main map's slider
+            drawChart('#citiesChart', folder + "Project_Vis1_CityMap.json").then(function (cities) {
+                if (!map || !cities) return;
+                function matchYear() { cities.view.signal('censusYear', map.view.signal('censusYear')).runAsync(); }
+                map.view.addSignalListener('censusYear', matchYear);
+                matchYear();
+            });
+
+            addYearBubble('slider');
         });
 
         // ---------- MONTRÉAL AGAINST OTHER CITIES ----------
         drawChart('#montrealChart', folder + "Project_Vis2_Ranks.json");
+
+        // ---------- RENTED CONDOS AND RENT BURDEN ----------
+        drawChart('#condoChart', folder + "Project_Vis3_Scatter.json").then(function () { addYearBubble('condoSlider'); });
 
     </script>
 
