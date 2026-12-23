@@ -13,52 +13,30 @@
     {
       "mark": {
         "type": "line",
+        "color": "#8a9791",
         "interpolate": "monotone",
+        "opacity": 0.4,
         "strokeCap": "round",
-        "strokeJoin": "round"
+        "strokeJoin": "round",
+        "strokeWidth": 1.75
       },
       "encoding": {
-        "color": {
-          "condition": [
-            {
-              "param": "hoveredCity",
-              "value": "#17231f",
-              "empty": false
-            }
-          ],
-          "value": "#8a9791"
-        },
         "detail": {
           "field": "city",
           "type": "nominal"
         },
-        "opacity": {
-          "condition": [
-            {
-              "param": "hoveredCity",
-              "value": 0.9,
-              "empty": false
-            }
-          ],
-          "value": 0.4
-        },
-        "strokeWidth": {
-          "condition": [
-            {
-              "param": "hoveredCity",
-              "value": 2.5,
-              "empty": false
-            }
-          ],
-          "value": 1.75
-        },
         "x": {
           "axis": {
-            "domain": false,
+            "domain": true,
+            "domainColor": "black",
+            "domainWidth": 1,
             "format": "d",
             "grid": false,
-            "labelPadding": 14,
-            "ticks": false,
+            "labelPadding": 5,
+            "tickColor": "black",
+            "tickSize": 6,
+            "tickWidth": 1,
+            "ticks": true,
             "values": [
               2001,
               2005,
@@ -71,8 +49,8 @@
           "field": "year",
           "scale": {
             "domain": [
-              2001,
-              2021
+              2000.5,
+              2021.2
             ],
             "nice": false
           },
@@ -81,10 +59,15 @@
         },
         "y": {
           "axis": {
-            "domain": false,
+            "domain": true,
+            "domainColor": "black",
+            "domainWidth": 1,
             "gridColor": "#e6ebe8",
-            "labelPadding": 12,
-            "ticks": false,
+            "labelPadding": 5,
+            "tickColor": "black",
+            "tickSize": 6,
+            "tickWidth": 1,
+            "ticks": true,
             "values": [
               1,
               5,
@@ -96,8 +79,8 @@
           "field": "rank",
           "scale": {
             "domain": [
-              1,
-              20
+              0.4,
+              20.6
             ],
             "nice": false,
             "reverse": true,
@@ -109,7 +92,7 @@
       },
       "transform": [
         {
-          "filter": "(datum.city !== 'Montréal')"
+          "filter": "datum.city != (hoveredCity.city ? hoveredCity.city[0] : 'Montréal')"
         }
       ]
     },
@@ -130,11 +113,16 @@
       "encoding": {
         "x": {
           "axis": {
-            "domain": false,
+            "domain": true,
+            "domainColor": "black",
+            "domainWidth": 1,
             "format": "d",
             "grid": false,
-            "labelPadding": 14,
-            "ticks": false,
+            "labelPadding": 5,
+            "tickColor": "black",
+            "tickSize": 6,
+            "tickWidth": 1,
+            "ticks": true,
             "values": [
               2001,
               2005,
@@ -147,8 +135,8 @@
           "field": "year",
           "scale": {
             "domain": [
-              2001,
-              2021
+              2000.5,
+              2021.2
             ],
             "nice": false
           },
@@ -157,10 +145,15 @@
         },
         "y": {
           "axis": {
-            "domain": false,
+            "domain": true,
+            "domainColor": "black",
+            "domainWidth": 1,
             "gridColor": "#e6ebe8",
-            "labelPadding": 12,
-            "ticks": false,
+            "labelPadding": 5,
+            "tickColor": "black",
+            "tickSize": 6,
+            "tickWidth": 1,
+            "ticks": true,
             "values": [
               1,
               5,
@@ -172,8 +165,8 @@
           "field": "rank",
           "scale": {
             "domain": [
-              1,
-              20
+              0.4,
+              20.6
             ],
             "nice": false,
             "reverse": true,
@@ -185,7 +178,7 @@
       },
       "transform": [
         {
-          "filter": "(datum.city === 'Montréal')"
+          "filter": "datum.city == (hoveredCity.city ? hoveredCity.city[0] : 'Montréal')"
         }
       ]
     },
@@ -194,31 +187,27 @@
         "type": "text",
         "align": "left",
         "baseline": "middle",
+        "color": "#68766f",
         "dx": 12,
         "fontSize": 12
       },
       "encoding": {
-        "color": {
-          "condition": [
-            {
-              "param": "hoveredCity",
-              "value": "#17231f",
-              "empty": false
-            }
-          ],
-          "value": "#68766f"
-        },
         "text": {
           "field": "city",
           "type": "nominal"
         },
         "x": {
           "axis": {
-            "domain": false,
+            "domain": true,
+            "domainColor": "black",
+            "domainWidth": 1,
             "format": "d",
             "grid": false,
-            "labelPadding": 14,
-            "ticks": false,
+            "labelPadding": 5,
+            "tickColor": "black",
+            "tickSize": 6,
+            "tickWidth": 1,
+            "ticks": true,
             "values": [
               2001,
               2005,
@@ -231,8 +220,8 @@
           "field": "year",
           "scale": {
             "domain": [
-              2001,
-              2021
+              2000.5,
+              2021.2
             ],
             "nice": false
           },
@@ -241,10 +230,15 @@
         },
         "y": {
           "axis": {
-            "domain": false,
+            "domain": true,
+            "domainColor": "black",
+            "domainWidth": 1,
             "gridColor": "#e6ebe8",
-            "labelPadding": 12,
-            "ticks": false,
+            "labelPadding": 5,
+            "tickColor": "black",
+            "tickSize": 6,
+            "tickWidth": 1,
+            "ticks": true,
             "values": [
               1,
               5,
@@ -256,8 +250,8 @@
           "field": "rank",
           "scale": {
             "domain": [
-              1,
-              20
+              0.4,
+              20.6
             ],
             "nice": false,
             "reverse": true,
@@ -269,7 +263,7 @@
       },
       "transform": [
         {
-          "filter": "(datum.city !== 'Montréal')"
+          "filter": "datum.city != (hoveredCity.city ? hoveredCity.city[0] : 'Montréal')"
         },
         {
           "filter": "(datum.year === 2021)"
@@ -293,11 +287,16 @@
         },
         "x": {
           "axis": {
-            "domain": false,
+            "domain": true,
+            "domainColor": "black",
+            "domainWidth": 1,
             "format": "d",
             "grid": false,
-            "labelPadding": 14,
-            "ticks": false,
+            "labelPadding": 5,
+            "tickColor": "black",
+            "tickSize": 6,
+            "tickWidth": 1,
+            "ticks": true,
             "values": [
               2001,
               2005,
@@ -310,8 +309,8 @@
           "field": "year",
           "scale": {
             "domain": [
-              2001,
-              2021
+              2000.5,
+              2021.2
             ],
             "nice": false
           },
@@ -320,10 +319,15 @@
         },
         "y": {
           "axis": {
-            "domain": false,
+            "domain": true,
+            "domainColor": "black",
+            "domainWidth": 1,
             "gridColor": "#e6ebe8",
-            "labelPadding": 12,
-            "ticks": false,
+            "labelPadding": 5,
+            "tickColor": "black",
+            "tickSize": 6,
+            "tickWidth": 1,
+            "ticks": true,
             "values": [
               1,
               5,
@@ -335,8 +339,8 @@
           "field": "rank",
           "scale": {
             "domain": [
-              1,
-              20
+              0.4,
+              20.6
             ],
             "nice": false,
             "reverse": true,
@@ -348,7 +352,7 @@
       },
       "transform": [
         {
-          "filter": "(datum.city === 'Montréal')"
+          "filter": "datum.city == (hoveredCity.city ? hoveredCity.city[0] : 'Montréal')"
         },
         {
           "filter": "(datum.year === 2021)"
@@ -357,10 +361,90 @@
     },
     {
       "mark": {
+        "type": "line",
+        "interpolate": "monotone",
+        "opacity": 0,
+        "strokeCap": "round",
+        "strokeJoin": "round",
+        "strokeWidth": 12
+      },
+      "encoding": {
+        "detail": {
+          "field": "city",
+          "type": "nominal"
+        },
+        "x": {
+          "axis": {
+            "domain": true,
+            "domainColor": "black",
+            "domainWidth": 1,
+            "format": "d",
+            "grid": false,
+            "labelPadding": 5,
+            "tickColor": "black",
+            "tickSize": 6,
+            "tickWidth": 1,
+            "ticks": true,
+            "values": [
+              2001,
+              2005,
+              2009,
+              2013,
+              2017,
+              2021
+            ]
+          },
+          "field": "year",
+          "scale": {
+            "domain": [
+              2000.5,
+              2021.2
+            ],
+            "nice": false
+          },
+          "title": null,
+          "type": "quantitative"
+        },
+        "y": {
+          "axis": {
+            "domain": true,
+            "domainColor": "black",
+            "domainWidth": 1,
+            "gridColor": "#e6ebe8",
+            "labelPadding": 5,
+            "tickColor": "black",
+            "tickSize": 6,
+            "tickWidth": 1,
+            "ticks": true,
+            "values": [
+              1,
+              5,
+              10,
+              15,
+              20
+            ]
+          },
+          "field": "rank",
+          "scale": {
+            "domain": [
+              0.4,
+              20.6
+            ],
+            "nice": false,
+            "reverse": true,
+            "zero": false
+          },
+          "title": null,
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "mark": {
         "type": "point",
         "filled": true,
         "opacity": 0,
-        "size": 70
+        "size": 110
       },
       "encoding": {
         "tooltip": [
@@ -390,11 +474,16 @@
         ],
         "x": {
           "axis": {
-            "domain": false,
+            "domain": true,
+            "domainColor": "black",
+            "domainWidth": 1,
             "format": "d",
             "grid": false,
-            "labelPadding": 14,
-            "ticks": false,
+            "labelPadding": 5,
+            "tickColor": "black",
+            "tickSize": 6,
+            "tickWidth": 1,
+            "ticks": true,
             "values": [
               2001,
               2005,
@@ -407,8 +496,8 @@
           "field": "year",
           "scale": {
             "domain": [
-              2001,
-              2021
+              2000.5,
+              2021.2
             ],
             "nice": false
           },
@@ -417,10 +506,15 @@
         },
         "y": {
           "axis": {
-            "domain": false,
+            "domain": true,
+            "domainColor": "black",
+            "domainWidth": 1,
             "gridColor": "#e6ebe8",
-            "labelPadding": 12,
-            "ticks": false,
+            "labelPadding": 5,
+            "tickColor": "black",
+            "tickSize": 6,
+            "tickWidth": 1,
+            "ticks": true,
             "values": [
               1,
               5,
@@ -432,8 +526,8 @@
           "field": "rank",
           "scale": {
             "domain": [
-              1,
-              20
+              0.4,
+              20.6
             ],
             "nice": false,
             "reverse": true,
@@ -442,8 +536,43 @@
           "title": null,
           "type": "quantitative"
         }
+      }
+    },
+    {
+      "mark": {
+        "type": "rect",
+        "cursor": "pointer",
+        "opacity": 0
       },
-      "name": "view_617576be81985430_4"
+      "encoding": {
+        "x": {
+          "value": 622
+        },
+        "x2": {
+          "value": 810
+        },
+        "y": {
+          "field": "top",
+          "type": "quantitative"
+        },
+        "y2": {
+          "field": "bottom"
+        }
+      },
+      "name": "view_b94f5746577b64ac_6",
+      "transform": [
+        {
+          "filter": "(datum.year === 2021)"
+        },
+        {
+          "calculate": "datum.rank - 0.5",
+          "as": "top"
+        },
+        {
+          "calculate": "datum.rank + 0.5",
+          "as": "bottom"
+        }
+      ]
     }
   ],
   "data": {
@@ -459,7 +588,7 @@
       "type": "csv"
     }
   },
-  "description": "Chart ranking Canada's 20 largest metropolitan areas from 1 (highest) to 20 (lowest) each year from 2001 to 2021, with Montréal highlighted. A toggle switches between new immigrants and housing starts, both per 1,000 residents.",
+  "description": "Chart ranking Canada's 20 largest metropolitan areas from 1 (highest) to 20 (lowest) each year from 2001 to 2021, with Montréal highlighted unless another city is hovered over. A toggle switches between new immigrants and housing starts, both per 1,000 residents.",
   "height": 500,
   "params": [
     {
@@ -470,11 +599,10 @@
         "fields": [
           "city"
         ],
-        "nearest": true,
         "on": "pointerover"
       },
       "views": [
-        "view_617576be81985430_4"
+        "view_b94f5746577b64ac_6"
       ]
     },
     {
@@ -497,7 +625,10 @@
     },
     "anchor": "start",
     "offset": 22,
-    "subtitle": "Canada's 20 Largest Metropolitan Areas, 1 = Highest Rate That Year",
+    "subtitle": [
+      "Canada's 20 Largest Metropolitan Areas, 1 = Highest Rate That Year",
+      "Hover over a city's name to highlight it"
+    ],
     "subtitlePadding": 5
   },
   "transform": [
