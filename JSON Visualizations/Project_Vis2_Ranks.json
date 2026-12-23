@@ -447,7 +447,7 @@
     }
   ],
   "data": {
-    "url": "https://raw.githubusercontent.com/tiordache1/tiordache1.github.io/refs/heads/main/Data/canada_metro_immigration_housing.csv",
+    "url": "https://raw.githubusercontent.com/tiordache1/tiordache1.github.io/refs/heads/main/Data/Vis2Data.csv",
     "format": {
       "parse": {
         "year": "number",

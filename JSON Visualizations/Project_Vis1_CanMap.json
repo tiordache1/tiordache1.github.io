@@ -178,7 +178,7 @@
     }
   ],
   "data": {
-    "url": "https://raw.githubusercontent.com/tiordache1/tiordache1.github.io/refs/heads/main/Data/canada_price_income_ratios.csv",
+    "url": "https://raw.githubusercontent.com/tiordache1/tiordache1.github.io/refs/heads/main/Data/Vis1Data.csv",
     "format": {
       "parse": {
         "id": "string",
