@@ -235,7 +235,12 @@
 
         /* the condo chart's slider sits in the gap the chart leaves under its subtitle */
         #condoPlot { position: relative; }
-        #condoSlider { position: absolute; top: 42px; left: 0; right: 0; margin: 0; }
+        #condoSlider { position: absolute; top: 60px; left: 0; right: 0; margin: 0; }
+        #condoSlider .vega-bind-name { margin-bottom: 2px; }
+
+        /* "Year" sits close above this slider, so its year bubble goes below the dot instead */
+        #condoSlider .year-tip { transform: translate(-50%, 32px); }
+        #condoSlider .year-tip::after { top: auto; bottom: 100%; border-top-color: transparent; border-bottom-color: var(--ink); }
 
         /* ---------- TOGGLE: two joined buttons that switch the rank chart ---------- */
         #measure { margin-bottom: 26px; text-align: center; }
@@ -263,6 +268,8 @@
         .footer a:hover { text-decoration-thickness: 2px; }
 
         /* ---------- SMALLER SCREENS ---------- */
+        @media (max-width: 860px) { #condoSlider { top: 40px; } }   /* the chart shrinks here, and so does its gap */
+
         @media (max-width: 640px) {
             .topbar, .site-header, main, .footer { width: calc(100% - 24px); }
             .topbar { padding: 16px 0 14px; }
