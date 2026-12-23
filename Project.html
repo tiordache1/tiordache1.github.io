@@ -303,10 +303,20 @@
                 <div class="scroll"><figure class="chart" id="citiesChart"></figure></div>
             </div>
 
-            <!-- DATA SOURCES: placeholder, to be written -->
             <h3>Data sources</h3>
             <p>
-                [Placeholder: discussion of data sources goes here.]
+                Median home values for 2001 and 2006 are from census tables
+                <a href="https://www12.statcan.gc.ca/english/census01/products/standard/themes/Rp-eng.cfm?LANG=E&amp;APATH=3&amp;DETAIL=1&amp;DIM=0&amp;FL=A&amp;FREE=0&amp;GC=0&amp;GID=0&amp;GK=0&amp;GRP=1&amp;PID=67532&amp;PRID=0&amp;PTYPE=55430,53293,55440,55496,71090&amp;S=0&amp;SHOWALL=0&amp;SUB=0&amp;Temporal=2001&amp;THEME=55&amp;VID=0&amp;VNAMEE=&amp;VNAMEF=">95F0446XCB01006</a> and
+                <a href="https://www12.statcan.gc.ca/census-recensement/2006/dp-pd/tbt/Rp-eng.cfm?LANG=E&amp;APATH=3&amp;DETAIL=0&amp;DIM=0&amp;FL=A&amp;FREE=0&amp;GC=0&amp;GID=0&amp;GK=0&amp;GRP=1&amp;PID=93626&amp;PRID=0&amp;PTYPE=88971,97154&amp;S=0&amp;SHOWALL=0&amp;SUB=0&amp;Temporal=2006&amp;THEME=69&amp;VID=0">97-554-XCB2006043</a>;
+                all other figures were retrieved through <a href="https://censusmapper.ca/maps/897?z=10.13&lat=49.2204&lng=-123.0125">CensusMapper's API</a>.
+                Boundaries are adapted from <a href="https://github.com/pachadotdev/canadamaps">canadamaps</a>.
+                Median home values are owners' own estimates of what their home would sell for.
+                Household income is before tax, for the year before each census.
+                A few divisions were created or redrawn after the 2001 or 2006 census. For those years, they show the figures of the earlier division, which is named when you hover over them.
+            </p>
+
+            <p>
+                The Python notebook used to pull and create the data is available <a href="https://github.com/tiordache1/tiordache1.github.io/blob/main/Notebooks/Make_Vis1_Data.ipynb">here</a>, and the notebook used to build the data visualization is available <a href="https://github.com/tiordache1/tiordache1.github.io/blob/main/Notebooks/Make_Vis1.ipynb">here</a>.
             </p>
         </section>
 
@@ -320,12 +330,16 @@
 
             <h3>Data sources</h3>
             <p>
-                Statistics Canada, tables <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710014801">17-10-0148-01</a> (population),
-                <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710014901">17-10-0149-01</a> (immigrants) and
-                <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3410014801">34-10-0148-01</a> (housing starts, collected by CMHC).
-                Immigrants are new permanent residents, counted from July of the year shown to the following June.
+                Data is from Statistics Canada, tables <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710014801">17-10-0148-01</a> (population),
+                <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710014901">17-10-0149-01</a> (immigration) and
+                <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3410014801">34-10-0148-01</a> (housing starts, collected by the Canada Mortgage and Housing Corporation).
+                Immigrants are new permanent residents only (i.e, no temporary workers), counted from July of the year shown to the following June.
                 Housing starts are counted by calendar year. Cities are ranked on each rate, year by year.
             </p>
+            <p>
+                The Python notebook used to pull and create the data is available <a href="https://github.com/tiordache1/tiordache1.github.io/blob/main/Notebooks/Make_Vis2_Data.ipynb">here</a>, and the notebook used to build the data visualization is available <a href="https://github.com/tiordache1/tiordache1.github.io/blob/main/Notebooks/Make_Vis2.ipynb">here</a>.
+            </p>
+
         </section>
 
     </main>
