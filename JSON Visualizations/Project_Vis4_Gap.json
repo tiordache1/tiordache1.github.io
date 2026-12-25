@@ -1,0 +1,750 @@
+{
+  "config": {
+    "view": {
+      "continuousWidth": 300,
+      "continuousHeight": 300,
+      "stroke": null
+    },
+    "axis": {
+      "labelFontSize": 12
+    }
+  },
+  "layer": [
+    {
+      "data": {
+        "name": "empty"
+      },
+      "mark": {
+        "type": "rule",
+        "color": "#46534d",
+        "strokeWidth": 1.4
+      },
+      "encoding": {
+        "x": {
+          "value": 210.0
+        },
+        "x2": {
+          "value": 244.0
+        },
+        "y": {
+          "value": 502
+        }
+      }
+    },
+    {
+      "data": {
+        "name": "empty"
+      },
+      "mark": {
+        "type": "point",
+        "color": "#46534d",
+        "filled": true,
+        "opacity": 1,
+        "shape": "triangle-right",
+        "size": 60
+      },
+      "encoding": {
+        "x": {
+          "value": 247.0
+        },
+        "y": {
+          "value": 502
+        }
+      }
+    },
+    {
+      "data": {
+        "name": "empty"
+      },
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "angle": 0,
+        "baseline": "middle",
+        "color": "#46534d",
+        "fontSize": 13,
+        "text": "Housing weighs more heavily on youth"
+      },
+      "encoding": {
+        "x": {
+          "value": 260.0
+        },
+        "y": {
+          "value": 502
+        }
+      }
+    },
+    {
+      "data": {
+        "name": "empty"
+      },
+      "mark": {
+        "type": "rule",
+        "color": "#46534d",
+        "strokeWidth": 1.4
+      },
+      "encoding": {
+        "x": {
+          "value": -60
+        },
+        "y": {
+          "value": 320.0
+        },
+        "y2": {
+          "value": 286.0
+        }
+      }
+    },
+    {
+      "data": {
+        "name": "empty"
+      },
+      "mark": {
+        "type": "point",
+        "color": "#46534d",
+        "filled": true,
+        "opacity": 1,
+        "shape": "triangle-up",
+        "size": 60
+      },
+      "encoding": {
+        "x": {
+          "value": -60
+        },
+        "y": {
+          "value": 283.0
+        }
+      }
+    },
+    {
+      "data": {
+        "name": "empty"
+      },
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "angle": 270,
+        "baseline": "middle",
+        "color": "#46534d",
+        "fontSize": 13,
+        "text": "More youth outmigration"
+      },
+      "encoding": {
+        "x": {
+          "value": -60
+        },
+        "y": {
+          "value": 270.0
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "point",
+        "color": "#8a9791",
+        "filled": true,
+        "opacity": 1,
+        "size": 130,
+        "stroke": "white",
+        "strokeWidth": 1.5
+      },
+      "encoding": {
+        "shape": {
+          "field": "row_type",
+          "legend": null,
+          "scale": {
+            "domain": [
+              "city",
+              "average"
+            ],
+            "range": [
+              "circle",
+              "diamond"
+            ]
+          },
+          "type": "nominal"
+        },
+        "x": {
+          "axis": {
+            "domain": true,
+            "domainColor": "black",
+            "grid": false,
+            "labelPadding": 5,
+            "tickColor": "black",
+            "tickSize": 6,
+            "ticks": true,
+            "titleFontSize": 13,
+            "titleFontWeight": "bold",
+            "titlePadding": 12,
+            "values": [
+              -2,
+              0,
+              2,
+              4,
+              6,
+              8,
+              10,
+              12
+            ]
+          },
+          "field": "shelter_gap",
+          "scale": {
+            "domain": [
+              -2,
+              12
+            ],
+            "nice": false
+          },
+          "title": "Gap in Shelter Costs as a Percentage of Household Income (Young Minus Old)",
+          "type": "quantitative"
+        },
+        "y": {
+          "axis": {
+            "domain": true,
+            "domainColor": "black",
+            "format": "d",
+            "grid": false,
+            "labelPadding": 5,
+            "tickColor": "black",
+            "tickSize": 6,
+            "ticks": true,
+            "titleFontSize": 13,
+            "titleFontWeight": "bold",
+            "titlePadding": 12,
+            "values": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          "field": "leaver_gap",
+          "scale": {
+            "domain": [
+              0,
+              6
+            ],
+            "nice": false
+          },
+          "title": "Gap in Net Departure Rate (Young Minus Old)",
+          "type": "quantitative"
+        }
+      },
+      "transform": [
+        {
+          "filter": "datum.city != ((hoveredCity.city && hoveredCity.city[0]) || 'All 16 Cities (Average)')"
+        }
+      ]
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": {
+          "expr": "indexof([\"London\", \"Winnipeg\", \"Gatineau\"], datum.city) >= 0 ? 'right' : 'left'"
+        },
+        "baseline": "middle",
+        "color": "#68766f",
+        "dx": {
+          "expr": "indexof([\"London\", \"Winnipeg\", \"Gatineau\"], datum.city) >= 0 ? -11 : 11"
+        },
+        "fontSize": 12
+      },
+      "encoding": {
+        "text": {
+          "field": "short_name",
+          "type": "nominal"
+        },
+        "x": {
+          "axis": {
+            "domain": true,
+            "domainColor": "black",
+            "grid": false,
+            "labelPadding": 5,
+            "tickColor": "black",
+            "tickSize": 6,
+            "ticks": true,
+            "titleFontSize": 13,
+            "titleFontWeight": "bold",
+            "titlePadding": 12,
+            "values": [
+              -2,
+              0,
+              2,
+              4,
+              6,
+              8,
+              10,
+              12
+            ]
+          },
+          "field": "shelter_gap",
+          "scale": {
+            "domain": [
+              -2,
+              12
+            ],
+            "nice": false
+          },
+          "title": "Gap in Shelter Costs as a Percentage of Household Income (Young Minus Old)",
+          "type": "quantitative"
+        },
+        "y": {
+          "axis": {
+            "domain": true,
+            "domainColor": "black",
+            "format": "d",
+            "grid": false,
+            "labelPadding": 5,
+            "tickColor": "black",
+            "tickSize": 6,
+            "ticks": true,
+            "titleFontSize": 13,
+            "titleFontWeight": "bold",
+            "titlePadding": 12,
+            "values": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          "field": "leaver_gap",
+          "scale": {
+            "domain": [
+              0,
+              6
+            ],
+            "nice": false
+          },
+          "title": "Gap in Net Departure Rate (Young Minus Old)",
+          "type": "quantitative"
+        }
+      },
+      "transform": [
+        {
+          "filter": "datum.city != ((hoveredCity.city && hoveredCity.city[0]) || 'All 16 Cities (Average)')"
+        }
+      ]
+    },
+    {
+      "mark": {
+        "type": "point",
+        "color": "#065f46",
+        "filled": true,
+        "opacity": 1,
+        "size": 230,
+        "stroke": "white",
+        "strokeWidth": 1.5
+      },
+      "encoding": {
+        "shape": {
+          "field": "row_type",
+          "legend": null,
+          "scale": {
+            "domain": [
+              "city",
+              "average"
+            ],
+            "range": [
+              "circle",
+              "diamond"
+            ]
+          },
+          "type": "nominal"
+        },
+        "x": {
+          "axis": {
+            "domain": true,
+            "domainColor": "black",
+            "grid": false,
+            "labelPadding": 5,
+            "tickColor": "black",
+            "tickSize": 6,
+            "ticks": true,
+            "titleFontSize": 13,
+            "titleFontWeight": "bold",
+            "titlePadding": 12,
+            "values": [
+              -2,
+              0,
+              2,
+              4,
+              6,
+              8,
+              10,
+              12
+            ]
+          },
+          "field": "shelter_gap",
+          "scale": {
+            "domain": [
+              -2,
+              12
+            ],
+            "nice": false
+          },
+          "title": "Gap in Shelter Costs as a Percentage of Household Income (Young Minus Old)",
+          "type": "quantitative"
+        },
+        "y": {
+          "axis": {
+            "domain": true,
+            "domainColor": "black",
+            "format": "d",
+            "grid": false,
+            "labelPadding": 5,
+            "tickColor": "black",
+            "tickSize": 6,
+            "ticks": true,
+            "titleFontSize": 13,
+            "titleFontWeight": "bold",
+            "titlePadding": 12,
+            "values": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          "field": "leaver_gap",
+          "scale": {
+            "domain": [
+              0,
+              6
+            ],
+            "nice": false
+          },
+          "title": "Gap in Net Departure Rate (Young Minus Old)",
+          "type": "quantitative"
+        }
+      },
+      "transform": [
+        {
+          "filter": "datum.city == ((hoveredCity.city && hoveredCity.city[0]) || 'All 16 Cities (Average)')"
+        }
+      ]
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": {
+          "expr": "indexof([\"London\", \"Winnipeg\", \"Gatineau\"], datum.city) >= 0 ? 'right' : 'left'"
+        },
+        "baseline": "middle",
+        "color": "#065f46",
+        "dx": {
+          "expr": "indexof([\"London\", \"Winnipeg\", \"Gatineau\"], datum.city) >= 0 ? -11 : 11"
+        },
+        "fontSize": 13.5,
+        "fontWeight": 700
+      },
+      "encoding": {
+        "text": {
+          "field": "short_name",
+          "type": "nominal"
+        },
+        "x": {
+          "axis": {
+            "domain": true,
+            "domainColor": "black",
+            "grid": false,
+            "labelPadding": 5,
+            "tickColor": "black",
+            "tickSize": 6,
+            "ticks": true,
+            "titleFontSize": 13,
+            "titleFontWeight": "bold",
+            "titlePadding": 12,
+            "values": [
+              -2,
+              0,
+              2,
+              4,
+              6,
+              8,
+              10,
+              12
+            ]
+          },
+          "field": "shelter_gap",
+          "scale": {
+            "domain": [
+              -2,
+              12
+            ],
+            "nice": false
+          },
+          "title": "Gap in Shelter Costs as a Percentage of Household Income (Young Minus Old)",
+          "type": "quantitative"
+        },
+        "y": {
+          "axis": {
+            "domain": true,
+            "domainColor": "black",
+            "format": "d",
+            "grid": false,
+            "labelPadding": 5,
+            "tickColor": "black",
+            "tickSize": 6,
+            "ticks": true,
+            "titleFontSize": 13,
+            "titleFontWeight": "bold",
+            "titlePadding": 12,
+            "values": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          "field": "leaver_gap",
+          "scale": {
+            "domain": [
+              0,
+              6
+            ],
+            "nice": false
+          },
+          "title": "Gap in Net Departure Rate (Young Minus Old)",
+          "type": "quantitative"
+        }
+      },
+      "transform": [
+        {
+          "filter": "datum.city == ((hoveredCity.city && hoveredCity.city[0]) || 'All 16 Cities (Average)')"
+        }
+      ]
+    },
+    {
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "opacity": 0,
+        "size": 300
+      },
+      "encoding": {
+        "tooltip": [
+          {
+            "field": "city",
+            "title": "Metropolitan area",
+            "type": "nominal"
+          },
+          {
+            "field": "year",
+            "format": "d",
+            "title": "Year",
+            "type": "quantitative"
+          },
+          {
+            "field": "shelter_text",
+            "title": "Shelter costs, young vs old",
+            "type": "nominal"
+          },
+          {
+            "field": "leaver_text",
+            "title": "Net leavers per 1,000, young vs old",
+            "type": "nominal"
+          }
+        ],
+        "x": {
+          "axis": {
+            "domain": true,
+            "domainColor": "black",
+            "grid": false,
+            "labelPadding": 5,
+            "tickColor": "black",
+            "tickSize": 6,
+            "ticks": true,
+            "titleFontSize": 13,
+            "titleFontWeight": "bold",
+            "titlePadding": 12,
+            "values": [
+              -2,
+              0,
+              2,
+              4,
+              6,
+              8,
+              10,
+              12
+            ]
+          },
+          "field": "shelter_gap",
+          "scale": {
+            "domain": [
+              -2,
+              12
+            ],
+            "nice": false
+          },
+          "title": "Gap in Shelter Costs as a Percentage of Household Income (Young Minus Old)",
+          "type": "quantitative"
+        },
+        "y": {
+          "axis": {
+            "domain": true,
+            "domainColor": "black",
+            "format": "d",
+            "grid": false,
+            "labelPadding": 5,
+            "tickColor": "black",
+            "tickSize": 6,
+            "ticks": true,
+            "titleFontSize": 13,
+            "titleFontWeight": "bold",
+            "titlePadding": 12,
+            "values": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          "field": "leaver_gap",
+          "scale": {
+            "domain": [
+              0,
+              6
+            ],
+            "nice": false
+          },
+          "title": "Gap in Net Departure Rate (Young Minus Old)",
+          "type": "quantitative"
+        }
+      },
+      "name": "view_786e49b5c893bbba_10"
+    }
+  ],
+  "data": {
+    "url": "https://raw.githubusercontent.com/tiordache1/tiordache1.github.io/refs/heads/main/Data/Vis4Data.csv",
+    "format": {
+      "parse": {
+        "year": "number",
+        "shelter_cost_pct_of_income": "number",
+        "median_monthly_shelter_costs": "number",
+        "median_household_income": "number",
+        "net_leavers": "number",
+        "net_leavers_per_1000": "number"
+      },
+      "type": "csv"
+    }
+  },
+  "description": "Scatterplot of 16 Canadian metropolitan areas and their average in 2021. The horizontal axis is how much more of their income households led by people aged 25 to 34 spend on shelter than those led by people aged 65 and over; the vertical axis is how much higher the younger group's net departure rate is. Cities further right tend to be higher up.",
+  "height": 440,
+  "params": [
+    {
+      "name": "hoveredCity",
+      "select": {
+        "type": "point",
+        "clear": "pointerout",
+        "fields": [
+          "city"
+        ],
+        "on": "pointerover"
+      },
+      "views": [
+        "view_786e49b5c893bbba_10"
+      ]
+    }
+  ],
+  "title": {
+    "text": "The Housing Gap and the Leaving Gap, Young vs Old, 2021",
+    "anchor": "start",
+    "fontSize": 17,
+    "offset": 14,
+    "subtitle": "Gap Between Ages 25–34 and 65+ in 16 Metropolitan Areas; Shelter Costs as % of Household Income, and Net Emigration per 1,000",
+    "subtitlePadding": 5
+  },
+  "transform": [
+    {
+      "filter": "datum.year == 2021"
+    },
+    {
+      "calculate": "datum.age_group == '25 to 34' ? datum.shelter_cost_pct_of_income : null",
+      "as": "young_shelter"
+    },
+    {
+      "calculate": "datum.age_group == '65 and over' ? datum.shelter_cost_pct_of_income : null",
+      "as": "old_shelter"
+    },
+    {
+      "calculate": "datum.age_group == '25 to 34' ? datum.net_leavers_per_1000 : null",
+      "as": "young_leavers"
+    },
+    {
+      "calculate": "datum.age_group == '65 and over' ? datum.net_leavers_per_1000 : null",
+      "as": "old_leavers"
+    },
+    {
+      "aggregate": [
+        {
+          "op": "max",
+          "field": "young_shelter",
+          "as": "young_shelter"
+        },
+        {
+          "op": "max",
+          "field": "old_shelter",
+          "as": "old_shelter"
+        },
+        {
+          "op": "max",
+          "field": "young_leavers",
+          "as": "young_leavers"
+        },
+        {
+          "op": "max",
+          "field": "old_leavers",
+          "as": "old_leavers"
+        }
+      ],
+      "groupby": [
+        "city",
+        "row_type",
+        "year"
+      ]
+    },
+    {
+      "calculate": "datum.young_shelter - datum.old_shelter",
+      "as": "shelter_gap"
+    },
+    {
+      "calculate": "datum.young_leavers - datum.old_leavers",
+      "as": "leaver_gap"
+    },
+    {
+      "calculate": "datum.city == 'All 16 Cities (Average)' ? 'Average' : datum.city == 'Québec' ? 'Québec City' : datum.city == 'Kitchener-Cambridge-Waterloo' ? 'Kitchener' : datum.city",
+      "as": "short_name"
+    },
+    {
+      "calculate": "format(datum.young_shelter, '.1f') + '% vs ' + format(datum.old_shelter, '.1f') + '%'",
+      "as": "shelter_text"
+    },
+    {
+      "calculate": "format(datum.young_leavers, '.2f') + ' vs ' + format(datum.old_leavers, '.2f')",
+      "as": "leaver_text"
+    }
+  ],
+  "width": 700,
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
+  "datasets": {
+    "empty": [
+      {}
+    ]
+  }
+}
