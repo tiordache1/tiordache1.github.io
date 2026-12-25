@@ -251,6 +251,34 @@
         #measure .vega-bind-radio label:has(input:focus-visible) { outline: 3px solid #2f9e78; outline-offset: -3px; }
         #measure input { position: absolute; opacity: 0; margin: 0; pointer-events: none; }
 
+        /* ---------- CITY DROPDOWN: picks the city shown in the shelter cost charts ---------- */
+        #cityPicker { margin-bottom: 26px; text-align: center; }
+        #cityPicker label { display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 12px; }
+        #cityPicker .vega-bind-name { color: var(--muted); font-size: 15px; font-weight: 700; }
+
+        #cityPicker select {
+            -webkit-appearance: none;
+            appearance: none;
+            max-width: 100%;
+            margin: 0;
+            padding: 8px 40px 8px 16px;
+            border: 1px solid #b4c3bc;
+            border-radius: 6px;
+            /* the small green arrow at the right */
+            background: var(--panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23065f46' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 15px center;
+            color: var(--green);
+            font-family: var(--sans);
+            font-size: 15px;
+            font-weight: 600;
+            line-height: 1.4;
+            cursor: pointer;
+        }
+
+        #cityPicker select:hover { border-color: var(--green); }
+        #cityPicker option { color: var(--ink); font-weight: 400; }
+
+        #gapChart { margin-top: 36px; }
+
         /* ---------- FOOTER: copyright at left, email at right ---------- */
         .footer {
             display: flex;
@@ -276,7 +304,7 @@
             .section { margin-bottom: 16px; padding: 26px 18px; }
             .panel { padding: 32px 12px 18px; }
             .scroll { overflow-x: auto; }
-            #citiesChart, #montrealChart, #condoPlot { min-width: 620px; }   /* swipe sideways rather than shrink the text away */
+            #citiesChart, #montrealChart, #condoPlot, #shelterChart, #gapChart { min-width: 620px; }   /* swipe sideways rather than shrink the text away */
             .scroll .vega-embed details { display: none; }
             .year-slider input[type="range"] { width: 55%; }
         }
@@ -391,6 +419,37 @@
             </p>
         </section>
 
+        <!-- SHELTER COSTS AND LEAVING CANADA: young against old, 16 metropolitan areas, 2011-2021 -->
+        <section class="section" id="leaving">
+            <h2>Shelter Costs and Youth Outmigration</h2>
+            <div class="panel">
+                <div id="cityPicker"></div>
+                <div class="scroll"><figure class="chart" id="shelterChart"></figure></div>
+                <div class="scroll"><figure class="chart" id="gapChart"></figure></div>
+            </div>
+
+            <h3>Data Sources and Notes</h3>
+            <p>
+                Shelter costs and household incomes are from the CMHC's tables on <a href="https://www.cmhc-schl.gc.ca/professionals/housing-markets-data-and-research/housing-data/data-tables/household-characteristics/youth-led-households">youth-led</a> and
+                <a href="https://www.cmhc-schl.gc.ca/professionals/housing-markets-data-and-research/housing-data/data-tables/household-characteristics/senior-led-households">senior-led</a> households.
+                Net emigration and population are from StatsCan's tables <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710014901">17-10-0149-01</a> and
+                <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710014801">17-10-0148-01</a>.
+            </p>
+            <p>
+                Shelter costs include mortgage payments, property taxes, condo fees and utilities for owners, and rent and utilities for renters.
+                They are shown as a share of household income before tax, for the year before each census.
+                Households are grouped by the age of the person listed first as paying the rent, mortgage or bills.
+                The 2011 figures are from a voluntary survey, and incomes for the 2021 census include pandemic benefits.
+            </p>
+            <p>
+                Net leavers are citizens and permanent residents who left Canada, minus those who came back, counted from July of the year shown to the following June.
+                The average gives more weight to larger cities.
+            </p>
+            <p>
+                The Python notebook used to pull and create the data is available <a href="https://github.com/tiordache1/tiordache1.github.io/blob/main/Notebooks/Make_Vis4_Data.ipynb">here</a>, and the notebook used to build the data visualization is available <a href="https://github.com/tiordache1/tiordache1.github.io/blob/main/Notebooks/Make_Vis4.ipynb">here</a>.
+            </p>
+        </section>
+
     </main>
 
     <footer class="footer">
@@ -470,6 +529,10 @@
 
         // ---------- RENTED CONDOS AND RENT BURDEN ----------
         drawChart('#condoChart', folder + "Project_Vis3_Scatter.json").then(function () { addYearBubble('condoSlider'); });
+
+        // ---------- SHELTER COSTS AND LEAVING CANADA ----------
+        drawChart('#shelterChart', folder + "Project_Vis4_Lines.json");
+        drawChart('#gapChart', folder + "Project_Vis4_Gap.json");
 
     </script>
 
