@@ -939,7 +939,7 @@
     "anchor": "start",
     "fontSize": 17,
     "offset": 12,
-    "subtitle": "Median Shelter Costs as % of Median Household Income, and Net Emigration per 1,000 Residents of the Same Age",
+    "subtitle": "Median Shelter Costs as % of Median Household Income; Net Emigration per 1,000 Residents of the Same Age",
     "subtitlePadding": 5
   },
   "transform": [
