@@ -43,8 +43,8 @@
             "tickWidth": 1,
             "ticks": true,
             "titleFontSize": 13,
-            "titleFontWeight": "normal",
-            "titlePadding": 14,
+            "titleFontWeight": "bold",
+            "titlePadding": 12,
             "values": [
               0,
               5,
@@ -66,7 +66,7 @@
             ],
             "nice": false
           },
-          "title": "Share of condo apartments that are rented out",
+          "title": "Share of Condo Apartments that are Rented Out",
           "type": "quantitative"
         },
         "y": {
@@ -82,8 +82,8 @@
             "tickWidth": 1,
             "ticks": true,
             "titleFontSize": 13,
-            "titleFontWeight": "normal",
-            "titlePadding": 14,
+            "titleFontWeight": "bold",
+            "titlePadding": 12,
             "values": [
               10,
               12,
@@ -105,7 +105,7 @@
             "nice": false,
             "zero": false
           },
-          "title": null,
+          "title": "Rent as a Share of Income",
           "type": "quantitative"
         }
       },
@@ -117,14 +117,30 @@
     },
     {
       "mark": {
-        "type": "circle",
+        "type": "point",
         "color": "#8a9791",
+        "filled": true,
         "opacity": 0.8,
         "size": 130,
         "stroke": "white",
         "strokeWidth": 1.5
       },
       "encoding": {
+        "shape": {
+          "field": "kind",
+          "legend": null,
+          "scale": {
+            "domain": [
+              "city",
+              "average"
+            ],
+            "range": [
+              "circle",
+              "diamond"
+            ]
+          },
+          "type": "nominal"
+        },
         "x": {
           "axis": {
             "domain": true,
@@ -138,8 +154,8 @@
             "tickWidth": 1,
             "ticks": true,
             "titleFontSize": 13,
-            "titleFontWeight": "normal",
-            "titlePadding": 14,
+            "titleFontWeight": "bold",
+            "titlePadding": 12,
             "values": [
               0,
               5,
@@ -161,7 +177,7 @@
             ],
             "nice": false
           },
-          "title": "Share of condo apartments that are rented out",
+          "title": "Share of Condo Apartments that are Rented Out",
           "type": "quantitative"
         },
         "y": {
@@ -177,8 +193,8 @@
             "tickWidth": 1,
             "ticks": true,
             "titleFontSize": 13,
-            "titleFontWeight": "normal",
-            "titlePadding": 14,
+            "titleFontWeight": "bold",
+            "titlePadding": 12,
             "values": [
               10,
               12,
@@ -200,7 +216,7 @@
             "nice": false,
             "zero": false
           },
-          "title": null,
+          "title": "Rent as a Share of Income",
           "type": "quantitative"
         }
       },
@@ -217,15 +233,15 @@
       "mark": {
         "type": "text",
         "align": {
-          "expr": "indexof([\"Halifax\", \"Ottawa\", \"Québec\", \"Toronto\", \"Winnipeg\"], datum.city) >= 0 ? 'right' : (indexof([\"Hamilton\", \"Montréal\", \"Saskatoon\", \"Victoria\"], datum.city) >= 0 || indexof([\"Calgary\", \"Regina\"], datum.city) >= 0) ? 'center' : 'left'"
+          "expr": "indexof([\"Hamilton\", \"Québec\", \"Toronto\", \"Victoria\", \"Winnipeg\"], datum.city) >= 0 ? 'right' : (indexof([\"Average\", \"Calgary\", \"Halifax\", \"Montréal\"], datum.city) >= 0 || indexof([\"Regina\", \"Saskatoon\"], datum.city) >= 0) ? 'center' : 'left'"
         },
         "baseline": "middle",
         "color": "#68766f",
         "dx": {
-          "expr": "indexof([\"Halifax\", \"Ottawa\", \"Québec\", \"Toronto\", \"Winnipeg\"], datum.city) >= 0 ? -11 : (indexof([\"Hamilton\", \"Montréal\", \"Saskatoon\", \"Victoria\"], datum.city) >= 0 || indexof([\"Calgary\", \"Regina\"], datum.city) >= 0) ? 0 : 11"
+          "expr": "indexof([\"Hamilton\", \"Québec\", \"Toronto\", \"Victoria\", \"Winnipeg\"], datum.city) >= 0 ? -11 : (indexof([\"Average\", \"Calgary\", \"Halifax\", \"Montréal\"], datum.city) >= 0 || indexof([\"Regina\", \"Saskatoon\"], datum.city) >= 0) ? 0 : 11"
         },
         "dy": {
-          "expr": "indexof([\"Hamilton\", \"Montréal\", \"Saskatoon\", \"Victoria\"], datum.city) >= 0 ? -16 : indexof([\"Calgary\", \"Regina\"], datum.city) >= 0 ? 16 : 0"
+          "expr": "indexof([\"Average\", \"Calgary\", \"Halifax\", \"Montréal\"], datum.city) >= 0 ? -16 : indexof([\"Regina\", \"Saskatoon\"], datum.city) >= 0 ? 16 : 0"
         },
         "fontSize": 12
       },
@@ -247,8 +263,8 @@
             "tickWidth": 1,
             "ticks": true,
             "titleFontSize": 13,
-            "titleFontWeight": "normal",
-            "titlePadding": 14,
+            "titleFontWeight": "bold",
+            "titlePadding": 12,
             "values": [
               0,
               5,
@@ -270,7 +286,7 @@
             ],
             "nice": false
           },
-          "title": "Share of condo apartments that are rented out",
+          "title": "Share of Condo Apartments that are Rented Out",
           "type": "quantitative"
         },
         "y": {
@@ -286,8 +302,8 @@
             "tickWidth": 1,
             "ticks": true,
             "titleFontSize": 13,
-            "titleFontWeight": "normal",
-            "titlePadding": 14,
+            "titleFontWeight": "bold",
+            "titlePadding": 12,
             "values": [
               10,
               12,
@@ -309,7 +325,7 @@
             "nice": false,
             "zero": false
           },
-          "title": null,
+          "title": "Rent as a Share of Income",
           "type": "quantitative"
         }
       },
@@ -324,14 +340,30 @@
     },
     {
       "mark": {
-        "type": "circle",
+        "type": "point",
         "color": "#065f46",
+        "filled": true,
         "opacity": 1,
-        "size": 210,
+        "size": 230,
         "stroke": "white",
         "strokeWidth": 1.5
       },
       "encoding": {
+        "shape": {
+          "field": "kind",
+          "legend": null,
+          "scale": {
+            "domain": [
+              "city",
+              "average"
+            ],
+            "range": [
+              "circle",
+              "diamond"
+            ]
+          },
+          "type": "nominal"
+        },
         "x": {
           "axis": {
             "domain": true,
@@ -345,8 +377,8 @@
             "tickWidth": 1,
             "ticks": true,
             "titleFontSize": 13,
-            "titleFontWeight": "normal",
-            "titlePadding": 14,
+            "titleFontWeight": "bold",
+            "titlePadding": 12,
             "values": [
               0,
               5,
@@ -368,7 +400,7 @@
             ],
             "nice": false
           },
-          "title": "Share of condo apartments that are rented out",
+          "title": "Share of Condo Apartments that are Rented Out",
           "type": "quantitative"
         },
         "y": {
@@ -384,8 +416,8 @@
             "tickWidth": 1,
             "ticks": true,
             "titleFontSize": 13,
-            "titleFontWeight": "normal",
-            "titlePadding": 14,
+            "titleFontWeight": "bold",
+            "titlePadding": 12,
             "values": [
               10,
               12,
@@ -407,7 +439,7 @@
             "nice": false,
             "zero": false
           },
-          "title": null,
+          "title": "Rent as a Share of Income",
           "type": "quantitative"
         }
       },
@@ -424,15 +456,15 @@
       "mark": {
         "type": "text",
         "align": {
-          "expr": "indexof([\"Halifax\", \"Ottawa\", \"Québec\", \"Toronto\", \"Winnipeg\"], datum.city) >= 0 ? 'right' : (indexof([\"Hamilton\", \"Montréal\", \"Saskatoon\", \"Victoria\"], datum.city) >= 0 || indexof([\"Calgary\", \"Regina\"], datum.city) >= 0) ? 'center' : 'left'"
+          "expr": "indexof([\"Hamilton\", \"Québec\", \"Toronto\", \"Victoria\", \"Winnipeg\"], datum.city) >= 0 ? 'right' : (indexof([\"Average\", \"Calgary\", \"Halifax\", \"Montréal\"], datum.city) >= 0 || indexof([\"Regina\", \"Saskatoon\"], datum.city) >= 0) ? 'center' : 'left'"
         },
         "baseline": "middle",
         "color": "#065f46",
         "dx": {
-          "expr": "indexof([\"Halifax\", \"Ottawa\", \"Québec\", \"Toronto\", \"Winnipeg\"], datum.city) >= 0 ? -11 : (indexof([\"Hamilton\", \"Montréal\", \"Saskatoon\", \"Victoria\"], datum.city) >= 0 || indexof([\"Calgary\", \"Regina\"], datum.city) >= 0) ? 0 : 11"
+          "expr": "indexof([\"Hamilton\", \"Québec\", \"Toronto\", \"Victoria\", \"Winnipeg\"], datum.city) >= 0 ? -11 : (indexof([\"Average\", \"Calgary\", \"Halifax\", \"Montréal\"], datum.city) >= 0 || indexof([\"Regina\", \"Saskatoon\"], datum.city) >= 0) ? 0 : 11"
         },
         "dy": {
-          "expr": "indexof([\"Hamilton\", \"Montréal\", \"Saskatoon\", \"Victoria\"], datum.city) >= 0 ? -16 : indexof([\"Calgary\", \"Regina\"], datum.city) >= 0 ? 16 : 0"
+          "expr": "indexof([\"Average\", \"Calgary\", \"Halifax\", \"Montréal\"], datum.city) >= 0 ? -16 : indexof([\"Regina\", \"Saskatoon\"], datum.city) >= 0 ? 16 : 0"
         },
         "fontSize": 14,
         "fontWeight": 700
@@ -455,8 +487,8 @@
             "tickWidth": 1,
             "ticks": true,
             "titleFontSize": 13,
-            "titleFontWeight": "normal",
-            "titlePadding": 14,
+            "titleFontWeight": "bold",
+            "titlePadding": 12,
             "values": [
               0,
               5,
@@ -478,7 +510,7 @@
             ],
             "nice": false
           },
-          "title": "Share of condo apartments that are rented out",
+          "title": "Share of Condo Apartments that are Rented Out",
           "type": "quantitative"
         },
         "y": {
@@ -494,8 +526,8 @@
             "tickWidth": 1,
             "ticks": true,
             "titleFontSize": 13,
-            "titleFontWeight": "normal",
-            "titlePadding": 14,
+            "titleFontWeight": "bold",
+            "titlePadding": 12,
             "values": [
               10,
               12,
@@ -517,7 +549,7 @@
             "nice": false,
             "zero": false
           },
-          "title": null,
+          "title": "Rent as a Share of Income",
           "type": "quantitative"
         }
       },
@@ -562,16 +594,14 @@
             "type": "nominal"
           },
           {
-            "field": "median_monthly_rent_2bed_2024_dollars",
-            "format": "$,.0f",
+            "field": "rent_dollars",
             "title": "Median rent (2024 $)",
-            "type": "quantitative"
+            "type": "nominal"
           },
           {
-            "field": "median_annual_household_income_2024_dollars",
-            "format": "$,.0f",
+            "field": "income_dollars",
             "title": "Median income (2024 $)",
-            "type": "quantitative"
+            "type": "nominal"
           }
         ],
         "x": {
@@ -587,8 +617,8 @@
             "tickWidth": 1,
             "ticks": true,
             "titleFontSize": 13,
-            "titleFontWeight": "normal",
-            "titlePadding": 14,
+            "titleFontWeight": "bold",
+            "titlePadding": 12,
             "values": [
               0,
               5,
@@ -610,7 +640,7 @@
             ],
             "nice": false
           },
-          "title": "Share of condo apartments that are rented out",
+          "title": "Share of Condo Apartments that are Rented Out",
           "type": "quantitative"
         },
         "y": {
@@ -626,8 +656,8 @@
             "tickWidth": 1,
             "ticks": true,
             "titleFontSize": 13,
-            "titleFontWeight": "normal",
-            "titlePadding": 14,
+            "titleFontWeight": "bold",
+            "titlePadding": 12,
             "values": [
               10,
               12,
@@ -649,11 +679,11 @@
             "nice": false,
             "zero": false
           },
-          "title": null,
+          "title": "Rent as a Share of Income",
           "type": "quantitative"
         }
       },
-      "name": "view_4c51b0a0d24f642e_5",
+      "name": "view_d507215ec549a589_5",
       "transform": [
         {
           "filter": "datum.year == condoYear"
@@ -662,19 +692,9 @@
     }
   ],
   "data": {
-    "url": "https://raw.githubusercontent.com/tiordache1/tiordache1.github.io/refs/heads/main/Data/Vis3Data.csv",
-    "format": {
-      "parse": {
-        "year": "number",
-        "condos_rented_pct": "number",
-        "rent_pct_of_income": "number",
-        "median_monthly_rent_2bed_2024_dollars": "number",
-        "median_annual_household_income_2024_dollars": "number"
-      },
-      "type": "csv"
-    }
+    "name": "data-5ccdf55d25ab9f565756dede2b88a16b"
   },
-  "description": "Scatterplot of up to 16 Canadian metropolitan areas with a year slider from 2007 to 2024. The horizontal axis is the share of condo apartments rented out; the vertical axis is the median two-bedroom rent as a percentage of median household income. One city, Vancouver by default, is highlighted with a line showing its path over time.",
+  "description": "Scatterplot of up to 16 Canadian metropolitan areas with a year slider from 2007 to 2024. The horizontal axis is the share of condo apartments rented out; the vertical axis is the median two-bedroom rent as a percentage of median household income. The average of the cities is highlighted by default, with a line showing its path over time.",
   "height": 500,
   "params": [
     {
@@ -689,7 +709,7 @@
         "on": "pointerover"
       },
       "views": [
-        "view_4c51b0a0d24f642e_5"
+        "view_d507215ec549a589_5"
       ]
     },
     {
@@ -706,11 +726,11 @@
       },
       "value": [
         {
-          "city": "Vancouver"
+          "city": "Average"
         }
       ],
       "views": [
-        "view_4c51b0a0d24f642e_5"
+        "view_d507215ec549a589_5"
       ]
     },
     {
@@ -723,7 +743,7 @@
         "step": 1,
         "element": "#condoSlider"
       },
-      "value": 2007
+      "value": 2024
     }
   ],
   "title": {
@@ -732,7 +752,7 @@
     },
     "anchor": "start",
     "offset": 22,
-    "subtitle": "Median Two-Bedroom Rent (Purpose-Built Rentals) as % of Median Household Income, Annual",
+    "subtitle": "Median Two-Bedroom Rent (Purpose-Built Rentals) as % of Median Household Income; Share of Condo Units Rented Out",
     "subtitlePadding": 5
   },
   "transform": [
@@ -747,8 +767,2088 @@
     {
       "calculate": "format(datum.rent_pct_of_income, '.1f') + '%'",
       "as": "rent_text"
+    },
+    {
+      "calculate": "datum.city == 'Average' ? 'average' : 'city'",
+      "as": "kind"
+    },
+    {
+      "calculate": "datum.city == 'Average' ? '–' : format(datum.median_monthly_rent_2bed_2024_dollars, '$,.0f')",
+      "as": "rent_dollars"
+    },
+    {
+      "calculate": "datum.city == 'Average' ? '–' : format(datum.median_annual_household_income_2024_dollars, '$,.0f')",
+      "as": "income_dollars"
     }
   ],
   "width": 680,
-  "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json"
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
+  "datasets": {
+    "data-5ccdf55d25ab9f565756dede2b88a16b": [
+      {
+        "city": "Halifax",
+        "year": 2016,
+        "condos_rented_pct": 27.2,
+        "rent_pct_of_income": 17.54,
+        "median_monthly_rent_2bed_2024_dollars": 1222.0,
+        "median_annual_household_income_2024_dollars": 83600.0
+      },
+      {
+        "city": "Halifax",
+        "year": 2017,
+        "condos_rented_pct": 24.1,
+        "rent_pct_of_income": 16.32,
+        "median_monthly_rent_2bed_2024_dollars": 1234.0,
+        "median_annual_household_income_2024_dollars": 90700.0
+      },
+      {
+        "city": "Halifax",
+        "year": 2018,
+        "condos_rented_pct": 33.3,
+        "rent_pct_of_income": 17.18,
+        "median_monthly_rent_2bed_2024_dollars": 1285.0,
+        "median_annual_household_income_2024_dollars": 89700.0
+      },
+      {
+        "city": "Halifax",
+        "year": 2019,
+        "condos_rented_pct": 25.7,
+        "rent_pct_of_income": 18.17,
+        "median_monthly_rent_2bed_2024_dollars": 1337.0,
+        "median_annual_household_income_2024_dollars": 88300.0
+      },
+      {
+        "city": "Halifax",
+        "year": 2020,
+        "condos_rented_pct": 25.5,
+        "rent_pct_of_income": 17.73,
+        "median_monthly_rent_2bed_2024_dollars": 1409.0,
+        "median_annual_household_income_2024_dollars": 95400.0
+      },
+      {
+        "city": "Halifax",
+        "year": 2021,
+        "condos_rented_pct": 27.2,
+        "rent_pct_of_income": 17.75,
+        "median_monthly_rent_2bed_2024_dollars": 1472.0,
+        "median_annual_household_income_2024_dollars": 99500.0
+      },
+      {
+        "city": "Halifax",
+        "year": 2022,
+        "condos_rented_pct": 28.9,
+        "rent_pct_of_income": 20.96,
+        "median_monthly_rent_2bed_2024_dollars": 1516.0,
+        "median_annual_household_income_2024_dollars": 86800.0
+      },
+      {
+        "city": "Halifax",
+        "year": 2023,
+        "condos_rented_pct": 26.2,
+        "rent_pct_of_income": 21.54,
+        "median_monthly_rent_2bed_2024_dollars": 1639.0,
+        "median_annual_household_income_2024_dollars": 91300.0
+      },
+      {
+        "city": "Halifax",
+        "year": 2024,
+        "condos_rented_pct": 29.4,
+        "rent_pct_of_income": 20.5,
+        "median_monthly_rent_2bed_2024_dollars": 1664.0,
+        "median_annual_household_income_2024_dollars": 97400.0
+      },
+      {
+        "city": "Québec",
+        "year": 2007,
+        "condos_rented_pct": 9.2,
+        "rent_pct_of_income": 13.59,
+        "median_monthly_rent_2bed_2024_dollars": 880.0,
+        "median_annual_household_income_2024_dollars": 77700.0
+      },
+      {
+        "city": "Québec",
+        "year": 2008,
+        "condos_rented_pct": 8.4,
+        "rent_pct_of_income": 11.87,
+        "median_monthly_rent_2bed_2024_dollars": 881.0,
+        "median_annual_household_income_2024_dollars": 89100.0
+      },
+      {
+        "city": "Québec",
+        "year": 2009,
+        "condos_rented_pct": 8.0,
+        "rent_pct_of_income": 12.57,
+        "median_monthly_rent_2bed_2024_dollars": 914.0,
+        "median_annual_household_income_2024_dollars": 87300.0
+      },
+      {
+        "city": "Québec",
+        "year": 2010,
+        "condos_rented_pct": 8.1,
+        "rent_pct_of_income": 12.67,
+        "median_monthly_rent_2bed_2024_dollars": 912.0,
+        "median_annual_household_income_2024_dollars": 86300.0
+      },
+      {
+        "city": "Québec",
+        "year": 2011,
+        "condos_rented_pct": 6.3,
+        "rent_pct_of_income": 12.81,
+        "median_monthly_rent_2bed_2024_dollars": 925.0,
+        "median_annual_household_income_2024_dollars": 86600.0
+      },
+      {
+        "city": "Québec",
+        "year": 2012,
+        "condos_rented_pct": 9.0,
+        "rent_pct_of_income": 14.17,
+        "median_monthly_rent_2bed_2024_dollars": 939.0,
+        "median_annual_household_income_2024_dollars": 79500.0
+      },
+      {
+        "city": "Québec",
+        "year": 2013,
+        "condos_rented_pct": 9.9,
+        "rent_pct_of_income": 12.85,
+        "median_monthly_rent_2bed_2024_dollars": 950.0,
+        "median_annual_household_income_2024_dollars": 88700.0
+      },
+      {
+        "city": "Québec",
+        "year": 2014,
+        "condos_rented_pct": 10.2,
+        "rent_pct_of_income": 14.07,
+        "median_monthly_rent_2bed_2024_dollars": 951.0,
+        "median_annual_household_income_2024_dollars": 81100.0
+      },
+      {
+        "city": "Québec",
+        "year": 2015,
+        "condos_rented_pct": 11.3,
+        "rent_pct_of_income": 14.76,
+        "median_monthly_rent_2bed_2024_dollars": 953.0,
+        "median_annual_household_income_2024_dollars": 77500.0
+      },
+      {
+        "city": "Québec",
+        "year": 2016,
+        "condos_rented_pct": 11.4,
+        "rent_pct_of_income": 13.73,
+        "median_monthly_rent_2bed_2024_dollars": 950.0,
+        "median_annual_household_income_2024_dollars": 83000.0
+      },
+      {
+        "city": "Québec",
+        "year": 2017,
+        "condos_rented_pct": 13.4,
+        "rent_pct_of_income": 12.56,
+        "median_monthly_rent_2bed_2024_dollars": 950.0,
+        "median_annual_household_income_2024_dollars": 90800.0
+      },
+      {
+        "city": "Québec",
+        "year": 2018,
+        "condos_rented_pct": 14.0,
+        "rent_pct_of_income": 13.25,
+        "median_monthly_rent_2bed_2024_dollars": 941.0,
+        "median_annual_household_income_2024_dollars": 85200.0
+      },
+      {
+        "city": "Québec",
+        "year": 2019,
+        "condos_rented_pct": 15.6,
+        "rent_pct_of_income": 13.87,
+        "median_monthly_rent_2bed_2024_dollars": 945.0,
+        "median_annual_household_income_2024_dollars": 81800.0
+      },
+      {
+        "city": "Québec",
+        "year": 2020,
+        "condos_rented_pct": 16.2,
+        "rent_pct_of_income": 12.49,
+        "median_monthly_rent_2bed_2024_dollars": 963.0,
+        "median_annual_household_income_2024_dollars": 92500.0
+      },
+      {
+        "city": "Québec",
+        "year": 2021,
+        "condos_rented_pct": 16.6,
+        "rent_pct_of_income": 13.62,
+        "median_monthly_rent_2bed_2024_dollars": 975.0,
+        "median_annual_household_income_2024_dollars": 85900.0
+      },
+      {
+        "city": "Québec",
+        "year": 2022,
+        "condos_rented_pct": 15.9,
+        "rent_pct_of_income": 12.39,
+        "median_monthly_rent_2bed_2024_dollars": 931.0,
+        "median_annual_household_income_2024_dollars": 90200.0
+      },
+      {
+        "city": "Québec",
+        "year": 2023,
+        "condos_rented_pct": 15.1,
+        "rent_pct_of_income": 12.63,
+        "median_monthly_rent_2bed_2024_dollars": 940.0,
+        "median_annual_household_income_2024_dollars": 89300.0
+      },
+      {
+        "city": "Québec",
+        "year": 2024,
+        "condos_rented_pct": 15.8,
+        "rent_pct_of_income": 14.77,
+        "median_monthly_rent_2bed_2024_dollars": 1045.0,
+        "median_annual_household_income_2024_dollars": 84900.0
+      },
+      {
+        "city": "Montréal",
+        "year": 2007,
+        "condos_rented_pct": 9.0,
+        "rent_pct_of_income": 14.31,
+        "median_monthly_rent_2bed_2024_dollars": 866.0,
+        "median_annual_household_income_2024_dollars": 72600.0
+      },
+      {
+        "city": "Montréal",
+        "year": 2008,
+        "condos_rented_pct": 9.4,
+        "rent_pct_of_income": 14.48,
+        "median_monthly_rent_2bed_2024_dollars": 860.0,
+        "median_annual_household_income_2024_dollars": 71300.0
+      },
+      {
+        "city": "Montréal",
+        "year": 2009,
+        "condos_rented_pct": 9.7,
+        "rent_pct_of_income": 14.59,
+        "median_monthly_rent_2bed_2024_dollars": 879.0,
+        "median_annual_household_income_2024_dollars": 72300.0
+      },
+      {
+        "city": "Montréal",
+        "year": 2010,
+        "condos_rented_pct": 9.4,
+        "rent_pct_of_income": 15.11,
+        "median_monthly_rent_2bed_2024_dollars": 898.0,
+        "median_annual_household_income_2024_dollars": 71300.0
+      },
+      {
+        "city": "Montréal",
+        "year": 2011,
+        "condos_rented_pct": 9.3,
+        "rent_pct_of_income": 14.46,
+        "median_monthly_rent_2bed_2024_dollars": 886.0,
+        "median_annual_household_income_2024_dollars": 73500.0
+      },
+      {
+        "city": "Montréal",
+        "year": 2012,
+        "condos_rented_pct": 11.0,
+        "rent_pct_of_income": 13.41,
+        "median_monthly_rent_2bed_2024_dollars": 873.0,
+        "median_annual_household_income_2024_dollars": 78100.0
+      },
+      {
+        "city": "Montréal",
+        "year": 2013,
+        "condos_rented_pct": 12.1,
+        "rent_pct_of_income": 13.91,
+        "median_monthly_rent_2bed_2024_dollars": 884.0,
+        "median_annual_household_income_2024_dollars": 76300.0
+      },
+      {
+        "city": "Montréal",
+        "year": 2014,
+        "condos_rented_pct": 13.3,
+        "rent_pct_of_income": 12.91,
+        "median_monthly_rent_2bed_2024_dollars": 893.0,
+        "median_annual_household_income_2024_dollars": 83000.0
+      },
+      {
+        "city": "Montréal",
+        "year": 2015,
+        "condos_rented_pct": 14.8,
+        "rent_pct_of_income": 13.92,
+        "median_monthly_rent_2bed_2024_dollars": 890.0,
+        "median_annual_household_income_2024_dollars": 76700.0
+      },
+      {
+        "city": "Montréal",
+        "year": 2016,
+        "condos_rented_pct": 15.7,
+        "rent_pct_of_income": 13.97,
+        "median_monthly_rent_2bed_2024_dollars": 902.0,
+        "median_annual_household_income_2024_dollars": 77500.0
+      },
+      {
+        "city": "Montréal",
+        "year": 2017,
+        "condos_rented_pct": 17.0,
+        "rent_pct_of_income": 13.49,
+        "median_monthly_rent_2bed_2024_dollars": 895.0,
+        "median_annual_household_income_2024_dollars": 79600.0
+      },
+      {
+        "city": "Montréal",
+        "year": 2018,
+        "condos_rented_pct": 17.5,
+        "rent_pct_of_income": 13.45,
+        "median_monthly_rent_2bed_2024_dollars": 905.0,
+        "median_annual_household_income_2024_dollars": 80700.0
+      },
+      {
+        "city": "Montréal",
+        "year": 2019,
+        "condos_rented_pct": 17.5,
+        "rent_pct_of_income": 13.63,
+        "median_monthly_rent_2bed_2024_dollars": 935.0,
+        "median_annual_household_income_2024_dollars": 82300.0
+      },
+      {
+        "city": "Montréal",
+        "year": 2020,
+        "condos_rented_pct": 19.5,
+        "rent_pct_of_income": 12.96,
+        "median_monthly_rent_2bed_2024_dollars": 951.0,
+        "median_annual_household_income_2024_dollars": 88100.0
+      },
+      {
+        "city": "Montréal",
+        "year": 2021,
+        "condos_rented_pct": 19.2,
+        "rent_pct_of_income": 12.8,
+        "median_monthly_rent_2bed_2024_dollars": 959.0,
+        "median_annual_household_income_2024_dollars": 89900.0
+      },
+      {
+        "city": "Montréal",
+        "year": 2022,
+        "condos_rented_pct": 20.5,
+        "rent_pct_of_income": 13.16,
+        "median_monthly_rent_2bed_2024_dollars": 979.0,
+        "median_annual_household_income_2024_dollars": 89300.0
+      },
+      {
+        "city": "Montréal",
+        "year": 2023,
+        "condos_rented_pct": 20.2,
+        "rent_pct_of_income": 13.67,
+        "median_monthly_rent_2bed_2024_dollars": 1004.0,
+        "median_annual_household_income_2024_dollars": 88100.0
+      },
+      {
+        "city": "Montréal",
+        "year": 2024,
+        "condos_rented_pct": 21.7,
+        "rent_pct_of_income": 13.64,
+        "median_monthly_rent_2bed_2024_dollars": 1000.0,
+        "median_annual_household_income_2024_dollars": 88000.0
+      },
+      {
+        "city": "Gatineau",
+        "year": 2015,
+        "condos_rented_pct": 27.7,
+        "rent_pct_of_income": 12.06,
+        "median_monthly_rent_2bed_2024_dollars": 947.0,
+        "median_annual_household_income_2024_dollars": 94200.0
+      },
+      {
+        "city": "Gatineau",
+        "year": 2016,
+        "condos_rented_pct": 30.9,
+        "rent_pct_of_income": 12.82,
+        "median_monthly_rent_2bed_2024_dollars": 940.0,
+        "median_annual_household_income_2024_dollars": 88000.0
+      },
+      {
+        "city": "Gatineau",
+        "year": 2017,
+        "condos_rented_pct": 33.0,
+        "rent_pct_of_income": 12.04,
+        "median_monthly_rent_2bed_2024_dollars": 944.0,
+        "median_annual_household_income_2024_dollars": 94100.0
+      },
+      {
+        "city": "Gatineau",
+        "year": 2018,
+        "condos_rented_pct": 36.4,
+        "rent_pct_of_income": 11.98,
+        "median_monthly_rent_2bed_2024_dollars": 923.0,
+        "median_annual_household_income_2024_dollars": 92400.0
+      },
+      {
+        "city": "Gatineau",
+        "year": 2019,
+        "condos_rented_pct": 31.0,
+        "rent_pct_of_income": 12.7,
+        "median_monthly_rent_2bed_2024_dollars": 964.0,
+        "median_annual_household_income_2024_dollars": 91100.0
+      },
+      {
+        "city": "Gatineau",
+        "year": 2020,
+        "condos_rented_pct": 33.9,
+        "rent_pct_of_income": 12.15,
+        "median_monthly_rent_2bed_2024_dollars": 1028.0,
+        "median_annual_household_income_2024_dollars": 101500.0
+      },
+      {
+        "city": "Gatineau",
+        "year": 2021,
+        "condos_rented_pct": 31.9,
+        "rent_pct_of_income": 12.53,
+        "median_monthly_rent_2bed_2024_dollars": 1079.0,
+        "median_annual_household_income_2024_dollars": 103400.0
+      },
+      {
+        "city": "Gatineau",
+        "year": 2022,
+        "condos_rented_pct": 23.0,
+        "rent_pct_of_income": 15.67,
+        "median_monthly_rent_2bed_2024_dollars": 1277.0,
+        "median_annual_household_income_2024_dollars": 97800.0
+      },
+      {
+        "city": "Gatineau",
+        "year": 2023,
+        "condos_rented_pct": 31.1,
+        "rent_pct_of_income": 13.8,
+        "median_monthly_rent_2bed_2024_dollars": 1178.0,
+        "median_annual_household_income_2024_dollars": 102400.0
+      },
+      {
+        "city": "Gatineau",
+        "year": 2024,
+        "condos_rented_pct": 27.2,
+        "rent_pct_of_income": 14.76,
+        "median_monthly_rent_2bed_2024_dollars": 1250.0,
+        "median_annual_household_income_2024_dollars": 101600.0
+      },
+      {
+        "city": "Ottawa",
+        "year": 2007,
+        "condos_rented_pct": 18.8,
+        "rent_pct_of_income": 14.63,
+        "median_monthly_rent_2bed_2024_dollars": 1306.0,
+        "median_annual_household_income_2024_dollars": 107100.0
+      },
+      {
+        "city": "Ottawa",
+        "year": 2008,
+        "condos_rented_pct": 19.1,
+        "rent_pct_of_income": 14.9,
+        "median_monthly_rent_2bed_2024_dollars": 1328.0,
+        "median_annual_household_income_2024_dollars": 107000.0
+      },
+      {
+        "city": "Ottawa",
+        "year": 2009,
+        "condos_rented_pct": 19.0,
+        "rent_pct_of_income": 15.36,
+        "median_monthly_rent_2bed_2024_dollars": 1364.0,
+        "median_annual_household_income_2024_dollars": 106600.0
+      },
+      {
+        "city": "Ottawa",
+        "year": 2010,
+        "condos_rented_pct": 18.8,
+        "rent_pct_of_income": 15.65,
+        "median_monthly_rent_2bed_2024_dollars": 1380.0,
+        "median_annual_household_income_2024_dollars": 105800.0
+      },
+      {
+        "city": "Ottawa",
+        "year": 2011,
+        "condos_rented_pct": 19.3,
+        "rent_pct_of_income": 14.44,
+        "median_monthly_rent_2bed_2024_dollars": 1384.0,
+        "median_annual_household_income_2024_dollars": 115000.0
+      },
+      {
+        "city": "Ottawa",
+        "year": 2012,
+        "condos_rented_pct": 20.7,
+        "rent_pct_of_income": 15.17,
+        "median_monthly_rent_2bed_2024_dollars": 1413.0,
+        "median_annual_household_income_2024_dollars": 111800.0
+      },
+      {
+        "city": "Ottawa",
+        "year": 2013,
+        "condos_rented_pct": 24.0,
+        "rent_pct_of_income": 15.41,
+        "median_monthly_rent_2bed_2024_dollars": 1431.0,
+        "median_annual_household_income_2024_dollars": 111400.0
+      },
+      {
+        "city": "Ottawa",
+        "year": 2014,
+        "condos_rented_pct": 24.2,
+        "rent_pct_of_income": 14.65,
+        "median_monthly_rent_2bed_2024_dollars": 1407.0,
+        "median_annual_household_income_2024_dollars": 115300.0
+      },
+      {
+        "city": "Ottawa",
+        "year": 2015,
+        "condos_rented_pct": 22.9,
+        "rent_pct_of_income": 14.88,
+        "median_monthly_rent_2bed_2024_dollars": 1434.0,
+        "median_annual_household_income_2024_dollars": 115600.0
+      },
+      {
+        "city": "Ottawa",
+        "year": 2016,
+        "condos_rented_pct": 28.7,
+        "rent_pct_of_income": 15.31,
+        "median_monthly_rent_2bed_2024_dollars": 1470.0,
+        "median_annual_household_income_2024_dollars": 115200.0
+      },
+      {
+        "city": "Ottawa",
+        "year": 2017,
+        "condos_rented_pct": 30.3,
+        "rent_pct_of_income": 15.83,
+        "median_monthly_rent_2bed_2024_dollars": 1450.0,
+        "median_annual_household_income_2024_dollars": 109900.0
+      },
+      {
+        "city": "Ottawa",
+        "year": 2018,
+        "condos_rented_pct": 29.4,
+        "rent_pct_of_income": 16.21,
+        "median_monthly_rent_2bed_2024_dollars": 1484.0,
+        "median_annual_household_income_2024_dollars": 109800.0
+      },
+      {
+        "city": "Ottawa",
+        "year": 2019,
+        "condos_rented_pct": 29.9,
+        "rent_pct_of_income": 16.13,
+        "median_monthly_rent_2bed_2024_dollars": 1538.0,
+        "median_annual_household_income_2024_dollars": 114400.0
+      },
+      {
+        "city": "Ottawa",
+        "year": 2020,
+        "condos_rented_pct": 29.8,
+        "rent_pct_of_income": 17.23,
+        "median_monthly_rent_2bed_2024_dollars": 1643.0,
+        "median_annual_household_income_2024_dollars": 114400.0
+      },
+      {
+        "city": "Ottawa",
+        "year": 2021,
+        "condos_rented_pct": 29.8,
+        "rent_pct_of_income": 16.84,
+        "median_monthly_rent_2bed_2024_dollars": 1648.0,
+        "median_annual_household_income_2024_dollars": 117400.0
+      },
+      {
+        "city": "Ottawa",
+        "year": 2022,
+        "condos_rented_pct": 28.7,
+        "rent_pct_of_income": 17.55,
+        "median_monthly_rent_2bed_2024_dollars": 1618.0,
+        "median_annual_household_income_2024_dollars": 110600.0
+      },
+      {
+        "city": "Ottawa",
+        "year": 2023,
+        "condos_rented_pct": 29.9,
+        "rent_pct_of_income": 16.95,
+        "median_monthly_rent_2bed_2024_dollars": 1639.0,
+        "median_annual_household_income_2024_dollars": 116000.0
+      },
+      {
+        "city": "Ottawa",
+        "year": 2024,
+        "condos_rented_pct": 28.8,
+        "rent_pct_of_income": 17.82,
+        "median_monthly_rent_2bed_2024_dollars": 1760.0,
+        "median_annual_household_income_2024_dollars": 118500.0
+      },
+      {
+        "city": "Toronto",
+        "year": 2007,
+        "condos_rented_pct": 18.7,
+        "rent_pct_of_income": 18.66,
+        "median_monthly_rent_2bed_2024_dollars": 1442.0,
+        "median_annual_household_income_2024_dollars": 92700.0
+      },
+      {
+        "city": "Toronto",
+        "year": 2008,
+        "condos_rented_pct": 19.1,
+        "rent_pct_of_income": 18.49,
+        "median_monthly_rent_2bed_2024_dollars": 1445.0,
+        "median_annual_household_income_2024_dollars": 93800.0
+      },
+      {
+        "city": "Toronto",
+        "year": 2009,
+        "condos_rented_pct": 20.3,
+        "rent_pct_of_income": 18.39,
+        "median_monthly_rent_2bed_2024_dollars": 1457.0,
+        "median_annual_household_income_2024_dollars": 95100.0
+      },
+      {
+        "city": "Toronto",
+        "year": 2010,
+        "condos_rented_pct": 19.8,
+        "rent_pct_of_income": 17.51,
+        "median_monthly_rent_2bed_2024_dollars": 1450.0,
+        "median_annual_household_income_2024_dollars": 99400.0
+      },
+      {
+        "city": "Toronto",
+        "year": 2011,
+        "condos_rented_pct": 22.3,
+        "rent_pct_of_income": 18.33,
+        "median_monthly_rent_2bed_2024_dollars": 1449.0,
+        "median_annual_household_income_2024_dollars": 94900.0
+      },
+      {
+        "city": "Toronto",
+        "year": 2012,
+        "condos_rented_pct": 22.6,
+        "rent_pct_of_income": 18.99,
+        "median_monthly_rent_2bed_2024_dollars": 1469.0,
+        "median_annual_household_income_2024_dollars": 92800.0
+      },
+      {
+        "city": "Toronto",
+        "year": 2013,
+        "condos_rented_pct": 26.1,
+        "rent_pct_of_income": 19.53,
+        "median_monthly_rent_2bed_2024_dollars": 1507.0,
+        "median_annual_household_income_2024_dollars": 92600.0
+      },
+      {
+        "city": "Toronto",
+        "year": 2014,
+        "condos_rented_pct": 29.3,
+        "rent_pct_of_income": 18.88,
+        "median_monthly_rent_2bed_2024_dollars": 1523.0,
+        "median_annual_household_income_2024_dollars": 96800.0
+      },
+      {
+        "city": "Toronto",
+        "year": 2015,
+        "condos_rented_pct": 30.5,
+        "rent_pct_of_income": 18.76,
+        "median_monthly_rent_2bed_2024_dollars": 1551.0,
+        "median_annual_household_income_2024_dollars": 99200.0
+      },
+      {
+        "city": "Toronto",
+        "year": 2016,
+        "condos_rented_pct": 32.6,
+        "rent_pct_of_income": 19.56,
+        "median_monthly_rent_2bed_2024_dollars": 1566.0,
+        "median_annual_household_income_2024_dollars": 96100.0
+      },
+      {
+        "city": "Toronto",
+        "year": 2017,
+        "condos_rented_pct": 33.2,
+        "rent_pct_of_income": 18.79,
+        "median_monthly_rent_2bed_2024_dollars": 1631.0,
+        "median_annual_household_income_2024_dollars": 104200.0
+      },
+      {
+        "city": "Toronto",
+        "year": 2018,
+        "condos_rented_pct": 33.2,
+        "rent_pct_of_income": 19.1,
+        "median_monthly_rent_2bed_2024_dollars": 1657.0,
+        "median_annual_household_income_2024_dollars": 104100.0
+      },
+      {
+        "city": "Toronto",
+        "year": 2019,
+        "condos_rented_pct": 33.9,
+        "rent_pct_of_income": 20.12,
+        "median_monthly_rent_2bed_2024_dollars": 1717.0,
+        "median_annual_household_income_2024_dollars": 102400.0
+      },
+      {
+        "city": "Toronto",
+        "year": 2020,
+        "condos_rented_pct": 34.3,
+        "rent_pct_of_income": 20.42,
+        "median_monthly_rent_2bed_2024_dollars": 1820.0,
+        "median_annual_household_income_2024_dollars": 107000.0
+      },
+      {
+        "city": "Toronto",
+        "year": 2021,
+        "condos_rented_pct": 35.1,
+        "rent_pct_of_income": 20.51,
+        "median_monthly_rent_2bed_2024_dollars": 1841.0,
+        "median_annual_household_income_2024_dollars": 107700.0
+      },
+      {
+        "city": "Toronto",
+        "year": 2022,
+        "condos_rented_pct": 36.6,
+        "rent_pct_of_income": 20.52,
+        "median_monthly_rent_2bed_2024_dollars": 1862.0,
+        "median_annual_household_income_2024_dollars": 108900.0
+      },
+      {
+        "city": "Toronto",
+        "year": 2023,
+        "condos_rented_pct": 38.4,
+        "rent_pct_of_income": 21.28,
+        "median_monthly_rent_2bed_2024_dollars": 1935.0,
+        "median_annual_household_income_2024_dollars": 109100.0
+      },
+      {
+        "city": "Toronto",
+        "year": 2024,
+        "condos_rented_pct": 40.6,
+        "rent_pct_of_income": 20.88,
+        "median_monthly_rent_2bed_2024_dollars": 1900.0,
+        "median_annual_household_income_2024_dollars": 109200.0
+      },
+      {
+        "city": "Hamilton",
+        "year": 2015,
+        "condos_rented_pct": 22.0,
+        "rent_pct_of_income": 15.1,
+        "median_monthly_rent_2bed_2024_dollars": 1238.0,
+        "median_annual_household_income_2024_dollars": 98400.0
+      },
+      {
+        "city": "Hamilton",
+        "year": 2016,
+        "condos_rented_pct": 21.3,
+        "rent_pct_of_income": 15.63,
+        "median_monthly_rent_2bed_2024_dollars": 1247.0,
+        "median_annual_household_income_2024_dollars": 95700.0
+      },
+      {
+        "city": "Hamilton",
+        "year": 2017,
+        "condos_rented_pct": 18.2,
+        "rent_pct_of_income": 15.72,
+        "median_monthly_rent_2bed_2024_dollars": 1296.0,
+        "median_annual_household_income_2024_dollars": 98900.0
+      },
+      {
+        "city": "Hamilton",
+        "year": 2018,
+        "condos_rented_pct": 18.4,
+        "rent_pct_of_income": 15.52,
+        "median_monthly_rent_2bed_2024_dollars": 1327.0,
+        "median_annual_household_income_2024_dollars": 102600.0
+      },
+      {
+        "city": "Hamilton",
+        "year": 2019,
+        "condos_rented_pct": 19.2,
+        "rent_pct_of_income": 15.61,
+        "median_monthly_rent_2bed_2024_dollars": 1344.0,
+        "median_annual_household_income_2024_dollars": 103300.0
+      },
+      {
+        "city": "Hamilton",
+        "year": 2020,
+        "condos_rented_pct": 22.4,
+        "rent_pct_of_income": 15.79,
+        "median_monthly_rent_2bed_2024_dollars": 1411.0,
+        "median_annual_household_income_2024_dollars": 107200.0
+      },
+      {
+        "city": "Hamilton",
+        "year": 2021,
+        "condos_rented_pct": 21.9,
+        "rent_pct_of_income": 16.14,
+        "median_monthly_rent_2bed_2024_dollars": 1477.0,
+        "median_annual_household_income_2024_dollars": 109800.0
+      },
+      {
+        "city": "Hamilton",
+        "year": 2022,
+        "condos_rented_pct": 24.6,
+        "rent_pct_of_income": 17.35,
+        "median_monthly_rent_2bed_2024_dollars": 1398.0,
+        "median_annual_household_income_2024_dollars": 96700.0
+      },
+      {
+        "city": "Hamilton",
+        "year": 2023,
+        "condos_rented_pct": 27.1,
+        "rent_pct_of_income": 18.23,
+        "median_monthly_rent_2bed_2024_dollars": 1609.0,
+        "median_annual_household_income_2024_dollars": 105900.0
+      },
+      {
+        "city": "Hamilton",
+        "year": 2024,
+        "condos_rented_pct": 28.8,
+        "rent_pct_of_income": 18.51,
+        "median_monthly_rent_2bed_2024_dollars": 1544.0,
+        "median_annual_household_income_2024_dollars": 100100.0
+      },
+      {
+        "city": "Kitchener-Cambridge-Waterloo",
+        "year": 2015,
+        "condos_rented_pct": 23.3,
+        "rent_pct_of_income": 13.51,
+        "median_monthly_rent_2bed_2024_dollars": 1200.0,
+        "median_annual_household_income_2024_dollars": 106600.0
+      },
+      {
+        "city": "Kitchener-Cambridge-Waterloo",
+        "year": 2016,
+        "condos_rented_pct": 27.2,
+        "rent_pct_of_income": 14.62,
+        "median_monthly_rent_2bed_2024_dollars": 1244.0,
+        "median_annual_household_income_2024_dollars": 102100.0
+      },
+      {
+        "city": "Kitchener-Cambridge-Waterloo",
+        "year": 2017,
+        "condos_rented_pct": 30.3,
+        "rent_pct_of_income": 14.51,
+        "median_monthly_rent_2bed_2024_dollars": 1275.0,
+        "median_annual_household_income_2024_dollars": 105400.0
+      },
+      {
+        "city": "Kitchener-Cambridge-Waterloo",
+        "year": 2018,
+        "condos_rented_pct": 29.3,
+        "rent_pct_of_income": 14.47,
+        "median_monthly_rent_2bed_2024_dollars": 1321.0,
+        "median_annual_household_income_2024_dollars": 109500.0
+      },
+      {
+        "city": "Kitchener-Cambridge-Waterloo",
+        "year": 2019,
+        "condos_rented_pct": 29.9,
+        "rent_pct_of_income": 16.74,
+        "median_monthly_rent_2bed_2024_dollars": 1369.0,
+        "median_annual_household_income_2024_dollars": 98100.0
+      },
+      {
+        "city": "Kitchener-Cambridge-Waterloo",
+        "year": 2020,
+        "condos_rented_pct": 31.6,
+        "rent_pct_of_income": 14.88,
+        "median_monthly_rent_2bed_2024_dollars": 1421.0,
+        "median_annual_household_income_2024_dollars": 114600.0
+      },
+      {
+        "city": "Kitchener-Cambridge-Waterloo",
+        "year": 2021,
+        "condos_rented_pct": 32.8,
+        "rent_pct_of_income": 14.72,
+        "median_monthly_rent_2bed_2024_dollars": 1451.0,
+        "median_annual_household_income_2024_dollars": 118300.0
+      },
+      {
+        "city": "Kitchener-Cambridge-Waterloo",
+        "year": 2022,
+        "condos_rented_pct": 32.8,
+        "rent_pct_of_income": 16.88,
+        "median_monthly_rent_2bed_2024_dollars": 1490.0,
+        "median_annual_household_income_2024_dollars": 105900.0
+      },
+      {
+        "city": "Kitchener-Cambridge-Waterloo",
+        "year": 2023,
+        "condos_rented_pct": 33.1,
+        "rent_pct_of_income": 17.86,
+        "median_monthly_rent_2bed_2024_dollars": 1639.0,
+        "median_annual_household_income_2024_dollars": 110100.0
+      },
+      {
+        "city": "Kitchener-Cambridge-Waterloo",
+        "year": 2024,
+        "condos_rented_pct": 30.8,
+        "rent_pct_of_income": 18.31,
+        "median_monthly_rent_2bed_2024_dollars": 1700.0,
+        "median_annual_household_income_2024_dollars": 111400.0
+      },
+      {
+        "city": "London",
+        "year": 2015,
+        "condos_rented_pct": 33.6,
+        "rent_pct_of_income": 18.59,
+        "median_monthly_rent_2bed_2024_dollars": 1112.0,
+        "median_annual_household_income_2024_dollars": 71800.0
+      },
+      {
+        "city": "London",
+        "year": 2016,
+        "condos_rented_pct": 35.6,
+        "rent_pct_of_income": 20.48,
+        "median_monthly_rent_2bed_2024_dollars": 1122.0,
+        "median_annual_household_income_2024_dollars": 65700.0
+      },
+      {
+        "city": "London",
+        "year": 2017,
+        "condos_rented_pct": 31.0,
+        "rent_pct_of_income": 18.08,
+        "median_monthly_rent_2bed_2024_dollars": 1151.0,
+        "median_annual_household_income_2024_dollars": 76400.0
+      },
+      {
+        "city": "London",
+        "year": 2018,
+        "condos_rented_pct": 28.4,
+        "rent_pct_of_income": 18.38,
+        "median_monthly_rent_2bed_2024_dollars": 1186.0,
+        "median_annual_household_income_2024_dollars": 77400.0
+      },
+      {
+        "city": "London",
+        "year": 2019,
+        "condos_rented_pct": 32.9,
+        "rent_pct_of_income": 17.79,
+        "median_monthly_rent_2bed_2024_dollars": 1213.0,
+        "median_annual_household_income_2024_dollars": 81800.0
+      },
+      {
+        "city": "London",
+        "year": 2020,
+        "condos_rented_pct": 33.9,
+        "rent_pct_of_income": 16.96,
+        "median_monthly_rent_2bed_2024_dollars": 1319.0,
+        "median_annual_household_income_2024_dollars": 93300.0
+      },
+      {
+        "city": "London",
+        "year": 2021,
+        "condos_rented_pct": 40.4,
+        "rent_pct_of_income": 18.64,
+        "median_monthly_rent_2bed_2024_dollars": 1376.0,
+        "median_annual_household_income_2024_dollars": 88600.0
+      },
+      {
+        "city": "London",
+        "year": 2022,
+        "condos_rented_pct": 35.4,
+        "rent_pct_of_income": 19.19,
+        "median_monthly_rent_2bed_2024_dollars": 1419.0,
+        "median_annual_household_income_2024_dollars": 88700.0
+      },
+      {
+        "city": "London",
+        "year": 2023,
+        "condos_rented_pct": 36.9,
+        "rent_pct_of_income": 18.81,
+        "median_monthly_rent_2bed_2024_dollars": 1439.0,
+        "median_annual_household_income_2024_dollars": 91800.0
+      },
+      {
+        "city": "London",
+        "year": 2024,
+        "condos_rented_pct": 38.0,
+        "rent_pct_of_income": 19.4,
+        "median_monthly_rent_2bed_2024_dollars": 1513.0,
+        "median_annual_household_income_2024_dollars": 93600.0
+      },
+      {
+        "city": "Winnipeg",
+        "year": 2011,
+        "condos_rented_pct": 13.8,
+        "rent_pct_of_income": 15.81,
+        "median_monthly_rent_2bed_2024_dollars": 1149.0,
+        "median_annual_household_income_2024_dollars": 87200.0
+      },
+      {
+        "city": "Winnipeg",
+        "year": 2012,
+        "condos_rented_pct": 14.5,
+        "rent_pct_of_income": 16.43,
+        "median_monthly_rent_2bed_2024_dollars": 1190.0,
+        "median_annual_household_income_2024_dollars": 86900.0
+      },
+      {
+        "city": "Winnipeg",
+        "year": 2013,
+        "condos_rented_pct": 13.9,
+        "rent_pct_of_income": 16.8,
+        "median_monthly_rent_2bed_2024_dollars": 1222.0,
+        "median_annual_household_income_2024_dollars": 87300.0
+      },
+      {
+        "city": "Winnipeg",
+        "year": 2014,
+        "condos_rented_pct": 17.8,
+        "rent_pct_of_income": 17.35,
+        "median_monthly_rent_2bed_2024_dollars": 1262.0,
+        "median_annual_household_income_2024_dollars": 87300.0
+      },
+      {
+        "city": "Winnipeg",
+        "year": 2015,
+        "condos_rented_pct": 18.8,
+        "rent_pct_of_income": 17.1,
+        "median_monthly_rent_2bed_2024_dollars": 1281.0,
+        "median_annual_household_income_2024_dollars": 89900.0
+      },
+      {
+        "city": "Winnipeg",
+        "year": 2016,
+        "condos_rented_pct": 18.0,
+        "rent_pct_of_income": 17.08,
+        "median_monthly_rent_2bed_2024_dollars": 1311.0,
+        "median_annual_household_income_2024_dollars": 92100.0
+      },
+      {
+        "city": "Winnipeg",
+        "year": 2017,
+        "condos_rented_pct": 21.7,
+        "rent_pct_of_income": 17.81,
+        "median_monthly_rent_2bed_2024_dollars": 1339.0,
+        "median_annual_household_income_2024_dollars": 90200.0
+      },
+      {
+        "city": "Winnipeg",
+        "year": 2018,
+        "condos_rented_pct": 20.4,
+        "rent_pct_of_income": 17.75,
+        "median_monthly_rent_2bed_2024_dollars": 1386.0,
+        "median_annual_household_income_2024_dollars": 93700.0
+      },
+      {
+        "city": "Winnipeg",
+        "year": 2019,
+        "condos_rented_pct": 20.3,
+        "rent_pct_of_income": 18.48,
+        "median_monthly_rent_2bed_2024_dollars": 1414.0,
+        "median_annual_household_income_2024_dollars": 91800.0
+      },
+      {
+        "city": "Winnipeg",
+        "year": 2020,
+        "condos_rented_pct": 23.3,
+        "rent_pct_of_income": 18.18,
+        "median_monthly_rent_2bed_2024_dollars": 1457.0,
+        "median_annual_household_income_2024_dollars": 96200.0
+      },
+      {
+        "city": "Winnipeg",
+        "year": 2021,
+        "condos_rented_pct": 23.9,
+        "rent_pct_of_income": 18.4,
+        "median_monthly_rent_2bed_2024_dollars": 1470.0,
+        "median_annual_household_income_2024_dollars": 95900.0
+      },
+      {
+        "city": "Winnipeg",
+        "year": 2022,
+        "condos_rented_pct": 22.8,
+        "rent_pct_of_income": 18.29,
+        "median_monthly_rent_2bed_2024_dollars": 1414.0,
+        "median_annual_household_income_2024_dollars": 92800.0
+      },
+      {
+        "city": "Winnipeg",
+        "year": 2023,
+        "condos_rented_pct": 24.4,
+        "rent_pct_of_income": 18.06,
+        "median_monthly_rent_2bed_2024_dollars": 1421.0,
+        "median_annual_household_income_2024_dollars": 94400.0
+      },
+      {
+        "city": "Winnipeg",
+        "year": 2024,
+        "condos_rented_pct": 23.9,
+        "rent_pct_of_income": 19.09,
+        "median_monthly_rent_2bed_2024_dollars": 1481.0,
+        "median_annual_household_income_2024_dollars": 93100.0
+      },
+      {
+        "city": "Regina",
+        "year": 2008,
+        "condos_rented_pct": 11.7,
+        "rent_pct_of_income": 12.92,
+        "median_monthly_rent_2bed_2024_dollars": 1058.0,
+        "median_annual_household_income_2024_dollars": 98200.0
+      },
+      {
+        "city": "Regina",
+        "year": 2009,
+        "condos_rented_pct": 15.8,
+        "rent_pct_of_income": 12.97,
+        "median_monthly_rent_2bed_2024_dollars": 1181.0,
+        "median_annual_household_income_2024_dollars": 109300.0
+      },
+      {
+        "city": "Regina",
+        "year": 2010,
+        "condos_rented_pct": 15.2,
+        "rent_pct_of_income": 13.53,
+        "median_monthly_rent_2bed_2024_dollars": 1239.0,
+        "median_annual_household_income_2024_dollars": 109900.0
+      },
+      {
+        "city": "Regina",
+        "year": 2011,
+        "condos_rented_pct": 23.2,
+        "rent_pct_of_income": 14.12,
+        "median_monthly_rent_2bed_2024_dollars": 1255.0,
+        "median_annual_household_income_2024_dollars": 106600.0
+      },
+      {
+        "city": "Regina",
+        "year": 2012,
+        "condos_rented_pct": 25.2,
+        "rent_pct_of_income": 14.29,
+        "median_monthly_rent_2bed_2024_dollars": 1309.0,
+        "median_annual_household_income_2024_dollars": 109900.0
+      },
+      {
+        "city": "Regina",
+        "year": 2013,
+        "condos_rented_pct": 22.8,
+        "rent_pct_of_income": 14.57,
+        "median_monthly_rent_2bed_2024_dollars": 1363.0,
+        "median_annual_household_income_2024_dollars": 112200.0
+      },
+      {
+        "city": "Regina",
+        "year": 2014,
+        "condos_rented_pct": 24.7,
+        "rent_pct_of_income": 14.81,
+        "median_monthly_rent_2bed_2024_dollars": 1401.0,
+        "median_annual_household_income_2024_dollars": 113500.0
+      },
+      {
+        "city": "Regina",
+        "year": 2015,
+        "condos_rented_pct": 27.2,
+        "rent_pct_of_income": 14.56,
+        "median_monthly_rent_2bed_2024_dollars": 1398.0,
+        "median_annual_household_income_2024_dollars": 115200.0
+      },
+      {
+        "city": "Regina",
+        "year": 2016,
+        "condos_rented_pct": 25.7,
+        "rent_pct_of_income": 16.0,
+        "median_monthly_rent_2bed_2024_dollars": 1421.0,
+        "median_annual_household_income_2024_dollars": 106600.0
+      },
+      {
+        "city": "Regina",
+        "year": 2017,
+        "condos_rented_pct": 20.4,
+        "rent_pct_of_income": 14.24,
+        "median_monthly_rent_2bed_2024_dollars": 1419.0,
+        "median_annual_household_income_2024_dollars": 119600.0
+      },
+      {
+        "city": "Regina",
+        "year": 2018,
+        "condos_rented_pct": 25.6,
+        "rent_pct_of_income": 16.05,
+        "median_monthly_rent_2bed_2024_dollars": 1387.0,
+        "median_annual_household_income_2024_dollars": 103700.0
+      },
+      {
+        "city": "Regina",
+        "year": 2019,
+        "condos_rented_pct": 30.1,
+        "rent_pct_of_income": 15.94,
+        "median_monthly_rent_2bed_2024_dollars": 1361.0,
+        "median_annual_household_income_2024_dollars": 102400.0
+      },
+      {
+        "city": "Regina",
+        "year": 2020,
+        "condos_rented_pct": 33.1,
+        "rent_pct_of_income": 16.94,
+        "median_monthly_rent_2bed_2024_dollars": 1379.0,
+        "median_annual_household_income_2024_dollars": 97700.0
+      },
+      {
+        "city": "Regina",
+        "year": 2021,
+        "condos_rented_pct": 29.8,
+        "rent_pct_of_income": 14.77,
+        "median_monthly_rent_2bed_2024_dollars": 1334.0,
+        "median_annual_household_income_2024_dollars": 108400.0
+      },
+      {
+        "city": "Regina",
+        "year": 2022,
+        "condos_rented_pct": 32.9,
+        "rent_pct_of_income": 16.41,
+        "median_monthly_rent_2bed_2024_dollars": 1294.0,
+        "median_annual_household_income_2024_dollars": 94600.0
+      },
+      {
+        "city": "Regina",
+        "year": 2023,
+        "condos_rented_pct": 21.6,
+        "rent_pct_of_income": 16.32,
+        "median_monthly_rent_2bed_2024_dollars": 1360.0,
+        "median_annual_household_income_2024_dollars": 100000.0
+      },
+      {
+        "city": "Regina",
+        "year": 2024,
+        "condos_rented_pct": 24.4,
+        "rent_pct_of_income": 17.96,
+        "median_monthly_rent_2bed_2024_dollars": 1450.0,
+        "median_annual_household_income_2024_dollars": 96900.0
+      },
+      {
+        "city": "Saskatoon",
+        "year": 2008,
+        "condos_rented_pct": 11.5,
+        "rent_pct_of_income": 16.15,
+        "median_monthly_rent_2bed_2024_dollars": 1183.0,
+        "median_annual_household_income_2024_dollars": 87900.0
+      },
+      {
+        "city": "Saskatoon",
+        "year": 2009,
+        "condos_rented_pct": 14.2,
+        "rent_pct_of_income": 17.46,
+        "median_monthly_rent_2bed_2024_dollars": 1266.0,
+        "median_annual_household_income_2024_dollars": 87000.0
+      },
+      {
+        "city": "Saskatoon",
+        "year": 2010,
+        "condos_rented_pct": 19.5,
+        "rent_pct_of_income": 17.42,
+        "median_monthly_rent_2bed_2024_dollars": 1284.0,
+        "median_annual_household_income_2024_dollars": 88500.0
+      },
+      {
+        "city": "Saskatoon",
+        "year": 2011,
+        "condos_rented_pct": 22.4,
+        "rent_pct_of_income": 15.04,
+        "median_monthly_rent_2bed_2024_dollars": 1275.0,
+        "median_annual_household_income_2024_dollars": 101700.0
+      },
+      {
+        "city": "Saskatoon",
+        "year": 2012,
+        "condos_rented_pct": 20.6,
+        "rent_pct_of_income": 16.08,
+        "median_monthly_rent_2bed_2024_dollars": 1289.0,
+        "median_annual_household_income_2024_dollars": 96200.0
+      },
+      {
+        "city": "Saskatoon",
+        "year": 2013,
+        "condos_rented_pct": 20.0,
+        "rent_pct_of_income": 14.54,
+        "median_monthly_rent_2bed_2024_dollars": 1317.0,
+        "median_annual_household_income_2024_dollars": 108700.0
+      },
+      {
+        "city": "Saskatoon",
+        "year": 2014,
+        "condos_rented_pct": 21.8,
+        "rent_pct_of_income": 14.94,
+        "median_monthly_rent_2bed_2024_dollars": 1349.0,
+        "median_annual_household_income_2024_dollars": 108400.0
+      },
+      {
+        "city": "Saskatoon",
+        "year": 2015,
+        "condos_rented_pct": 20.7,
+        "rent_pct_of_income": 15.59,
+        "median_monthly_rent_2bed_2024_dollars": 1334.0,
+        "median_annual_household_income_2024_dollars": 102700.0
+      },
+      {
+        "city": "Saskatoon",
+        "year": 2016,
+        "condos_rented_pct": 22.6,
+        "rent_pct_of_income": 16.4,
+        "median_monthly_rent_2bed_2024_dollars": 1372.0,
+        "median_annual_household_income_2024_dollars": 100400.0
+      },
+      {
+        "city": "Saskatoon",
+        "year": 2017,
+        "condos_rented_pct": 25.3,
+        "rent_pct_of_income": 16.49,
+        "median_monthly_rent_2bed_2024_dollars": 1331.0,
+        "median_annual_household_income_2024_dollars": 96900.0
+      },
+      {
+        "city": "Saskatoon",
+        "year": 2018,
+        "condos_rented_pct": 24.1,
+        "rent_pct_of_income": 16.76,
+        "median_monthly_rent_2bed_2024_dollars": 1334.0,
+        "median_annual_household_income_2024_dollars": 95500.0
+      },
+      {
+        "city": "Saskatoon",
+        "year": 2019,
+        "condos_rented_pct": 30.4,
+        "rent_pct_of_income": 17.36,
+        "median_monthly_rent_2bed_2024_dollars": 1325.0,
+        "median_annual_household_income_2024_dollars": 91600.0
+      },
+      {
+        "city": "Saskatoon",
+        "year": 2020,
+        "condos_rented_pct": 28.6,
+        "rent_pct_of_income": 16.34,
+        "median_monthly_rent_2bed_2024_dollars": 1351.0,
+        "median_annual_household_income_2024_dollars": 99200.0
+      },
+      {
+        "city": "Saskatoon",
+        "year": 2021,
+        "condos_rented_pct": 32.1,
+        "rent_pct_of_income": 16.4,
+        "median_monthly_rent_2bed_2024_dollars": 1347.0,
+        "median_annual_household_income_2024_dollars": 98500.0
+      },
+      {
+        "city": "Saskatoon",
+        "year": 2022,
+        "condos_rented_pct": 31.9,
+        "rent_pct_of_income": 14.92,
+        "median_monthly_rent_2bed_2024_dollars": 1338.0,
+        "median_annual_household_income_2024_dollars": 107600.0
+      },
+      {
+        "city": "Saskatoon",
+        "year": 2023,
+        "condos_rented_pct": 31.8,
+        "rent_pct_of_income": 16.76,
+        "median_monthly_rent_2bed_2024_dollars": 1409.0,
+        "median_annual_household_income_2024_dollars": 100900.0
+      },
+      {
+        "city": "Saskatoon",
+        "year": 2024,
+        "condos_rented_pct": 30.1,
+        "rent_pct_of_income": 17.55,
+        "median_monthly_rent_2bed_2024_dollars": 1515.0,
+        "median_annual_household_income_2024_dollars": 103600.0
+      },
+      {
+        "city": "Calgary",
+        "year": 2007,
+        "condos_rented_pct": 21.4,
+        "rent_pct_of_income": 17.05,
+        "median_monthly_rent_2bed_2024_dollars": 1564.0,
+        "median_annual_household_income_2024_dollars": 110100.0
+      },
+      {
+        "city": "Calgary",
+        "year": 2008,
+        "condos_rented_pct": 18.0,
+        "rent_pct_of_income": 16.85,
+        "median_monthly_rent_2bed_2024_dollars": 1620.0,
+        "median_annual_household_income_2024_dollars": 115400.0
+      },
+      {
+        "city": "Calgary",
+        "year": 2009,
+        "condos_rented_pct": 25.6,
+        "rent_pct_of_income": 16.48,
+        "median_monthly_rent_2bed_2024_dollars": 1512.0,
+        "median_annual_household_income_2024_dollars": 110100.0
+      },
+      {
+        "city": "Calgary",
+        "year": 2010,
+        "condos_rented_pct": 27.6,
+        "rent_pct_of_income": 15.33,
+        "median_monthly_rent_2bed_2024_dollars": 1450.0,
+        "median_annual_household_income_2024_dollars": 113500.0
+      },
+      {
+        "city": "Calgary",
+        "year": 2011,
+        "condos_rented_pct": 26.2,
+        "rent_pct_of_income": 13.99,
+        "median_monthly_rent_2bed_2024_dollars": 1422.0,
+        "median_annual_household_income_2024_dollars": 122000.0
+      },
+      {
+        "city": "Calgary",
+        "year": 2012,
+        "condos_rented_pct": 30.4,
+        "rent_pct_of_income": 14.46,
+        "median_monthly_rent_2bed_2024_dollars": 1520.0,
+        "median_annual_household_income_2024_dollars": 126200.0
+      },
+      {
+        "city": "Calgary",
+        "year": 2013,
+        "condos_rented_pct": 30.1,
+        "rent_pct_of_income": 14.56,
+        "median_monthly_rent_2bed_2024_dollars": 1572.0,
+        "median_annual_household_income_2024_dollars": 129600.0
+      },
+      {
+        "city": "Calgary",
+        "year": 2014,
+        "condos_rented_pct": 30.6,
+        "rent_pct_of_income": 15.37,
+        "median_monthly_rent_2bed_2024_dollars": 1671.0,
+        "median_annual_household_income_2024_dollars": 130400.0
+      },
+      {
+        "city": "Calgary",
+        "year": 2015,
+        "condos_rented_pct": 30.9,
+        "rent_pct_of_income": 16.19,
+        "median_monthly_rent_2bed_2024_dollars": 1651.0,
+        "median_annual_household_income_2024_dollars": 122400.0
+      },
+      {
+        "city": "Calgary",
+        "year": 2016,
+        "condos_rented_pct": 31.1,
+        "rent_pct_of_income": 16.25,
+        "median_monthly_rent_2bed_2024_dollars": 1509.0,
+        "median_annual_household_income_2024_dollars": 111400.0
+      },
+      {
+        "city": "Calgary",
+        "year": 2017,
+        "condos_rented_pct": 34.0,
+        "rent_pct_of_income": 14.55,
+        "median_monthly_rent_2bed_2024_dollars": 1481.0,
+        "median_annual_household_income_2024_dollars": 122100.0
+      },
+      {
+        "city": "Calgary",
+        "year": 2018,
+        "condos_rented_pct": 35.3,
+        "rent_pct_of_income": 15.66,
+        "median_monthly_rent_2bed_2024_dollars": 1478.0,
+        "median_annual_household_income_2024_dollars": 113200.0
+      },
+      {
+        "city": "Calgary",
+        "year": 2019,
+        "condos_rented_pct": 37.6,
+        "rent_pct_of_income": 15.42,
+        "median_monthly_rent_2bed_2024_dollars": 1508.0,
+        "median_annual_household_income_2024_dollars": 117400.0
+      },
+      {
+        "city": "Calgary",
+        "year": 2020,
+        "condos_rented_pct": 37.2,
+        "rent_pct_of_income": 16.21,
+        "median_monthly_rent_2bed_2024_dollars": 1521.0,
+        "median_annual_household_income_2024_dollars": 112600.0
+      },
+      {
+        "city": "Calgary",
+        "year": 2021,
+        "condos_rented_pct": 38.8,
+        "rent_pct_of_income": 16.38,
+        "median_monthly_rent_2bed_2024_dollars": 1477.0,
+        "median_annual_household_income_2024_dollars": 108200.0
+      },
+      {
+        "city": "Calgary",
+        "year": 2022,
+        "condos_rented_pct": 38.6,
+        "rent_pct_of_income": 15.19,
+        "median_monthly_rent_2bed_2024_dollars": 1490.0,
+        "median_annual_household_income_2024_dollars": 117700.0
+      },
+      {
+        "city": "Calgary",
+        "year": 2023,
+        "condos_rented_pct": 38.4,
+        "rent_pct_of_income": 17.31,
+        "median_monthly_rent_2bed_2024_dollars": 1638.0,
+        "median_annual_household_income_2024_dollars": 113500.0
+      },
+      {
+        "city": "Calgary",
+        "year": 2024,
+        "condos_rented_pct": 36.3,
+        "rent_pct_of_income": 19.47,
+        "median_monthly_rent_2bed_2024_dollars": 1845.0,
+        "median_annual_household_income_2024_dollars": 113700.0
+      },
+      {
+        "city": "Edmonton",
+        "year": 2007,
+        "condos_rented_pct": 24.5,
+        "rent_pct_of_income": 15.12,
+        "median_monthly_rent_2bed_2024_dollars": 1371.0,
+        "median_annual_household_income_2024_dollars": 108800.0
+      },
+      {
+        "city": "Edmonton",
+        "year": 2008,
+        "condos_rented_pct": 23.3,
+        "rent_pct_of_income": 15.74,
+        "median_monthly_rent_2bed_2024_dollars": 1445.0,
+        "median_annual_household_income_2024_dollars": 110200.0
+      },
+      {
+        "city": "Edmonton",
+        "year": 2009,
+        "condos_rented_pct": 24.2,
+        "rent_pct_of_income": 14.75,
+        "median_monthly_rent_2bed_2024_dollars": 1405.0,
+        "median_annual_household_income_2024_dollars": 114300.0
+      },
+      {
+        "city": "Edmonton",
+        "year": 2010,
+        "condos_rented_pct": 28.7,
+        "rent_pct_of_income": 15.26,
+        "median_monthly_rent_2bed_2024_dollars": 1380.0,
+        "median_annual_household_income_2024_dollars": 108500.0
+      },
+      {
+        "city": "Edmonton",
+        "year": 2011,
+        "condos_rented_pct": 28.5,
+        "rent_pct_of_income": 15.21,
+        "median_monthly_rent_2bed_2024_dollars": 1376.0,
+        "median_annual_household_income_2024_dollars": 108500.0
+      },
+      {
+        "city": "Edmonton",
+        "year": 2012,
+        "condos_rented_pct": 31.8,
+        "rent_pct_of_income": 13.88,
+        "median_monthly_rent_2bed_2024_dollars": 1388.0,
+        "median_annual_household_income_2024_dollars": 120000.0
+      },
+      {
+        "city": "Edmonton",
+        "year": 2013,
+        "condos_rented_pct": 32.2,
+        "rent_pct_of_income": 14.92,
+        "median_monthly_rent_2bed_2024_dollars": 1494.0,
+        "median_annual_household_income_2024_dollars": 120100.0
+      },
+      {
+        "city": "Edmonton",
+        "year": 2014,
+        "condos_rented_pct": 33.5,
+        "rent_pct_of_income": 15.43,
+        "median_monthly_rent_2bed_2024_dollars": 1592.0,
+        "median_annual_household_income_2024_dollars": 123800.0
+      },
+      {
+        "city": "Edmonton",
+        "year": 2015,
+        "condos_rented_pct": 32.7,
+        "rent_pct_of_income": 14.97,
+        "median_monthly_rent_2bed_2024_dollars": 1601.0,
+        "median_annual_household_income_2024_dollars": 128400.0
+      },
+      {
+        "city": "Edmonton",
+        "year": 2016,
+        "condos_rented_pct": 32.1,
+        "rent_pct_of_income": 13.69,
+        "median_monthly_rent_2bed_2024_dollars": 1540.0,
+        "median_annual_household_income_2024_dollars": 135000.0
+      },
+      {
+        "city": "Edmonton",
+        "year": 2017,
+        "condos_rented_pct": 38.2,
+        "rent_pct_of_income": 14.73,
+        "median_monthly_rent_2bed_2024_dollars": 1492.0,
+        "median_annual_household_income_2024_dollars": 121500.0
+      },
+      {
+        "city": "Edmonton",
+        "year": 2018,
+        "condos_rented_pct": 37.5,
+        "rent_pct_of_income": 15.73,
+        "median_monthly_rent_2bed_2024_dollars": 1494.0,
+        "median_annual_household_income_2024_dollars": 114000.0
+      },
+      {
+        "city": "Edmonton",
+        "year": 2019,
+        "condos_rented_pct": 38.6,
+        "rent_pct_of_income": 15.23,
+        "median_monthly_rent_2bed_2024_dollars": 1478.0,
+        "median_annual_household_income_2024_dollars": 116400.0
+      },
+      {
+        "city": "Edmonton",
+        "year": 2020,
+        "condos_rented_pct": 39.0,
+        "rent_pct_of_income": 15.12,
+        "median_monthly_rent_2bed_2024_dollars": 1468.0,
+        "median_annual_household_income_2024_dollars": 116500.0
+      },
+      {
+        "city": "Edmonton",
+        "year": 2021,
+        "condos_rented_pct": 40.0,
+        "rent_pct_of_income": 15.64,
+        "median_monthly_rent_2bed_2024_dollars": 1420.0,
+        "median_annual_household_income_2024_dollars": 109000.0
+      },
+      {
+        "city": "Edmonton",
+        "year": 2022,
+        "condos_rented_pct": 40.7,
+        "rent_pct_of_income": 15.3,
+        "median_monthly_rent_2bed_2024_dollars": 1372.0,
+        "median_annual_household_income_2024_dollars": 107600.0
+      },
+      {
+        "city": "Edmonton",
+        "year": 2023,
+        "condos_rented_pct": 42.6,
+        "rent_pct_of_income": 15.78,
+        "median_monthly_rent_2bed_2024_dollars": 1408.0,
+        "median_annual_household_income_2024_dollars": 107100.0
+      },
+      {
+        "city": "Edmonton",
+        "year": 2024,
+        "condos_rented_pct": 33.4,
+        "rent_pct_of_income": 17.66,
+        "median_monthly_rent_2bed_2024_dollars": 1511.0,
+        "median_annual_household_income_2024_dollars": 102700.0
+      },
+      {
+        "city": "Vancouver",
+        "year": 2007,
+        "condos_rented_pct": 22.3,
+        "rent_pct_of_income": 19.48,
+        "median_monthly_rent_2bed_2024_dollars": 1404.0,
+        "median_annual_household_income_2024_dollars": 86500.0
+      },
+      {
+        "city": "Vancouver",
+        "year": 2008,
+        "condos_rented_pct": 22.1,
+        "rent_pct_of_income": 18.46,
+        "median_monthly_rent_2bed_2024_dollars": 1426.0,
+        "median_annual_household_income_2024_dollars": 92700.0
+      },
+      {
+        "city": "Vancouver",
+        "year": 2009,
+        "condos_rented_pct": 23.8,
+        "rent_pct_of_income": 20.27,
+        "median_monthly_rent_2bed_2024_dollars": 1496.0,
+        "median_annual_household_income_2024_dollars": 88600.0
+      },
+      {
+        "city": "Vancouver",
+        "year": 2010,
+        "condos_rented_pct": 24.7,
+        "rent_pct_of_income": 21.42,
+        "median_monthly_rent_2bed_2024_dollars": 1519.0,
+        "median_annual_household_income_2024_dollars": 85100.0
+      },
+      {
+        "city": "Vancouver",
+        "year": 2011,
+        "condos_rented_pct": 25.7,
+        "rent_pct_of_income": 20.52,
+        "median_monthly_rent_2bed_2024_dollars": 1490.0,
+        "median_annual_household_income_2024_dollars": 87100.0
+      },
+      {
+        "city": "Vancouver",
+        "year": 2012,
+        "condos_rented_pct": 25.9,
+        "rent_pct_of_income": 20.52,
+        "median_monthly_rent_2bed_2024_dollars": 1520.0,
+        "median_annual_household_income_2024_dollars": 88900.0
+      },
+      {
+        "city": "Vancouver",
+        "year": 2013,
+        "condos_rented_pct": 26.3,
+        "rent_pct_of_income": 19.97,
+        "median_monthly_rent_2bed_2024_dollars": 1540.0,
+        "median_annual_household_income_2024_dollars": 92500.0
+      },
+      {
+        "city": "Vancouver",
+        "year": 2014,
+        "condos_rented_pct": 25.3,
+        "rent_pct_of_income": 19.58,
+        "median_monthly_rent_2bed_2024_dollars": 1542.0,
+        "median_annual_household_income_2024_dollars": 94500.0
+      },
+      {
+        "city": "Vancouver",
+        "year": 2015,
+        "condos_rented_pct": 26.9,
+        "rent_pct_of_income": 19.84,
+        "median_monthly_rent_2bed_2024_dollars": 1589.0,
+        "median_annual_household_income_2024_dollars": 96100.0
+      },
+      {
+        "city": "Vancouver",
+        "year": 2016,
+        "condos_rented_pct": 25.4,
+        "rent_pct_of_income": 20.38,
+        "median_monthly_rent_2bed_2024_dollars": 1635.0,
+        "median_annual_household_income_2024_dollars": 96300.0
+      },
+      {
+        "city": "Vancouver",
+        "year": 2017,
+        "condos_rented_pct": 25.8,
+        "rent_pct_of_income": 20.9,
+        "median_monthly_rent_2bed_2024_dollars": 1727.0,
+        "median_annual_household_income_2024_dollars": 99200.0
+      },
+      {
+        "city": "Vancouver",
+        "year": 2018,
+        "condos_rented_pct": 24.5,
+        "rent_pct_of_income": 23.24,
+        "median_monthly_rent_2bed_2024_dollars": 1832.0,
+        "median_annual_household_income_2024_dollars": 94600.0
+      },
+      {
+        "city": "Vancouver",
+        "year": 2019,
+        "condos_rented_pct": 28.0,
+        "rent_pct_of_income": 21.76,
+        "median_monthly_rent_2bed_2024_dollars": 1893.0,
+        "median_annual_household_income_2024_dollars": 104400.0
+      },
+      {
+        "city": "Vancouver",
+        "year": 2020,
+        "condos_rented_pct": 29.6,
+        "rent_pct_of_income": 22.62,
+        "median_monthly_rent_2bed_2024_dollars": 1938.0,
+        "median_annual_household_income_2024_dollars": 102800.0
+      },
+      {
+        "city": "Vancouver",
+        "year": 2021,
+        "condos_rented_pct": 29.4,
+        "rent_pct_of_income": 22.38,
+        "median_monthly_rent_2bed_2024_dollars": 1954.0,
+        "median_annual_household_income_2024_dollars": 104800.0
+      },
+      {
+        "city": "Vancouver",
+        "year": 2022,
+        "condos_rented_pct": 30.5,
+        "rent_pct_of_income": 23.51,
+        "median_monthly_rent_2bed_2024_dollars": 2022.0,
+        "median_annual_household_income_2024_dollars": 103200.0
+      },
+      {
+        "city": "Vancouver",
+        "year": 2023,
+        "condos_rented_pct": 31.8,
+        "rent_pct_of_income": 24.56,
+        "median_monthly_rent_2bed_2024_dollars": 2151.0,
+        "median_annual_household_income_2024_dollars": 105100.0
+      },
+      {
+        "city": "Vancouver",
+        "year": 2024,
+        "condos_rented_pct": 33.3,
+        "rent_pct_of_income": 24.84,
+        "median_monthly_rent_2bed_2024_dollars": 2200.0,
+        "median_annual_household_income_2024_dollars": 106300.0
+      },
+      {
+        "city": "Victoria",
+        "year": 2008,
+        "condos_rented_pct": 16.9,
+        "rent_pct_of_income": 17.2,
+        "median_monthly_rent_2bed_2024_dollars": 1304.0,
+        "median_annual_household_income_2024_dollars": 91000.0
+      },
+      {
+        "city": "Victoria",
+        "year": 2009,
+        "condos_rented_pct": 17.5,
+        "rent_pct_of_income": 18.84,
+        "median_monthly_rent_2bed_2024_dollars": 1363.0,
+        "median_annual_household_income_2024_dollars": 86800.0
+      },
+      {
+        "city": "Victoria",
+        "year": 2010,
+        "condos_rented_pct": 19.3,
+        "rent_pct_of_income": 20.09,
+        "median_monthly_rent_2bed_2024_dollars": 1374.0,
+        "median_annual_household_income_2024_dollars": 82100.0
+      },
+      {
+        "city": "Victoria",
+        "year": 2011,
+        "condos_rented_pct": 20.0,
+        "rent_pct_of_income": 19.44,
+        "median_monthly_rent_2bed_2024_dollars": 1346.0,
+        "median_annual_household_income_2024_dollars": 83100.0
+      },
+      {
+        "city": "Victoria",
+        "year": 2012,
+        "condos_rented_pct": 20.7,
+        "rent_pct_of_income": 20.08,
+        "median_monthly_rent_2bed_2024_dollars": 1355.0,
+        "median_annual_household_income_2024_dollars": 81000.0
+      },
+      {
+        "city": "Victoria",
+        "year": 2013,
+        "condos_rented_pct": 21.5,
+        "rent_pct_of_income": 18.63,
+        "median_monthly_rent_2bed_2024_dollars": 1336.0,
+        "median_annual_household_income_2024_dollars": 86100.0
+      },
+      {
+        "city": "Victoria",
+        "year": 2014,
+        "condos_rented_pct": 21.3,
+        "rent_pct_of_income": 20.79,
+        "median_monthly_rent_2bed_2024_dollars": 1349.0,
+        "median_annual_household_income_2024_dollars": 77900.0
+      },
+      {
+        "city": "Victoria",
+        "year": 2015,
+        "condos_rented_pct": 20.8,
+        "rent_pct_of_income": 20.95,
+        "median_monthly_rent_2bed_2024_dollars": 1392.0,
+        "median_annual_household_income_2024_dollars": 79700.0
+      },
+      {
+        "city": "Victoria",
+        "year": 2016,
+        "condos_rented_pct": 23.4,
+        "rent_pct_of_income": 18.6,
+        "median_monthly_rent_2bed_2024_dollars": 1426.0,
+        "median_annual_household_income_2024_dollars": 92000.0
+      },
+      {
+        "city": "Victoria",
+        "year": 2017,
+        "condos_rented_pct": 24.1,
+        "rent_pct_of_income": 19.41,
+        "median_monthly_rent_2bed_2024_dollars": 1515.0,
+        "median_annual_household_income_2024_dollars": 93700.0
+      },
+      {
+        "city": "Victoria",
+        "year": 2018,
+        "condos_rented_pct": 22.3,
+        "rent_pct_of_income": 21.83,
+        "median_monthly_rent_2bed_2024_dollars": 1628.0,
+        "median_annual_household_income_2024_dollars": 89500.0
+      },
+      {
+        "city": "Victoria",
+        "year": 2019,
+        "condos_rented_pct": 22.4,
+        "rent_pct_of_income": 20.77,
+        "median_monthly_rent_2bed_2024_dollars": 1656.0,
+        "median_annual_household_income_2024_dollars": 95700.0
+      },
+      {
+        "city": "Victoria",
+        "year": 2020,
+        "condos_rented_pct": 23.6,
+        "rent_pct_of_income": 20.5,
+        "median_monthly_rent_2bed_2024_dollars": 1703.0,
+        "median_annual_household_income_2024_dollars": 99700.0
+      },
+      {
+        "city": "Victoria",
+        "year": 2021,
+        "condos_rented_pct": 23.0,
+        "rent_pct_of_income": 21.26,
+        "median_monthly_rent_2bed_2024_dollars": 1761.0,
+        "median_annual_household_income_2024_dollars": 99400.0
+      },
+      {
+        "city": "Victoria",
+        "year": 2022,
+        "condos_rented_pct": 23.2,
+        "rent_pct_of_income": 22.31,
+        "median_monthly_rent_2bed_2024_dollars": 1755.0,
+        "median_annual_household_income_2024_dollars": 94400.0
+      },
+      {
+        "city": "Victoria",
+        "year": 2023,
+        "condos_rented_pct": 23.2,
+        "rent_pct_of_income": 22.42,
+        "median_monthly_rent_2bed_2024_dollars": 1805.0,
+        "median_annual_household_income_2024_dollars": 96600.0
+      },
+      {
+        "city": "Victoria",
+        "year": 2024,
+        "condos_rented_pct": 26.4,
+        "rent_pct_of_income": 23.06,
+        "median_monthly_rent_2bed_2024_dollars": 1929.0,
+        "median_annual_household_income_2024_dollars": 100400.0
+      },
+      {
+        "city": "Average",
+        "year": 2007,
+        "condos_rented_pct": 17.7,
+        "rent_pct_of_income": 16.12,
+        "median_monthly_rent_2bed_2024_dollars": null,
+        "median_annual_household_income_2024_dollars": null
+      },
+      {
+        "city": "Average",
+        "year": 2008,
+        "condos_rented_pct": 15.95,
+        "rent_pct_of_income": 15.71,
+        "median_monthly_rent_2bed_2024_dollars": null,
+        "median_annual_household_income_2024_dollars": null
+      },
+      {
+        "city": "Average",
+        "year": 2009,
+        "condos_rented_pct": 17.81,
+        "rent_pct_of_income": 16.17,
+        "median_monthly_rent_2bed_2024_dollars": null,
+        "median_annual_household_income_2024_dollars": null
+      },
+      {
+        "city": "Average",
+        "year": 2010,
+        "condos_rented_pct": 19.11,
+        "rent_pct_of_income": 16.4,
+        "median_monthly_rent_2bed_2024_dollars": null,
+        "median_annual_household_income_2024_dollars": null
+      },
+      {
+        "city": "Average",
+        "year": 2011,
+        "condos_rented_pct": 19.73,
+        "rent_pct_of_income": 15.83,
+        "median_monthly_rent_2bed_2024_dollars": null,
+        "median_annual_household_income_2024_dollars": null
+      },
+      {
+        "city": "Average",
+        "year": 2012,
+        "condos_rented_pct": 21.13,
+        "rent_pct_of_income": 16.13,
+        "median_monthly_rent_2bed_2024_dollars": null,
+        "median_annual_household_income_2024_dollars": null
+      },
+      {
+        "city": "Average",
+        "year": 2013,
+        "condos_rented_pct": 21.72,
+        "rent_pct_of_income": 15.97,
+        "median_monthly_rent_2bed_2024_dollars": null,
+        "median_annual_household_income_2024_dollars": null
+      },
+      {
+        "city": "Average",
+        "year": 2014,
+        "condos_rented_pct": 22.91,
+        "rent_pct_of_income": 16.25,
+        "median_monthly_rent_2bed_2024_dollars": null,
+        "median_annual_household_income_2024_dollars": null
+      },
+      {
+        "city": "Average",
+        "year": 2015,
+        "condos_rented_pct": 24.27,
+        "rent_pct_of_income": 16.05,
+        "median_monthly_rent_2bed_2024_dollars": null,
+        "median_annual_household_income_2024_dollars": null
+      },
+      {
+        "city": "Average",
+        "year": 2016,
+        "condos_rented_pct": 25.56,
+        "rent_pct_of_income": 16.38,
+        "median_monthly_rent_2bed_2024_dollars": null,
+        "median_annual_household_income_2024_dollars": null
+      },
+      {
+        "city": "Average",
+        "year": 2017,
+        "condos_rented_pct": 26.25,
+        "rent_pct_of_income": 15.97,
+        "median_monthly_rent_2bed_2024_dollars": null,
+        "median_annual_household_income_2024_dollars": null
+      },
+      {
+        "city": "Average",
+        "year": 2018,
+        "condos_rented_pct": 26.85,
+        "rent_pct_of_income": 16.66,
+        "median_monthly_rent_2bed_2024_dollars": null,
+        "median_annual_household_income_2024_dollars": null
+      },
+      {
+        "city": "Average",
+        "year": 2019,
+        "condos_rented_pct": 27.69,
+        "rent_pct_of_income": 16.86,
+        "median_monthly_rent_2bed_2024_dollars": null,
+        "median_annual_household_income_2024_dollars": null
+      },
+      {
+        "city": "Average",
+        "year": 2020,
+        "condos_rented_pct": 28.84,
+        "rent_pct_of_income": 16.66,
+        "median_monthly_rent_2bed_2024_dollars": null,
+        "median_annual_household_income_2024_dollars": null
+      },
+      {
+        "city": "Average",
+        "year": 2021,
+        "condos_rented_pct": 29.49,
+        "rent_pct_of_income": 16.8,
+        "median_monthly_rent_2bed_2024_dollars": null,
+        "median_annual_household_income_2024_dollars": null
+      },
+      {
+        "city": "Average",
+        "year": 2022,
+        "condos_rented_pct": 29.19,
+        "rent_pct_of_income": 17.48,
+        "median_monthly_rent_2bed_2024_dollars": null,
+        "median_annual_household_income_2024_dollars": null
+      },
+      {
+        "city": "Average",
+        "year": 2023,
+        "condos_rented_pct": 29.49,
+        "rent_pct_of_income": 17.87,
+        "median_monthly_rent_2bed_2024_dollars": null,
+        "median_annual_household_income_2024_dollars": null
+      },
+      {
+        "city": "Average",
+        "year": 2024,
+        "condos_rented_pct": 29.31,
+        "rent_pct_of_income": 18.64,
+        "median_monthly_rent_2bed_2024_dollars": null,
+        "median_annual_household_income_2024_dollars": null
+      }
+    ]
+  }
 }
