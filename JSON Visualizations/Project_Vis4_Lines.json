@@ -69,7 +69,7 @@
                 ],
                 "nice": false
               },
-              "title": "Year",
+              "title": null,
               "type": "quantitative"
             },
             "y": {
@@ -168,7 +168,7 @@
                 ],
                 "nice": false
               },
-              "title": "Year",
+              "title": null,
               "type": "quantitative"
             },
             "y": {
@@ -278,7 +278,7 @@
                 ],
                 "nice": false
               },
-              "title": "Year",
+              "title": null,
               "type": "quantitative"
             },
             "y": {
@@ -381,7 +381,7 @@
                 ],
                 "nice": false
               },
-              "title": "Year",
+              "title": null,
               "type": "quantitative"
             },
             "y": {
@@ -513,7 +513,7 @@
                 ],
                 "nice": false
               },
-              "title": "Year",
+              "title": null,
               "type": "quantitative"
             },
             "y": {
@@ -612,7 +612,7 @@
                 ],
                 "nice": false
               },
-              "title": "Year",
+              "title": null,
               "type": "quantitative"
             },
             "y": {
@@ -717,7 +717,7 @@
                 ],
                 "nice": false
               },
-              "title": "Year",
+              "title": null,
               "type": "quantitative"
             },
             "y": {
@@ -827,7 +827,7 @@
                 ],
                 "nice": false
               },
-              "title": "Year",
+              "title": null,
               "type": "quantitative"
             },
             "y": {
