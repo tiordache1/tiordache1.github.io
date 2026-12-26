@@ -486,7 +486,9 @@
             <h3>Data Sources and Notes</h3>
             <p>
                 Home prices are from the Bank for International Settlements, retrieved through <a href="https://fred.stlouisfed.org/series/QCAR628BIS">FRED</a>, and are adjusted for inflation.
-                Employers as a share of all workers is an estimate from the International Labour Organization, retrieved through the <a href="https://data.worldbank.org/indicator/SL.EMP.MPYR.ZS">World Bank</a>.
+                The number of employers is based on estimates from the International Labour Organization, retrieved through the World Bank (no API key is needed):
+                <a href="https://data.worldbank.org/indicator/SL.EMP.MPYR.ZS">employers as a share of workers</a>, the <a href="https://data.worldbank.org/indicator/SL.TLF.TOTL.IN">labour force</a>, and the <a href="https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS">unemployment rate</a>.
+                Number of employers is calculated as the labour force minus the unemployed, times the employment share.
                 Canada's new business entry rates are from StatsCan: <a href="https://www150.statcan.gc.ca/n1/pub/11-626-x/2014038/tbl/tbl1-2-eng.htm">Longitudinal Employment Analysis Program</a> for 1991 to 2001,
                 and table <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3310016401">33-10-0164-01</a> for 2002 to 2023.
             </p>
@@ -500,6 +502,9 @@
             </p>
             <p>
                 Employers are defined as people who work for themselves and have at least one regular employee. This counts people running a business now, not people starting one.
+            </p>
+            <p>
+                In the scatterplot, average yearly growth is the growth rate of a trend line fitted through every year from 1991 to 2023.
             </p>
             <p>
                 Home price coverage differs by country. Most cover the whole country, while others, such as Australia's, cover the biggest cities.
