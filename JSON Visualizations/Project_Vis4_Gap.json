@@ -243,10 +243,10 @@
           "type": "nominal"
         },
         "x": {
-          "value": 118
+          "value": 190
         },
         "y": {
-          "value": 12
+          "value": 70
         }
       },
       "transform": [
@@ -776,7 +776,7 @@
       "type": "csv"
     }
   },
-  "description": "Scatterplot of 16 Canadian metropolitan areas and their average, with a slider for 2011, 2016 and 2021, a best-fit line and the correlation. The horizontal axis is how much more of their income households led by people aged 25 to 34 spend on shelter than those led by people aged 65 and over; the vertical axis is how much higher the younger group's net departure rate is. Cities further right tend to be higher up.",
+  "description": "Scatterplot of 16 Canadian metropolitan areas and their average, with buttons for 2011, 2016 and 2021, a best-fit line and the correlation. The horizontal axis is how much more of their income households led by people aged 25 to 34 spend on shelter than those led by people aged 65 and over; the vertical axis is how much higher the younger group's net departure rate is. Cities further right tend to be higher up.",
   "height": 440,
   "params": [
     {
@@ -796,11 +796,13 @@
     {
       "name": "gapYear",
       "bind": {
-        "input": "range",
-        "max": 2021,
-        "min": 2011,
-        "name": "Year",
-        "step": 5
+        "input": "radio",
+        "options": [
+          2011,
+          2016,
+          2021
+        ],
+        "name": "Year"
       },
       "value": 2021
     }
@@ -813,7 +815,7 @@
     "fontSize": 17,
     "offset": 14,
     "subtitle": "Gap Between Ages 25–34 and 65+. Median Shelter Costs as % of Median Household Income; Net Emigration per 1,000 Residents",
-    "subtitlePadding": 5
+    "subtitlePadding": 13
   },
   "transform": [
     {

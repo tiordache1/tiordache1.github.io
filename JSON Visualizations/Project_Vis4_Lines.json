@@ -14,6 +14,79 @@
       "layer": [
         {
           "mark": {
+            "type": "rule",
+            "color": "#46534d",
+            "strokeWidth": 1.5
+          },
+          "encoding": {
+            "opacity": {
+              "condition": {
+                "param": "hoveredShelterYear",
+                "value": 1,
+                "empty": false
+              },
+              "value": 0
+            },
+            "x": {
+              "axis": {
+                "domain": true,
+                "domainColor": "black",
+                "format": "d",
+                "grid": false,
+                "labelPadding": 5,
+                "tickColor": "black",
+                "tickSize": 6,
+                "ticks": true,
+                "titleFontSize": 13,
+                "titleFontWeight": "bold",
+                "titlePadding": 12,
+                "values": [
+                  2011,
+                  2016,
+                  2021
+                ]
+              },
+              "field": "year",
+              "scale": {
+                "domain": [
+                  2010.4,
+                  2021.6
+                ],
+                "nice": false
+              },
+              "title": null,
+              "type": "quantitative"
+            }
+          },
+          "transform": [
+            {
+              "pivot": "age_group",
+              "value": "shelter_cost_pct_of_income",
+              "groupby": [
+                "city",
+                "year"
+              ]
+            },
+            {
+              "calculate": "format(datum['25 to 34'], '.1f') + '%'",
+              "as": "young"
+            },
+            {
+              "calculate": "format(datum['65 and over'], '.1f') + '%'",
+              "as": "old"
+            },
+            {
+              "calculate": "datum.year - 2.5",
+              "as": "left"
+            },
+            {
+              "calculate": "datum.year + 2.5",
+              "as": "right"
+            }
+          ]
+        },
+        {
+          "mark": {
             "type": "line",
             "strokeWidth": 3
           },
@@ -113,8 +186,7 @@
           "mark": {
             "type": "point",
             "filled": true,
-            "opacity": 1,
-            "size": 95
+            "opacity": 1
           },
           "encoding": {
             "color": {
@@ -140,6 +212,14 @@
                 ]
               },
               "type": "nominal"
+            },
+            "size": {
+              "condition": {
+                "param": "hoveredShelterYear",
+                "value": 190,
+                "empty": false
+              },
+              "value": 95
             },
             "x": {
               "axis": {
@@ -210,10 +290,9 @@
         },
         {
           "mark": {
-            "type": "point",
-            "filled": true,
-            "opacity": 0,
-            "size": 420
+            "type": "rect",
+            "clip": true,
+            "opacity": 0
           },
           "encoding": {
             "tooltip": [
@@ -223,206 +302,55 @@
                 "type": "nominal"
               },
               {
-                "field": "age_label",
-                "title": "Age group",
-                "type": "nominal"
-              },
-              {
                 "field": "year",
                 "format": "d",
                 "title": "Year",
                 "type": "quantitative"
               },
               {
-                "field": "shelter_text",
-                "title": "Shelter costs as % of income",
+                "field": "young",
+                "title": "Shelter as % of income, young",
                 "type": "nominal"
               },
               {
-                "field": "median_monthly_shelter_costs",
-                "format": "$,.0f",
-                "title": "Median monthly shelter costs",
-                "type": "quantitative"
-              },
-              {
-                "field": "median_household_income",
-                "format": "$,.0f",
-                "title": "Median household income",
-                "type": "quantitative"
-              }
-            ],
-            "x": {
-              "axis": {
-                "domain": true,
-                "domainColor": "black",
-                "format": "d",
-                "grid": false,
-                "labelPadding": 5,
-                "tickColor": "black",
-                "tickSize": 6,
-                "ticks": true,
-                "titleFontSize": 13,
-                "titleFontWeight": "bold",
-                "titlePadding": 12,
-                "values": [
-                  2011,
-                  2016,
-                  2021
-                ]
-              },
-              "field": "year",
-              "scale": {
-                "domain": [
-                  2010.4,
-                  2021.6
-                ],
-                "nice": false
-              },
-              "title": null,
-              "type": "quantitative"
-            },
-            "y": {
-              "axis": {
-                "domain": true,
-                "domainColor": "black",
-                "gridColor": "#e6ebe8",
-                "labelExpr": "datum.value + '%'",
-                "labelPadding": 5,
-                "maxExtent": 34,
-                "minExtent": 34,
-                "tickColor": "black",
-                "tickSize": 6,
-                "ticks": true,
-                "titleFontSize": 13,
-                "titleFontWeight": "bold",
-                "titlePadding": 12,
-                "values": [
-                  10,
-                  15,
-                  20,
-                  25,
-                  30
-                ]
-              },
-              "field": "shelter_cost_pct_of_income",
-              "scale": {
-                "domain": [
-                  10,
-                  30
-                ],
-                "nice": false,
-                "zero": false
-              },
-              "title": null,
-              "type": "quantitative"
-            }
-          },
-          "transform": [
-            {
-              "filter": "datum.row_type == 'city'"
-            }
-          ]
-        },
-        {
-          "mark": {
-            "type": "point",
-            "filled": true,
-            "opacity": 0,
-            "size": 420
-          },
-          "encoding": {
-            "tooltip": [
-              {
-                "field": "city",
-                "title": "Metropolitan area",
-                "type": "nominal"
-              },
-              {
-                "field": "age_label",
-                "title": "Age group",
-                "type": "nominal"
-              },
-              {
-                "field": "year",
-                "format": "d",
-                "title": "Year",
-                "type": "quantitative"
-              },
-              {
-                "field": "shelter_text",
-                "title": "Shelter costs as % of income",
+                "field": "old",
+                "title": "Shelter as % of income, old",
                 "type": "nominal"
               }
             ],
             "x": {
-              "axis": {
-                "domain": true,
-                "domainColor": "black",
-                "format": "d",
-                "grid": false,
-                "labelPadding": 5,
-                "tickColor": "black",
-                "tickSize": 6,
-                "ticks": true,
-                "titleFontSize": 13,
-                "titleFontWeight": "bold",
-                "titlePadding": 12,
-                "values": [
-                  2011,
-                  2016,
-                  2021
-                ]
-              },
-              "field": "year",
-              "scale": {
-                "domain": [
-                  2010.4,
-                  2021.6
-                ],
-                "nice": false
-              },
-              "title": null,
+              "field": "left",
               "type": "quantitative"
             },
-            "y": {
-              "axis": {
-                "domain": true,
-                "domainColor": "black",
-                "gridColor": "#e6ebe8",
-                "labelExpr": "datum.value + '%'",
-                "labelPadding": 5,
-                "maxExtent": 34,
-                "minExtent": 34,
-                "tickColor": "black",
-                "tickSize": 6,
-                "ticks": true,
-                "titleFontSize": 13,
-                "titleFontWeight": "bold",
-                "titlePadding": 12,
-                "values": [
-                  10,
-                  15,
-                  20,
-                  25,
-                  30
-                ]
-              },
-              "field": "shelter_cost_pct_of_income",
-              "scale": {
-                "domain": [
-                  10,
-                  30
-                ],
-                "nice": false,
-                "zero": false
-              },
-              "title": null,
-              "type": "quantitative"
+            "x2": {
+              "field": "right"
             }
           },
+          "name": "view_3b0736fae7886385_0",
           "transform": [
             {
-              "filter": "datum.row_type == 'average'"
+              "pivot": "age_group",
+              "value": "shelter_cost_pct_of_income",
+              "groupby": [
+                "city",
+                "year"
+              ]
+            },
+            {
+              "calculate": "format(datum['25 to 34'], '.1f') + '%'",
+              "as": "young"
+            },
+            {
+              "calculate": "format(datum['65 and over'], '.1f') + '%'",
+              "as": "old"
+            },
+            {
+              "calculate": "datum.year - 2.5",
+              "as": "left"
+            },
+            {
+              "calculate": "datum.year + 2.5",
+              "as": "right"
             }
           ]
         }
@@ -458,6 +386,79 @@
         },
         {
           "mark": {
+            "type": "rule",
+            "color": "#46534d",
+            "strokeWidth": 1.5
+          },
+          "encoding": {
+            "opacity": {
+              "condition": {
+                "param": "hoveredLeaverYear",
+                "value": 1,
+                "empty": false
+              },
+              "value": 0
+            },
+            "x": {
+              "axis": {
+                "domain": true,
+                "domainColor": "black",
+                "format": "d",
+                "grid": false,
+                "labelPadding": 5,
+                "tickColor": "black",
+                "tickSize": 6,
+                "ticks": true,
+                "titleFontSize": 13,
+                "titleFontWeight": "bold",
+                "titlePadding": 12,
+                "values": [
+                  2011,
+                  2016,
+                  2021
+                ]
+              },
+              "field": "year",
+              "scale": {
+                "domain": [
+                  2010.4,
+                  2021.6
+                ],
+                "nice": false
+              },
+              "title": null,
+              "type": "quantitative"
+            }
+          },
+          "transform": [
+            {
+              "pivot": "age_group",
+              "value": "net_leavers_per_1000",
+              "groupby": [
+                "city",
+                "year"
+              ]
+            },
+            {
+              "calculate": "format(datum['25 to 34'], '.2f')",
+              "as": "young"
+            },
+            {
+              "calculate": "format(datum['65 and over'], '.2f')",
+              "as": "old"
+            },
+            {
+              "calculate": "datum.year - 2.5",
+              "as": "left"
+            },
+            {
+              "calculate": "datum.year + 2.5",
+              "as": "right"
+            }
+          ]
+        },
+        {
+          "mark": {
             "type": "line",
             "strokeWidth": 3
           },
@@ -557,8 +558,7 @@
           "mark": {
             "type": "point",
             "filled": true,
-            "opacity": 1,
-            "size": 95
+            "opacity": 1
           },
           "encoding": {
             "color": {
@@ -584,6 +584,14 @@
                 ]
               },
               "type": "nominal"
+            },
+            "size": {
+              "condition": {
+                "param": "hoveredLeaverYear",
+                "value": 190,
+                "empty": false
+              },
+              "value": 95
             },
             "x": {
               "axis": {
@@ -654,10 +662,9 @@
         },
         {
           "mark": {
-            "type": "point",
-            "filled": true,
-            "opacity": 0,
-            "size": 420
+            "type": "rect",
+            "clip": true,
+            "opacity": 0
           },
           "encoding": {
             "tooltip": [
@@ -667,208 +674,55 @@
                 "type": "nominal"
               },
               {
-                "field": "age_label",
-                "title": "Age group",
-                "type": "nominal"
-              },
-              {
                 "field": "year",
                 "format": "d",
                 "title": "Year",
                 "type": "quantitative"
               },
               {
-                "field": "net_leavers_per_1000",
-                "format": ".2f",
-                "title": "Net leavers per 1,000",
-                "type": "quantitative"
-              },
-              {
-                "field": "net_leavers",
-                "format": ",.0f",
-                "title": "Net leavers",
-                "type": "quantitative"
-              }
-            ],
-            "x": {
-              "axis": {
-                "domain": true,
-                "domainColor": "black",
-                "format": "d",
-                "grid": false,
-                "labelPadding": 5,
-                "tickColor": "black",
-                "tickSize": 6,
-                "ticks": true,
-                "titleFontSize": 13,
-                "titleFontWeight": "bold",
-                "titlePadding": 12,
-                "values": [
-                  2011,
-                  2016,
-                  2021
-                ]
-              },
-              "field": "year",
-              "scale": {
-                "domain": [
-                  2010.4,
-                  2021.6
-                ],
-                "nice": false
-              },
-              "title": null,
-              "type": "quantitative"
-            },
-            "y": {
-              "axis": {
-                "domain": true,
-                "domainColor": "black",
-                "gridColor": "#e6ebe8",
-                "labelExpr": "datum.label",
-                "labelPadding": 5,
-                "maxExtent": 34,
-                "minExtent": 34,
-                "tickColor": "black",
-                "tickSize": 6,
-                "ticks": true,
-                "titleFontSize": 13,
-                "titleFontWeight": "bold",
-                "titlePadding": 12,
-                "values": [
-                  0,
-                  2,
-                  4,
-                  6,
-                  8
-                ]
-              },
-              "field": "net_leavers_per_1000",
-              "scale": {
-                "domain": [
-                  -1,
-                  8
-                ],
-                "nice": false,
-                "zero": false
-              },
-              "title": null,
-              "type": "quantitative"
-            }
-          },
-          "transform": [
-            {
-              "filter": "datum.row_type == 'city'"
-            }
-          ]
-        },
-        {
-          "mark": {
-            "type": "point",
-            "filled": true,
-            "opacity": 0,
-            "size": 420
-          },
-          "encoding": {
-            "tooltip": [
-              {
-                "field": "city",
-                "title": "Metropolitan area",
+                "field": "young",
+                "title": "Net leavers per 1,000, young",
                 "type": "nominal"
               },
               {
-                "field": "age_label",
-                "title": "Age group",
+                "field": "old",
+                "title": "Net leavers per 1,000, old",
                 "type": "nominal"
-              },
-              {
-                "field": "year",
-                "format": "d",
-                "title": "Year",
-                "type": "quantitative"
-              },
-              {
-                "field": "net_leavers_per_1000",
-                "format": ".2f",
-                "title": "Net leavers per 1,000",
-                "type": "quantitative"
-              },
-              {
-                "field": "net_leavers",
-                "format": ",.0f",
-                "title": "Net leavers",
-                "type": "quantitative"
               }
             ],
             "x": {
-              "axis": {
-                "domain": true,
-                "domainColor": "black",
-                "format": "d",
-                "grid": false,
-                "labelPadding": 5,
-                "tickColor": "black",
-                "tickSize": 6,
-                "ticks": true,
-                "titleFontSize": 13,
-                "titleFontWeight": "bold",
-                "titlePadding": 12,
-                "values": [
-                  2011,
-                  2016,
-                  2021
-                ]
-              },
-              "field": "year",
-              "scale": {
-                "domain": [
-                  2010.4,
-                  2021.6
-                ],
-                "nice": false
-              },
-              "title": null,
+              "field": "left",
               "type": "quantitative"
             },
-            "y": {
-              "axis": {
-                "domain": true,
-                "domainColor": "black",
-                "gridColor": "#e6ebe8",
-                "labelExpr": "datum.label",
-                "labelPadding": 5,
-                "maxExtent": 34,
-                "minExtent": 34,
-                "tickColor": "black",
-                "tickSize": 6,
-                "ticks": true,
-                "titleFontSize": 13,
-                "titleFontWeight": "bold",
-                "titlePadding": 12,
-                "values": [
-                  0,
-                  2,
-                  4,
-                  6,
-                  8
-                ]
-              },
-              "field": "net_leavers_per_1000",
-              "scale": {
-                "domain": [
-                  -1,
-                  8
-                ],
-                "nice": false,
-                "zero": false
-              },
-              "title": null,
-              "type": "quantitative"
+            "x2": {
+              "field": "right"
             }
           },
+          "name": "view_204d481eba255734_1",
           "transform": [
             {
-              "filter": "datum.row_type == 'average'"
+              "pivot": "age_group",
+              "value": "net_leavers_per_1000",
+              "groupby": [
+                "city",
+                "year"
+              ]
+            },
+            {
+              "calculate": "format(datum['25 to 34'], '.2f')",
+              "as": "young"
+            },
+            {
+              "calculate": "format(datum['65 and over'], '.2f')",
+              "as": "old"
+            },
+            {
+              "calculate": "datum.year - 2.5",
+              "as": "left"
+            },
+            {
+              "calculate": "datum.year + 2.5",
+              "as": "right"
             }
           ]
         }
@@ -902,6 +756,34 @@
   },
   "description": "Two line charts for 2011, 2016 and 2021, comparing ages 25 to 34 with ages 65 and over: shelter costs as a percentage of household income, and net leavers per 1,000 residents. A dropdown picks one of 16 Canadian metropolitan areas or their average, which is shown first.",
   "params": [
+    {
+      "name": "hoveredShelterYear",
+      "select": {
+        "type": "point",
+        "clear": "pointerout",
+        "fields": [
+          "year"
+        ],
+        "on": "pointerover"
+      },
+      "views": [
+        "view_3b0736fae7886385_0"
+      ]
+    },
+    {
+      "name": "hoveredLeaverYear",
+      "select": {
+        "type": "point",
+        "clear": "pointerout",
+        "fields": [
+          "year"
+        ],
+        "on": "pointerover"
+      },
+      "views": [
+        "view_204d481eba255734_1"
+      ]
+    },
     {
       "name": "shownCity",
       "bind": {
@@ -949,10 +831,6 @@
     {
       "calculate": "datum.age_group == '25 to 34' ? 'Ages 25–34' : 'Ages 65+'",
       "as": "age_label"
-    },
-    {
-      "calculate": "format(datum.shelter_cost_pct_of_income, '.1f') + '%'",
-      "as": "shelter_text"
     }
   ],
   "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
