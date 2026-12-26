@@ -140,6 +140,132 @@
     },
     {
       "mark": {
+        "type": "line",
+        "color": "#c2452a",
+        "strokeDash": [
+          7,
+          5
+        ],
+        "strokeWidth": 2
+      },
+      "encoding": {
+        "x": {
+          "axis": {
+            "domain": true,
+            "domainColor": "black",
+            "grid": false,
+            "labelPadding": 5,
+            "tickColor": "black",
+            "tickSize": 6,
+            "ticks": true,
+            "titleFontSize": 13,
+            "titleFontWeight": "bold",
+            "titlePadding": 12,
+            "values": [
+              -2,
+              0,
+              2,
+              4,
+              6,
+              8,
+              10,
+              12
+            ]
+          },
+          "field": "shelter_gap",
+          "scale": {
+            "domain": [
+              -2,
+              12
+            ],
+            "nice": false
+          },
+          "title": "Gap in Shelter Costs as a Percentage of Household Income (Young Minus Old)",
+          "type": "quantitative"
+        },
+        "y": {
+          "axis": {
+            "domain": true,
+            "domainColor": "black",
+            "format": "d",
+            "grid": false,
+            "labelPadding": 5,
+            "tickColor": "black",
+            "tickSize": 6,
+            "ticks": true,
+            "titleFontSize": 13,
+            "titleFontWeight": "bold",
+            "titlePadding": 12,
+            "values": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          "field": "leaver_gap",
+          "scale": {
+            "domain": [
+              0,
+              6
+            ],
+            "nice": false
+          },
+          "title": "Gap in Net Departure Rate (Young Minus Old)",
+          "type": "quantitative"
+        }
+      },
+      "transform": [
+        {
+          "filter": "datum.row_type == 'city'"
+        },
+        {
+          "on": "shelter_gap",
+          "regression": "leaver_gap"
+        }
+      ]
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "top",
+        "color": "#c2452a",
+        "fontSize": 15,
+        "fontWeight": 700
+      },
+      "encoding": {
+        "text": {
+          "field": "label",
+          "type": "nominal"
+        },
+        "x": {
+          "value": 118
+        },
+        "y": {
+          "value": 12
+        }
+      },
+      "transform": [
+        {
+          "filter": "datum.row_type == 'city'"
+        },
+        {
+          "on": "shelter_gap",
+          "regression": "leaver_gap",
+          "params": true
+        },
+        {
+          "calculate": "'Correlation: ' + format((datum.coef[1] < 0 ? -1 : 1) * sqrt(datum.rSquared), '.2f')",
+          "as": "label"
+        }
+      ]
+    },
+    {
+      "mark": {
         "type": "point",
         "color": "#8a9791",
         "filled": true,
@@ -243,12 +369,15 @@
       "mark": {
         "type": "text",
         "align": {
-          "expr": "indexof([\"London\", \"Winnipeg\", \"Gatineau\"], datum.city) >= 0 ? 'right' : 'left'"
+          "expr": "indexof({\"2011\": [], \"2016\": [\"Edmonton\", \"London\"], \"2021\": []}[datum.year], datum.city) >= 0 ? 'center' : indexof({\"2011\": [\"Hamilton\"], \"2016\": [\"Halifax\", \"Winnipeg\"], \"2021\": [\"London\", \"Winnipeg\", \"Gatineau\"]}[datum.year], datum.city) >= 0 ? 'right' : 'left'"
         },
         "baseline": "middle",
         "color": "#68766f",
         "dx": {
-          "expr": "indexof([\"London\", \"Winnipeg\", \"Gatineau\"], datum.city) >= 0 ? -11 : 11"
+          "expr": "indexof({\"2011\": [], \"2016\": [\"Edmonton\", \"London\"], \"2021\": []}[datum.year], datum.city) >= 0 ? 0 : indexof({\"2011\": [\"Hamilton\"], \"2016\": [\"Halifax\", \"Winnipeg\"], \"2021\": [\"London\", \"Winnipeg\", \"Gatineau\"]}[datum.year], datum.city) >= 0 ? -11 : 11"
+        },
+        "dy": {
+          "expr": "indexof({\"2011\": [], \"2016\": [\"Edmonton\", \"London\"], \"2021\": []}[datum.year], datum.city) >= 0 ? -16 : 0"
         },
         "fontSize": 12
       },
@@ -437,12 +566,15 @@
       "mark": {
         "type": "text",
         "align": {
-          "expr": "indexof([\"London\", \"Winnipeg\", \"Gatineau\"], datum.city) >= 0 ? 'right' : 'left'"
+          "expr": "indexof({\"2011\": [], \"2016\": [\"Edmonton\", \"London\"], \"2021\": []}[datum.year], datum.city) >= 0 ? 'center' : indexof({\"2011\": [\"Hamilton\"], \"2016\": [\"Halifax\", \"Winnipeg\"], \"2021\": [\"London\", \"Winnipeg\", \"Gatineau\"]}[datum.year], datum.city) >= 0 ? 'right' : 'left'"
         },
         "baseline": "middle",
         "color": "#065f46",
         "dx": {
-          "expr": "indexof([\"London\", \"Winnipeg\", \"Gatineau\"], datum.city) >= 0 ? -11 : 11"
+          "expr": "indexof({\"2011\": [], \"2016\": [\"Edmonton\", \"London\"], \"2021\": []}[datum.year], datum.city) >= 0 ? 0 : indexof({\"2011\": [\"Hamilton\"], \"2016\": [\"Halifax\", \"Winnipeg\"], \"2021\": [\"London\", \"Winnipeg\", \"Gatineau\"]}[datum.year], datum.city) >= 0 ? -11 : 11"
+        },
+        "dy": {
+          "expr": "indexof({\"2011\": [], \"2016\": [\"Edmonton\", \"London\"], \"2021\": []}[datum.year], datum.city) >= 0 ? -16 : 0"
         },
         "fontSize": 13.5,
         "fontWeight": 700
@@ -627,7 +759,7 @@
           "type": "quantitative"
         }
       },
-      "name": "view_786e49b5c893bbba_10"
+      "name": "view_786e49b5c893bbba_12"
     }
   ],
   "data": {
@@ -644,7 +776,7 @@
       "type": "csv"
     }
   },
-  "description": "Scatterplot of 16 Canadian metropolitan areas and their average in 2021. The horizontal axis is how much more of their income households led by people aged 25 to 34 spend on shelter than those led by people aged 65 and over; the vertical axis is how much higher the younger group's net departure rate is. Cities further right tend to be higher up.",
+  "description": "Scatterplot of 16 Canadian metropolitan areas and their average, with a slider for 2011, 2016 and 2021, a best-fit line and the correlation. The horizontal axis is how much more of their income households led by people aged 25 to 34 spend on shelter than those led by people aged 65 and over; the vertical axis is how much higher the younger group's net departure rate is. Cities further right tend to be higher up.",
   "height": 440,
   "params": [
     {
@@ -658,12 +790,25 @@
         "on": "pointerover"
       },
       "views": [
-        "view_786e49b5c893bbba_10"
+        "view_786e49b5c893bbba_12"
       ]
+    },
+    {
+      "name": "gapYear",
+      "bind": {
+        "input": "range",
+        "max": 2021,
+        "min": 2011,
+        "name": "Year",
+        "step": 5
+      },
+      "value": 2021
     }
   ],
   "title": {
-    "text": "The Housing Gap and the Leaving Gap, Young vs Old, 2021",
+    "text": {
+      "expr": "'The Housing Gap and the Leaving Gap, Young vs Old, ' + gapYear"
+    },
     "anchor": "start",
     "fontSize": 17,
     "offset": 14,
@@ -672,7 +817,7 @@
   },
   "transform": [
     {
-      "filter": "datum.year == 2021"
+      "filter": "datum.year == gapYear"
     },
     {
       "calculate": "datum.age_group == '25 to 34' ? datum.shelter_cost_pct_of_income : null",
