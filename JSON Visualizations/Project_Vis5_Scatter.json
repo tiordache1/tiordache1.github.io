@@ -1,0 +1,637 @@
+{
+  "config": {
+    "view": {
+      "continuousWidth": 300,
+      "continuousHeight": 300,
+      "stroke": null
+    },
+    "axis": {
+      "labelFontSize": 12
+    }
+  },
+  "layer": [
+    {
+      "data": {
+        "name": "data-42990c68f268a11fa16682fcd3437a6f"
+      },
+      "mark": {
+        "type": "rule",
+        "color": "#46534d",
+        "strokeDash": [
+          2,
+          3
+        ]
+      },
+      "encoding": {
+        "y": {
+          "field": "zero",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "circle",
+        "color": "#8a9791",
+        "opacity": 1,
+        "size": 110,
+        "stroke": "white",
+        "strokeWidth": 1.5
+      },
+      "encoding": {
+        "x": {
+          "axis": {
+            "domain": true,
+            "domainColor": "black",
+            "grid": false,
+            "labelExpr": "datum.value + '%'",
+            "labelPadding": 5,
+            "tickColor": "black",
+            "tickSize": 6,
+            "ticks": true,
+            "titleFontSize": 13,
+            "titleFontWeight": "bold",
+            "titlePadding": 12,
+            "values": [
+              -2,
+              -1,
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          "field": "price_growth",
+          "scale": {
+            "domain": [
+              -2,
+              6
+            ],
+            "nice": false
+          },
+          "title": "Average Yearly Growth in Home Prices, 1991 to 2023",
+          "type": "quantitative"
+        },
+        "y": {
+          "axis": {
+            "domain": true,
+            "domainColor": "black",
+            "grid": false,
+            "labelExpr": "(datum.value > 0 ? '+' : datum.value < 0 ? '−' : '') + abs(datum.value)",
+            "labelPadding": 5,
+            "tickColor": "black",
+            "tickSize": 6,
+            "ticks": true,
+            "titleFontSize": 13,
+            "titleFontWeight": "bold",
+            "titlePadding": 12,
+            "values": [
+              -4,
+              -3,
+              -2,
+              -1,
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "field": "share_change",
+          "scale": {
+            "domain": [
+              -4,
+              4
+            ],
+            "nice": false
+          },
+          "title": "Percentage Point Change in Employer Share, 1991 to 2023",
+          "type": "quantitative"
+        }
+      },
+      "transform": [
+        {
+          "filter": "datum.country != ((hoveredCountry.country && hoveredCountry.country[0]) || 'Canada')"
+        }
+      ]
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": {
+          "expr": "indexof([\"Colombia\"], datum.country) >= 0 ? 'center' : indexof([\"Belgium\", \"Japan\", \"Sweden\"], datum.country) >= 0 ? 'right' : 'left'"
+        },
+        "baseline": "middle",
+        "color": "#68766f",
+        "dx": {
+          "expr": "indexof([\"Colombia\"], datum.country) >= 0 ? 0 : indexof([\"Belgium\", \"Japan\", \"Sweden\"], datum.country) >= 0 ? -10 : 10"
+        },
+        "dy": {
+          "expr": "indexof([\"Colombia\"], datum.country) >= 0 ? 15 : 0"
+        },
+        "fontSize": 11.5
+      },
+      "encoding": {
+        "text": {
+          "field": "country",
+          "type": "nominal"
+        },
+        "x": {
+          "axis": {
+            "domain": true,
+            "domainColor": "black",
+            "grid": false,
+            "labelExpr": "datum.value + '%'",
+            "labelPadding": 5,
+            "tickColor": "black",
+            "tickSize": 6,
+            "ticks": true,
+            "titleFontSize": 13,
+            "titleFontWeight": "bold",
+            "titlePadding": 12,
+            "values": [
+              -2,
+              -1,
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          "field": "price_growth",
+          "scale": {
+            "domain": [
+              -2,
+              6
+            ],
+            "nice": false
+          },
+          "title": "Average Yearly Growth in Home Prices, 1991 to 2023",
+          "type": "quantitative"
+        },
+        "y": {
+          "axis": {
+            "domain": true,
+            "domainColor": "black",
+            "grid": false,
+            "labelExpr": "(datum.value > 0 ? '+' : datum.value < 0 ? '−' : '') + abs(datum.value)",
+            "labelPadding": 5,
+            "tickColor": "black",
+            "tickSize": 6,
+            "ticks": true,
+            "titleFontSize": 13,
+            "titleFontWeight": "bold",
+            "titlePadding": 12,
+            "values": [
+              -4,
+              -3,
+              -2,
+              -1,
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "field": "share_change",
+          "scale": {
+            "domain": [
+              -4,
+              4
+            ],
+            "nice": false
+          },
+          "title": "Percentage Point Change in Employer Share, 1991 to 2023",
+          "type": "quantitative"
+        }
+      },
+      "transform": [
+        {
+          "filter": "datum.country != ((hoveredCountry.country && hoveredCountry.country[0]) || 'Canada')"
+        }
+      ]
+    },
+    {
+      "mark": {
+        "type": "circle",
+        "color": "#065f46",
+        "opacity": 1,
+        "size": 220,
+        "stroke": "white",
+        "strokeWidth": 1.5
+      },
+      "encoding": {
+        "x": {
+          "axis": {
+            "domain": true,
+            "domainColor": "black",
+            "grid": false,
+            "labelExpr": "datum.value + '%'",
+            "labelPadding": 5,
+            "tickColor": "black",
+            "tickSize": 6,
+            "ticks": true,
+            "titleFontSize": 13,
+            "titleFontWeight": "bold",
+            "titlePadding": 12,
+            "values": [
+              -2,
+              -1,
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          "field": "price_growth",
+          "scale": {
+            "domain": [
+              -2,
+              6
+            ],
+            "nice": false
+          },
+          "title": "Average Yearly Growth in Home Prices, 1991 to 2023",
+          "type": "quantitative"
+        },
+        "y": {
+          "axis": {
+            "domain": true,
+            "domainColor": "black",
+            "grid": false,
+            "labelExpr": "(datum.value > 0 ? '+' : datum.value < 0 ? '−' : '') + abs(datum.value)",
+            "labelPadding": 5,
+            "tickColor": "black",
+            "tickSize": 6,
+            "ticks": true,
+            "titleFontSize": 13,
+            "titleFontWeight": "bold",
+            "titlePadding": 12,
+            "values": [
+              -4,
+              -3,
+              -2,
+              -1,
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "field": "share_change",
+          "scale": {
+            "domain": [
+              -4,
+              4
+            ],
+            "nice": false
+          },
+          "title": "Percentage Point Change in Employer Share, 1991 to 2023",
+          "type": "quantitative"
+        }
+      },
+      "transform": [
+        {
+          "filter": "datum.country == ((hoveredCountry.country && hoveredCountry.country[0]) || 'Canada')"
+        }
+      ]
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": {
+          "expr": "indexof([\"Colombia\"], datum.country) >= 0 ? 'center' : indexof([\"Belgium\", \"Japan\", \"Sweden\"], datum.country) >= 0 ? 'right' : 'left'"
+        },
+        "baseline": "middle",
+        "color": "#065f46",
+        "dx": {
+          "expr": "indexof([\"Colombia\"], datum.country) >= 0 ? 0 : indexof([\"Belgium\", \"Japan\", \"Sweden\"], datum.country) >= 0 ? -10 : 10"
+        },
+        "dy": {
+          "expr": "indexof([\"Colombia\"], datum.country) >= 0 ? 15 : 0"
+        },
+        "fontSize": 14,
+        "fontWeight": 700
+      },
+      "encoding": {
+        "text": {
+          "field": "country",
+          "type": "nominal"
+        },
+        "x": {
+          "axis": {
+            "domain": true,
+            "domainColor": "black",
+            "grid": false,
+            "labelExpr": "datum.value + '%'",
+            "labelPadding": 5,
+            "tickColor": "black",
+            "tickSize": 6,
+            "ticks": true,
+            "titleFontSize": 13,
+            "titleFontWeight": "bold",
+            "titlePadding": 12,
+            "values": [
+              -2,
+              -1,
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          "field": "price_growth",
+          "scale": {
+            "domain": [
+              -2,
+              6
+            ],
+            "nice": false
+          },
+          "title": "Average Yearly Growth in Home Prices, 1991 to 2023",
+          "type": "quantitative"
+        },
+        "y": {
+          "axis": {
+            "domain": true,
+            "domainColor": "black",
+            "grid": false,
+            "labelExpr": "(datum.value > 0 ? '+' : datum.value < 0 ? '−' : '') + abs(datum.value)",
+            "labelPadding": 5,
+            "tickColor": "black",
+            "tickSize": 6,
+            "ticks": true,
+            "titleFontSize": 13,
+            "titleFontWeight": "bold",
+            "titlePadding": 12,
+            "values": [
+              -4,
+              -3,
+              -2,
+              -1,
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "field": "share_change",
+          "scale": {
+            "domain": [
+              -4,
+              4
+            ],
+            "nice": false
+          },
+          "title": "Percentage Point Change in Employer Share, 1991 to 2023",
+          "type": "quantitative"
+        }
+      },
+      "transform": [
+        {
+          "filter": "datum.country == ((hoveredCountry.country && hoveredCountry.country[0]) || 'Canada')"
+        }
+      ]
+    },
+    {
+      "mark": {
+        "type": "circle",
+        "opacity": 0,
+        "size": 300
+      },
+      "encoding": {
+        "tooltip": [
+          {
+            "field": "country",
+            "title": "Country",
+            "type": "nominal"
+          },
+          {
+            "field": "growth_text",
+            "title": "Average Yearly Growth in Home Prices",
+            "type": "nominal"
+          },
+          {
+            "field": "first_text",
+            "title": "Employers, 1991",
+            "type": "nominal"
+          },
+          {
+            "field": "last_text",
+            "title": "Employers, 2023",
+            "type": "nominal"
+          },
+          {
+            "field": "change_text",
+            "title": "Change in Employer Share, Percentage Points",
+            "type": "nominal"
+          }
+        ],
+        "x": {
+          "axis": {
+            "domain": true,
+            "domainColor": "black",
+            "grid": false,
+            "labelExpr": "datum.value + '%'",
+            "labelPadding": 5,
+            "tickColor": "black",
+            "tickSize": 6,
+            "ticks": true,
+            "titleFontSize": 13,
+            "titleFontWeight": "bold",
+            "titlePadding": 12,
+            "values": [
+              -2,
+              -1,
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          "field": "price_growth",
+          "scale": {
+            "domain": [
+              -2,
+              6
+            ],
+            "nice": false
+          },
+          "title": "Average Yearly Growth in Home Prices, 1991 to 2023",
+          "type": "quantitative"
+        },
+        "y": {
+          "axis": {
+            "domain": true,
+            "domainColor": "black",
+            "grid": false,
+            "labelExpr": "(datum.value > 0 ? '+' : datum.value < 0 ? '−' : '') + abs(datum.value)",
+            "labelPadding": 5,
+            "tickColor": "black",
+            "tickSize": 6,
+            "ticks": true,
+            "titleFontSize": 13,
+            "titleFontWeight": "bold",
+            "titlePadding": 12,
+            "values": [
+              -4,
+              -3,
+              -2,
+              -1,
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "field": "share_change",
+          "scale": {
+            "domain": [
+              -4,
+              4
+            ],
+            "nice": false
+          },
+          "title": "Percentage Point Change in Employer Share, 1991 to 2023",
+          "type": "quantitative"
+        }
+      },
+      "name": "view_48efa3c1413cc814_5"
+    }
+  ],
+  "data": {
+    "url": "https://raw.githubusercontent.com/tiordache1/tiordache1.github.io/refs/heads/main/Data/Vis5Data.csv",
+    "format": {
+      "parse": {
+        "year": "number",
+        "home_price_index": "number",
+        "employer_share_pct": "number",
+        "entry_rate_pct": "number"
+      },
+      "type": "csv"
+    }
+  },
+  "description": "Scatterplot of 21 OECD countries from 1991 to 2023. The horizontal axis is average yearly growth in home prices after inflation; the vertical axis is the change in employers as a share of all workers, in percentage points. Canada has the largest fall in employers and the sixth fastest home price growth. Across all countries there is little relationship between the two.",
+  "height": 500,
+  "params": [
+    {
+      "name": "hoveredCountry",
+      "select": {
+        "type": "point",
+        "clear": "pointerout",
+        "fields": [
+          "country"
+        ],
+        "on": "pointerover"
+      },
+      "views": [
+        "view_48efa3c1413cc814_5"
+      ]
+    }
+  ],
+  "title": {
+    "text": "Home Prices and Employers, Select OECD Countries, 1991–2023",
+    "anchor": "start",
+    "fontSize": 17,
+    "offset": 14,
+    "subtitle": "Average Yearly Growth in Home Prices After Inflation; Percentage Point Change in Share of Workers Who Are Employers",
+    "subtitlePadding": 5
+  },
+  "transform": [
+    {
+      "calculate": "datum.year == 1991 ? datum.home_price_index : null",
+      "as": "first_price"
+    },
+    {
+      "calculate": "datum.year == 2023 ? datum.home_price_index : null",
+      "as": "last_price"
+    },
+    {
+      "calculate": "datum.year == 1991 ? datum.employer_share_pct : null",
+      "as": "first_share"
+    },
+    {
+      "calculate": "datum.year == 2023 ? datum.employer_share_pct : null",
+      "as": "last_share"
+    },
+    {
+      "aggregate": [
+        {
+          "op": "max",
+          "field": "first_price",
+          "as": "first_price"
+        },
+        {
+          "op": "max",
+          "field": "last_price",
+          "as": "last_price"
+        },
+        {
+          "op": "max",
+          "field": "first_share",
+          "as": "first_share"
+        },
+        {
+          "op": "max",
+          "field": "last_share",
+          "as": "last_share"
+        }
+      ],
+      "groupby": [
+        "country"
+      ]
+    },
+    {
+      "calculate": "(pow(datum.last_price / datum.first_price, 1 / 32) - 1) * 100",
+      "as": "price_growth"
+    },
+    {
+      "calculate": "datum.last_share - datum.first_share",
+      "as": "share_change"
+    },
+    {
+      "calculate": "format(datum.price_growth, '.1f') + '%'",
+      "as": "growth_text"
+    },
+    {
+      "calculate": "format(datum.first_share, '.1f') + '%'",
+      "as": "first_text"
+    },
+    {
+      "calculate": "format(datum.last_share, '.1f') + '%'",
+      "as": "last_text"
+    },
+    {
+      "calculate": "(datum.share_change > 0 ? '+' : datum.share_change < 0 ? '−' : '') + format(abs(datum.share_change), '.1f')",
+      "as": "change_text"
+    }
+  ],
+  "width": 700,
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
+  "datasets": {
+    "data-42990c68f268a11fa16682fcd3437a6f": [
+      {
+        "zero": 0
+      }
+    ]
+  }
+}

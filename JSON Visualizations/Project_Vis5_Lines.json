@@ -1,0 +1,418 @@
+{
+  "config": {
+    "view": {
+      "continuousWidth": 300,
+      "continuousHeight": 300,
+      "stroke": null
+    },
+    "axis": {
+      "labelFontSize": 12
+    }
+  },
+  "layer": [
+    {
+      "data": {
+        "name": "data-66b83a72606729d14db339de19f557e8"
+      },
+      "mark": {
+        "type": "rule",
+        "color": "#46534d",
+        "strokeDash": [
+          2,
+          3
+        ]
+      },
+      "encoding": {
+        "y": {
+          "field": "start",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "rule",
+        "color": "#46534d",
+        "strokeWidth": 1.5
+      },
+      "encoding": {
+        "opacity": {
+          "condition": {
+            "param": "hoveredYear",
+            "value": 1,
+            "empty": false
+          },
+          "value": 0
+        },
+        "x": {
+          "field": "year",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "line",
+        "strokeWidth": 3
+      },
+      "encoding": {
+        "color": {
+          "field": "series",
+          "legend": {
+            "columnPadding": 24,
+            "labelFontSize": 13,
+            "labelLimit": 400,
+            "orient": "top",
+            "symbolSize": 700,
+            "symbolStrokeWidth": 3,
+            "symbolType": "stroke",
+            "title": null
+          },
+          "scale": {
+            "domain": [
+              "Home Price Index",
+              "New Business Entry Rate Index"
+            ],
+            "range": [
+              "#d97706",
+              "#065f46"
+            ]
+          },
+          "type": "nominal"
+        },
+        "x": {
+          "axis": {
+            "domain": true,
+            "domainColor": "black",
+            "format": "d",
+            "grid": false,
+            "labelPadding": 5,
+            "tickColor": "black",
+            "tickSize": 6,
+            "ticks": true,
+            "titleFontSize": 13,
+            "titleFontWeight": "bold",
+            "titlePadding": 12,
+            "values": [
+              1991,
+              1995,
+              2000,
+              2005,
+              2010,
+              2015,
+              2020,
+              2023
+            ]
+          },
+          "field": "year",
+          "scale": {
+            "domain": [
+              1991,
+              2023
+            ],
+            "nice": false,
+            "padding": 10,
+            "zero": false
+          },
+          "title": null,
+          "type": "quantitative"
+        },
+        "y": {
+          "axis": {
+            "domain": true,
+            "domainColor": "black",
+            "gridColor": "#e6ebe8",
+            "labelPadding": 5,
+            "tickColor": "black",
+            "tickSize": 6,
+            "ticks": true,
+            "titleFontSize": 13,
+            "titleFontWeight": "bold",
+            "titlePadding": 12,
+            "values": [
+              0,
+              50,
+              100,
+              150,
+              200,
+              250,
+              300
+            ]
+          },
+          "field": "index",
+          "scale": {
+            "domain": [
+              0,
+              300
+            ],
+            "nice": false
+          },
+          "title": "Index (1991 = 100)",
+          "type": "quantitative"
+        }
+      },
+      "transform": [
+        {
+          "fold": [
+            "Home Price Index",
+            "New Business Entry Rate Index"
+          ],
+          "as": [
+            "series",
+            "index"
+          ]
+        }
+      ]
+    },
+    {
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "opacity": 1
+      },
+      "encoding": {
+        "color": {
+          "field": "series",
+          "legend": {
+            "columnPadding": 24,
+            "labelFontSize": 13,
+            "labelLimit": 400,
+            "orient": "top",
+            "symbolSize": 700,
+            "symbolStrokeWidth": 3,
+            "symbolType": "stroke",
+            "title": null
+          },
+          "scale": {
+            "domain": [
+              "Home Price Index",
+              "New Business Entry Rate Index"
+            ],
+            "range": [
+              "#d97706",
+              "#065f46"
+            ]
+          },
+          "type": "nominal"
+        },
+        "size": {
+          "condition": {
+            "param": "hoveredYear",
+            "value": 130,
+            "empty": false
+          },
+          "value": 45
+        },
+        "x": {
+          "axis": {
+            "domain": true,
+            "domainColor": "black",
+            "format": "d",
+            "grid": false,
+            "labelPadding": 5,
+            "tickColor": "black",
+            "tickSize": 6,
+            "ticks": true,
+            "titleFontSize": 13,
+            "titleFontWeight": "bold",
+            "titlePadding": 12,
+            "values": [
+              1991,
+              1995,
+              2000,
+              2005,
+              2010,
+              2015,
+              2020,
+              2023
+            ]
+          },
+          "field": "year",
+          "scale": {
+            "domain": [
+              1991,
+              2023
+            ],
+            "nice": false,
+            "padding": 10,
+            "zero": false
+          },
+          "title": null,
+          "type": "quantitative"
+        },
+        "y": {
+          "axis": {
+            "domain": true,
+            "domainColor": "black",
+            "gridColor": "#e6ebe8",
+            "labelPadding": 5,
+            "tickColor": "black",
+            "tickSize": 6,
+            "ticks": true,
+            "titleFontSize": 13,
+            "titleFontWeight": "bold",
+            "titlePadding": 12,
+            "values": [
+              0,
+              50,
+              100,
+              150,
+              200,
+              250,
+              300
+            ]
+          },
+          "field": "index",
+          "scale": {
+            "domain": [
+              0,
+              300
+            ],
+            "nice": false
+          },
+          "title": "Index (1991 = 100)",
+          "type": "quantitative"
+        }
+      },
+      "transform": [
+        {
+          "fold": [
+            "Home Price Index",
+            "New Business Entry Rate Index"
+          ],
+          "as": [
+            "series",
+            "index"
+          ]
+        }
+      ]
+    },
+    {
+      "mark": {
+        "type": "rect",
+        "clip": true,
+        "opacity": 0
+      },
+      "encoding": {
+        "tooltip": [
+          {
+            "field": "year",
+            "format": "d",
+            "title": "Year",
+            "type": "quantitative"
+          },
+          {
+            "field": "Home Price Index",
+            "format": ".0f",
+            "type": "quantitative"
+          },
+          {
+            "field": "New Business Entry Rate Index",
+            "format": ".0f",
+            "type": "quantitative"
+          }
+        ],
+        "x": {
+          "field": "left",
+          "type": "quantitative"
+        },
+        "x2": {
+          "field": "right"
+        }
+      },
+      "name": "view_23f5cfff1eff8356_4",
+      "transform": [
+        {
+          "calculate": "datum.year - 0.5",
+          "as": "left"
+        },
+        {
+          "calculate": "datum.year + 0.5",
+          "as": "right"
+        }
+      ]
+    }
+  ],
+  "data": {
+    "url": "https://raw.githubusercontent.com/tiordache1/tiordache1.github.io/refs/heads/main/Data/Vis5Data.csv",
+    "format": {
+      "parse": {
+        "year": "number",
+        "home_price_index": "number",
+        "employer_share_pct": "number",
+        "entry_rate_pct": "number"
+      },
+      "type": "csv"
+    }
+  },
+  "description": "Line chart for Canada from 1991 to 2023, with both series set to 100 in 1991. Home prices after inflation are flat until about 2001, then rise to about 257 in 2023. The new business entry rate falls to about 65, with most of the fall before 2002.",
+  "height": 430,
+  "params": [
+    {
+      "name": "hoveredYear",
+      "select": {
+        "type": "point",
+        "clear": "pointerout",
+        "fields": [
+          "year"
+        ],
+        "on": "pointerover"
+      },
+      "views": [
+        "view_23f5cfff1eff8356_4"
+      ]
+    }
+  ],
+  "title": {
+    "text": "Home Prices and New Businesses in Canada, 1991–2023",
+    "anchor": "start",
+    "fontSize": 17,
+    "offset": 12,
+    "subtitle": "Both Set to 100 in 1991; Home Prices After Inflation",
+    "subtitlePadding": 5
+  },
+  "transform": [
+    {
+      "filter": "datum.country == 'Canada'"
+    },
+    {
+      "calculate": "datum.year == 1991 ? datum.home_price_index : null",
+      "as": "first_price"
+    },
+    {
+      "calculate": "datum.year == 1991 ? datum.entry_rate_pct : null",
+      "as": "first_rate"
+    },
+    {
+      "joinaggregate": [
+        {
+          "op": "max",
+          "field": "first_price",
+          "as": "first_price"
+        },
+        {
+          "op": "max",
+          "field": "first_rate",
+          "as": "first_rate"
+        }
+      ]
+    },
+    {
+      "calculate": "datum.home_price_index / datum.first_price * 100",
+      "as": "Home Price Index"
+    },
+    {
+      "calculate": "datum.entry_rate_pct / datum.first_rate * 100",
+      "as": "New Business Entry Rate Index"
+    }
+  ],
+  "width": 700,
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
+  "datasets": {
+    "data-66b83a72606729d14db339de19f557e8": [
+      {
+        "start": 100
+      }
+    ]
+  }
+}
