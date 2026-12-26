@@ -80,7 +80,7 @@
             "domain": true,
             "domainColor": "black",
             "grid": false,
-            "labelExpr": "(datum.value > 0 ? '+' : datum.value < 0 ? '−' : '') + abs(datum.value)",
+            "labelExpr": "(datum.value > 0 ? '+' : datum.value < 0 ? '−' : '') + abs(datum.value) + '%'",
             "labelPadding": 5,
             "tickColor": "black",
             "tickSize": 6,
@@ -89,7 +89,6 @@
             "titleFontWeight": "bold",
             "titlePadding": 12,
             "values": [
-              -4,
               -3,
               -2,
               -1,
@@ -100,15 +99,15 @@
               4
             ]
           },
-          "field": "share_change",
+          "field": "employer_growth",
           "scale": {
             "domain": [
-              -4,
+              -3,
               4
             ],
             "nice": false
           },
-          "title": "Percentage Point Change in Employer Share, 1991 to 2023",
+          "title": "Average Yearly Growth in Number of Employers, 1991 to 2023",
           "type": "quantitative"
         }
       },
@@ -122,15 +121,15 @@
       "mark": {
         "type": "text",
         "align": {
-          "expr": "indexof([\"Colombia\"], datum.country) >= 0 ? 'center' : indexof([\"Belgium\", \"Japan\", \"Sweden\"], datum.country) >= 0 ? 'right' : 'left'"
+          "expr": "indexof([\"Australia\"], datum.country) >= 0 ? 'center' : indexof([\"Belgium\", \"Germany\", \"Italy\", \"Spain\", \"Switzerland\", \"United Kingdom\"], datum.country) >= 0 ? 'right' : 'left'"
         },
         "baseline": "middle",
         "color": "#68766f",
         "dx": {
-          "expr": "indexof([\"Colombia\"], datum.country) >= 0 ? 0 : indexof([\"Belgium\", \"Japan\", \"Sweden\"], datum.country) >= 0 ? -10 : 10"
+          "expr": "indexof([\"Australia\"], datum.country) >= 0 ? 0 : indexof([\"Belgium\", \"Germany\", \"Italy\", \"Spain\", \"Switzerland\", \"United Kingdom\"], datum.country) >= 0 ? -10 : 10"
         },
         "dy": {
-          "expr": "indexof([\"Colombia\"], datum.country) >= 0 ? 15 : 0"
+          "expr": "indexof([\"Australia\"], datum.country) >= 0 ? 15 : 0"
         },
         "fontSize": 11.5
       },
@@ -180,7 +179,7 @@
             "domain": true,
             "domainColor": "black",
             "grid": false,
-            "labelExpr": "(datum.value > 0 ? '+' : datum.value < 0 ? '−' : '') + abs(datum.value)",
+            "labelExpr": "(datum.value > 0 ? '+' : datum.value < 0 ? '−' : '') + abs(datum.value) + '%'",
             "labelPadding": 5,
             "tickColor": "black",
             "tickSize": 6,
@@ -189,7 +188,6 @@
             "titleFontWeight": "bold",
             "titlePadding": 12,
             "values": [
-              -4,
               -3,
               -2,
               -1,
@@ -200,15 +198,15 @@
               4
             ]
           },
-          "field": "share_change",
+          "field": "employer_growth",
           "scale": {
             "domain": [
-              -4,
+              -3,
               4
             ],
             "nice": false
           },
-          "title": "Percentage Point Change in Employer Share, 1991 to 2023",
+          "title": "Average Yearly Growth in Number of Employers, 1991 to 2023",
           "type": "quantitative"
         }
       },
@@ -269,7 +267,7 @@
             "domain": true,
             "domainColor": "black",
             "grid": false,
-            "labelExpr": "(datum.value > 0 ? '+' : datum.value < 0 ? '−' : '') + abs(datum.value)",
+            "labelExpr": "(datum.value > 0 ? '+' : datum.value < 0 ? '−' : '') + abs(datum.value) + '%'",
             "labelPadding": 5,
             "tickColor": "black",
             "tickSize": 6,
@@ -278,7 +276,6 @@
             "titleFontWeight": "bold",
             "titlePadding": 12,
             "values": [
-              -4,
               -3,
               -2,
               -1,
@@ -289,15 +286,15 @@
               4
             ]
           },
-          "field": "share_change",
+          "field": "employer_growth",
           "scale": {
             "domain": [
-              -4,
+              -3,
               4
             ],
             "nice": false
           },
-          "title": "Percentage Point Change in Employer Share, 1991 to 2023",
+          "title": "Average Yearly Growth in Number of Employers, 1991 to 2023",
           "type": "quantitative"
         }
       },
@@ -311,15 +308,15 @@
       "mark": {
         "type": "text",
         "align": {
-          "expr": "indexof([\"Colombia\"], datum.country) >= 0 ? 'center' : indexof([\"Belgium\", \"Japan\", \"Sweden\"], datum.country) >= 0 ? 'right' : 'left'"
+          "expr": "indexof([\"Australia\"], datum.country) >= 0 ? 'center' : indexof([\"Belgium\", \"Germany\", \"Italy\", \"Spain\", \"Switzerland\", \"United Kingdom\"], datum.country) >= 0 ? 'right' : 'left'"
         },
         "baseline": "middle",
         "color": "#065f46",
         "dx": {
-          "expr": "indexof([\"Colombia\"], datum.country) >= 0 ? 0 : indexof([\"Belgium\", \"Japan\", \"Sweden\"], datum.country) >= 0 ? -10 : 10"
+          "expr": "indexof([\"Australia\"], datum.country) >= 0 ? 0 : indexof([\"Belgium\", \"Germany\", \"Italy\", \"Spain\", \"Switzerland\", \"United Kingdom\"], datum.country) >= 0 ? -10 : 10"
         },
         "dy": {
-          "expr": "indexof([\"Colombia\"], datum.country) >= 0 ? 15 : 0"
+          "expr": "indexof([\"Australia\"], datum.country) >= 0 ? 15 : 0"
         },
         "fontSize": 14,
         "fontWeight": 700
@@ -370,7 +367,7 @@
             "domain": true,
             "domainColor": "black",
             "grid": false,
-            "labelExpr": "(datum.value > 0 ? '+' : datum.value < 0 ? '−' : '') + abs(datum.value)",
+            "labelExpr": "(datum.value > 0 ? '+' : datum.value < 0 ? '−' : '') + abs(datum.value) + '%'",
             "labelPadding": 5,
             "tickColor": "black",
             "tickSize": 6,
@@ -379,7 +376,6 @@
             "titleFontWeight": "bold",
             "titlePadding": 12,
             "values": [
-              -4,
               -3,
               -2,
               -1,
@@ -390,15 +386,15 @@
               4
             ]
           },
-          "field": "share_change",
+          "field": "employer_growth",
           "scale": {
             "domain": [
-              -4,
+              -3,
               4
             ],
             "nice": false
           },
-          "title": "Percentage Point Change in Employer Share, 1991 to 2023",
+          "title": "Average Yearly Growth in Number of Employers, 1991 to 2023",
           "type": "quantitative"
         }
       },
@@ -422,7 +418,7 @@
             "type": "nominal"
           },
           {
-            "field": "growth_text",
+            "field": "price_text",
             "title": "Average Yearly Growth in Home Prices",
             "type": "nominal"
           },
@@ -437,8 +433,8 @@
             "type": "nominal"
           },
           {
-            "field": "change_text",
-            "title": "Change in Employer Share, Percentage Points",
+            "field": "employer_text",
+            "title": "Average Yearly Growth in Number of Employers",
             "type": "nominal"
           }
         ],
@@ -483,7 +479,7 @@
             "domain": true,
             "domainColor": "black",
             "grid": false,
-            "labelExpr": "(datum.value > 0 ? '+' : datum.value < 0 ? '−' : '') + abs(datum.value)",
+            "labelExpr": "(datum.value > 0 ? '+' : datum.value < 0 ? '−' : '') + abs(datum.value) + '%'",
             "labelPadding": 5,
             "tickColor": "black",
             "tickSize": 6,
@@ -492,7 +488,6 @@
             "titleFontWeight": "bold",
             "titlePadding": 12,
             "values": [
-              -4,
               -3,
               -2,
               -1,
@@ -503,19 +498,19 @@
               4
             ]
           },
-          "field": "share_change",
+          "field": "employer_growth",
           "scale": {
             "domain": [
-              -4,
+              -3,
               4
             ],
             "nice": false
           },
-          "title": "Percentage Point Change in Employer Share, 1991 to 2023",
+          "title": "Average Yearly Growth in Number of Employers, 1991 to 2023",
           "type": "quantitative"
         }
       },
-      "name": "view_48efa3c1413cc814_5"
+      "name": "view_25b406f114d50c23_5"
     }
   ],
   "data": {
@@ -524,13 +519,13 @@
       "parse": {
         "year": "number",
         "home_price_index": "number",
-        "employer_share_pct": "number",
+        "employers": "number",
         "entry_rate_pct": "number"
       },
       "type": "csv"
     }
   },
-  "description": "Scatterplot of 21 OECD countries from 1991 to 2023. The horizontal axis is average yearly growth in home prices after inflation; the vertical axis is the change in employers as a share of all workers, in percentage points. Canada has the largest fall in employers and the sixth fastest home price growth. Across all countries there is little relationship between the two.",
+  "description": "Scatterplot of 21 OECD countries from 1991 to 2023. The horizontal axis is average yearly growth in home prices after inflation; the vertical axis is average yearly growth in the number of employers. Canada has the fourth fastest home price growth, and its number of employers fell slightly. Most other countries with fast home price growth gained employers.",
   "height": 500,
   "params": [
     {
@@ -544,7 +539,7 @@
         "on": "pointerover"
       },
       "views": [
-        "view_48efa3c1413cc814_5"
+        "view_25b406f114d50c23_5"
       ]
     }
   ],
@@ -553,47 +548,56 @@
     "anchor": "start",
     "fontSize": 17,
     "offset": 14,
-    "subtitle": "Average Yearly Growth in Home Prices After Inflation; Percentage Point Change in Share of Workers Who Are Employers",
+    "subtitle": "Average Yearly Growth in Home Prices After Inflation; Average Yearly Growth in Number of Employers",
     "subtitlePadding": 5
   },
   "transform": [
     {
-      "calculate": "datum.year == 1991 ? datum.home_price_index : null",
-      "as": "first_price"
+      "calculate": "(datum.year - 2007.0) * log(datum.home_price_index)",
+      "as": "price_part"
     },
     {
-      "calculate": "datum.year == 2023 ? datum.home_price_index : null",
-      "as": "last_price"
+      "calculate": "(datum.year - 2007.0) * log(datum.employers)",
+      "as": "employer_part"
     },
     {
-      "calculate": "datum.year == 1991 ? datum.employer_share_pct : null",
-      "as": "first_share"
+      "calculate": "pow(datum.year - 2007.0, 2)",
+      "as": "year_part"
     },
     {
-      "calculate": "datum.year == 2023 ? datum.employer_share_pct : null",
-      "as": "last_share"
+      "calculate": "datum.year == 1991 ? datum.employers : null",
+      "as": "first_employers"
+    },
+    {
+      "calculate": "datum.year == 2023 ? datum.employers : null",
+      "as": "last_employers"
     },
     {
       "aggregate": [
         {
-          "op": "max",
-          "field": "first_price",
-          "as": "first_price"
+          "op": "sum",
+          "field": "price_part",
+          "as": "price_sum"
+        },
+        {
+          "op": "sum",
+          "field": "employer_part",
+          "as": "employer_sum"
+        },
+        {
+          "op": "sum",
+          "field": "year_part",
+          "as": "year_sum"
         },
         {
           "op": "max",
-          "field": "last_price",
-          "as": "last_price"
+          "field": "first_employers",
+          "as": "first_employers"
         },
         {
           "op": "max",
-          "field": "first_share",
-          "as": "first_share"
-        },
-        {
-          "op": "max",
-          "field": "last_share",
-          "as": "last_share"
+          "field": "last_employers",
+          "as": "last_employers"
         }
       ],
       "groupby": [
@@ -601,28 +605,28 @@
       ]
     },
     {
-      "calculate": "(pow(datum.last_price / datum.first_price, 1 / 32) - 1) * 100",
+      "calculate": "(exp(datum.price_sum / datum.year_sum) - 1) * 100",
       "as": "price_growth"
     },
     {
-      "calculate": "datum.last_share - datum.first_share",
-      "as": "share_change"
+      "calculate": "(exp(datum.employer_sum / datum.year_sum) - 1) * 100",
+      "as": "employer_growth"
     },
     {
       "calculate": "format(datum.price_growth, '.1f') + '%'",
-      "as": "growth_text"
+      "as": "price_text"
     },
     {
-      "calculate": "format(datum.first_share, '.1f') + '%'",
+      "calculate": "format(datum.first_employers, ',.3r')",
       "as": "first_text"
     },
     {
-      "calculate": "format(datum.last_share, '.1f') + '%'",
+      "calculate": "format(datum.last_employers, ',.3r')",
       "as": "last_text"
     },
     {
-      "calculate": "(datum.share_change > 0 ? '+' : datum.share_change < 0 ? '−' : '') + format(abs(datum.share_change), '.1f')",
-      "as": "change_text"
+      "calculate": "(datum.employer_growth > 0 ? '+' : datum.employer_growth < 0 ? '−' : '') + format(abs(datum.employer_growth), '.1f') + '%'",
+      "as": "employer_text"
     }
   ],
   "width": 700,

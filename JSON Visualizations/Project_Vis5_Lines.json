@@ -339,7 +339,7 @@
       "parse": {
         "year": "number",
         "home_price_index": "number",
-        "employer_share_pct": "number",
+        "employers": "number",
         "entry_rate_pct": "number"
       },
       "type": "csv"
