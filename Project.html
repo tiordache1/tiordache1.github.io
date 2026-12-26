@@ -277,7 +277,7 @@
         #cityPicker select:hover { border-color: var(--green); }
         #cityPicker option { color: var(--ink); font-weight: 400; }
 
-        #gapChart { margin-top: 36px; }
+        #gapChart, #employerChart { margin-top: 36px; }
 
         /* ---------- FOOTER: copyright at left, email at right ---------- */
         .footer {
@@ -304,7 +304,7 @@
             .section { margin-bottom: 16px; padding: 26px 18px; }
             .panel { padding: 32px 12px 18px; }
             .scroll { overflow-x: auto; }
-            #citiesChart, #montrealChart, #condoPlot, #shelterChart, #gapChart { min-width: 620px; }   /* swipe sideways rather than shrink the text away */
+            #citiesChart, #montrealChart, #condoPlot, #shelterChart, #gapChart, #businessChart, #employerChart { min-width: 620px; }   /* swipe sideways rather than shrink the text away */
             .scroll .vega-embed details { display: none; }
             .year-slider input[type="range"] { width: 55%; }
         }
@@ -454,6 +454,40 @@
             </p>
         </section>
 
+        <!-- HOME PRICES AND ENTREPRENEURSHIP: Canada over time, then 21 OECD countries, 1991-2023 -->
+        <section class="section" id="entrepreneurs">
+            <h2>Home Prices and Entrepreneurship</h2>
+            <div class="panel">
+                <div class="scroll"><figure class="chart" id="businessChart"></figure></div>
+                <div class="scroll"><figure class="chart" id="employerChart"></figure></div>
+            </div>
+
+            <h3>Data Sources and Notes</h3>
+            <p>
+                Home prices are from the Bank for International Settlements, retrieved through <a href="https://fred.stlouisfed.org/series/QCAR628BIS">FRED</a>, and are adjusted for inflation.
+                Employers as a share of all workers is an estimate from the International Labour Organization, retrieved thriough the <a href="https://data.worldbank.org/indicator/SL.EMP.MPYR.ZS">World Bank</a>.
+                Canada's new business entry rates are from StatsCan: <a href="https://www150.statcan.gc.ca/n1/pub/11-626-x/2014038/tbl/tbl1-2-eng.htm">Longitudinal Employment Analysis Program</a> for 1991 to 2001,
+                and table <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3310016401">33-10-0164-01</a> for 2002 to 2023.
+            </p>
+            <p>
+                The new business entry rate is the number of new businesses in a year, divided by the average number of active businesses that year and the year before.
+                Only businesses with employees are counted, and businesses that close are not subtracted.
+            </p>
+            <p>
+                The two StatCan sources for the business entry rate are consistent with one another:
+                despite slight differences in methodology, they only differ by 0.2 percentage points on average for the years they overlap.
+            </p>
+            <p>
+                Employers are defined as people who work for themselves and have at least one regular employee. This counts people running a business now, not people starting one.
+            </p>
+            <p>
+                Home price coverage differs by country. Most cover the whole country, while others, such as Australia's, cover the biggest cities.
+            </p>
+            <p>
+                The Python notebook used to pull and create the data is available <a href="https://github.com/tiordache1/tiordache1.github.io/blob/main/Notebooks/Make_Vis5_Data.ipynb">here</a>, and the notebook used to build the data visualization is available <a href="https://github.com/tiordache1/tiordache1.github.io/blob/main/Notebooks/Make_Vis5.ipynb">here</a>.
+            </p>
+        </section>
+
     </main>
 
     <footer class="footer">
@@ -537,6 +571,10 @@
         // ---------- SHELTER COSTS AND LEAVING CANADA ----------
         drawChart('#shelterChart', folder + "Project_Vis4_Lines.json");
         drawChart('#gapChart', folder + "Project_Vis4_Gap.json");
+
+        // ---------- HOME PRICES AND ENTREPRENEURSHIP ----------
+        drawChart('#businessChart', folder + "Project_Vis5_Lines.json");
+        drawChart('#employerChart', folder + "Project_Vis5_Scatter.json");
 
     </script>
 
