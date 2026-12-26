@@ -277,7 +277,25 @@
         #cityPicker select:hover { border-color: var(--green); }
         #cityPicker option { color: var(--ink); font-weight: 400; }
 
-        #gapChart, #employerChart { margin-top: 36px; }
+        #gapPlot, #employerChart { margin-top: 36px; }
+
+        /* ---------- YEAR BOX: three joined buttons beside the scatterplot's title ---------- */
+        #gapPlot { position: relative; }   /* relative: lets the box sit on the chart */
+        #gapYearBox { position: absolute; z-index: 1; left: min(50% + 112px, 64.6%); top: -4px; }
+        #gapYearBox .vega-bind-name { display: none; }
+        #gapYearBox .vega-bind-radio { display: inline-flex; border: 1px solid #b4c3bc; border-radius: 6px; overflow: hidden; background: var(--panel); }
+        #gapYearBox .vega-bind-radio label { position: relative; margin: 0; padding: 2px 10px; color: var(--muted); font-size: 12.5px; font-weight: 600; line-height: 1.5; cursor: pointer; }
+        #gapYearBox .vega-bind-radio label + label { border-left: 1px solid #b4c3bc; }
+        #gapYearBox .vega-bind-radio label:hover { color: var(--green); }
+        #gapYearBox .vega-bind-radio label:has(input:checked) { background: var(--green); color: #ffffff; }
+        #gapYearBox .vega-bind-radio label:has(input:focus-visible) { outline: 3px solid #2f9e78; outline-offset: -3px; }
+        #gapYearBox input { position: absolute; opacity: 0; margin: 0; pointer-events: none; }
+
+        /* smaller where the chart shrinks */
+        @media (max-width: 860px) {
+            #gapYearBox { top: -7px; }
+            #gapYearBox .vega-bind-radio label { padding: 0 6px; font-size: 10.5px; }
+        }
 
         /* ---------- FOOTER: copyright at left, email at right ---------- */
         .footer {
@@ -304,7 +322,7 @@
             .section { margin-bottom: 16px; padding: 26px 18px; }
             .panel { padding: 32px 12px 18px; }
             .scroll { overflow-x: auto; }
-            #citiesChart, #montrealChart, #condoPlot, #shelterChart, #gapChart, #businessChart, #employerChart { min-width: 620px; }   /* swipe sideways rather than shrink the text away */
+            #citiesChart, #montrealChart, #condoPlot, #shelterChart, #gapPlot, #businessChart, #employerChart { min-width: 620px; }   /* swipe sideways rather than shrink the text away */
             .scroll .vega-embed details { display: none; }
             .year-slider input[type="range"] { width: 55%; }
         }
@@ -422,7 +440,12 @@
             <div class="panel">
                 <div id="cityPicker"></div>
                 <div class="scroll"><figure class="chart" id="shelterChart"></figure></div>
-                <div class="scroll"><figure class="chart" id="gapChart"></figure></div>
+                <div class="scroll">
+                    <div id="gapPlot">
+                        <figure class="chart" id="gapChart"></figure>
+                        <div id="gapYearBox"></div>
+                    </div>
+                </div>
             </div>
 
             <h3>Data Sources and Notes</h3>
@@ -445,6 +468,7 @@
             <p>
                 Net leavers are citizens and permanent residents who left Canada, minus those who came back, counted from July of the year shown to the following June.
                 The average gives more weight to larger cities.
+                The best-fit line and correlation are based on the 16 cities and leave out the average.
             </p>
             <p>
                 The Python notebook used to pull and create the data is available <a href="https://github.com/tiordache1/tiordache1.github.io/blob/main/Notebooks/Make_Vis4_Data.ipynb">here</a>, and the notebook used to build the data visualization is available <a href="https://github.com/tiordache1/tiordache1.github.io/blob/main/Notebooks/Make_Vis4.ipynb">here</a>.
@@ -462,7 +486,7 @@
             <h3>Data Sources and Notes</h3>
             <p>
                 Home prices are from the Bank for International Settlements, retrieved through <a href="https://fred.stlouisfed.org/series/QCAR628BIS">FRED</a>, and are adjusted for inflation.
-                Employers as a share of all workers is an estimate from the International Labour Organization, retrieved thriough the <a href="https://data.worldbank.org/indicator/SL.EMP.MPYR.ZS">World Bank</a>.
+                Employers as a share of all workers is an estimate from the International Labour Organization, retrieved through the <a href="https://data.worldbank.org/indicator/SL.EMP.MPYR.ZS">World Bank</a>.
                 Canada's new business entry rates are from StatsCan: <a href="https://www150.statcan.gc.ca/n1/pub/11-626-x/2014038/tbl/tbl1-2-eng.htm">Longitudinal Employment Analysis Program</a> for 1991 to 2001,
                 and table <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3310016401">33-10-0164-01</a> for 2002 to 2023.
             </p>
@@ -502,8 +526,9 @@
 
         // ---------- DRAWING A CHART ----------
         // Same as calling vegaEmbed directly, but leaves a message in the box if a chart can't load
-        function drawChart(place, spec) {
-            return vegaEmbed(place, spec, {renderer: "svg"}).catch(function (error) {
+        // controls (optional) is the box on the page where the chart's buttons go
+        function drawChart(place, spec, controls) {
+            return vegaEmbed(place, spec, {renderer: "svg", bind: controls}).catch(function (error) {
                 console.error(place, error);
                 document.querySelector(place).innerHTML =
                     '<p class="chart-error">This chart could not be loaded. Refresh the page to try again.</p>';
@@ -567,7 +592,7 @@
 
         // ---------- SHELTER COSTS AND LEAVING CANADA ----------
         drawChart('#shelterChart', folder + "Project_Vis4_Lines.json");
-        drawChart('#gapChart', folder + "Project_Vis4_Gap.json");
+        drawChart('#gapChart', folder + "Project_Vis4_Gap.json", '#gapYearBox');
 
         // ---------- HOME PRICES AND ENTREPRENEURSHIP ----------
         drawChart('#businessChart', folder + "Project_Vis5_Lines.json");
