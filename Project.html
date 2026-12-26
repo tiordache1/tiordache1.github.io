@@ -95,6 +95,28 @@
 
         .subtitle { margin: 16px 0 0; color: #dbe8e2; font-size: clamp(1.1rem, 2.4vw, 1.4rem); line-height: 1.4; }
 
+        /* ---------- EASTER EGG: the title turns into a link after a one-second hover ---------- */
+        #poemLink { color: inherit; text-decoration: none; }
+        #poemLink[href] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+
+        /* the little box beside the cursor */
+        #poemTip {
+            position: fixed;
+            z-index: 10;
+            padding: 5px 10px;
+            border: 1px solid var(--line);
+            border-radius: 4px;
+            background: var(--panel);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            color: var(--ink);
+            font-size: 13px;
+            line-height: 1.4;
+            white-space: nowrap;
+            pointer-events: none;
+        }
+
+        #poemTip[hidden] { display: none; }
+
         /* ---------- ONE BOX PER SECTION ---------- */
         main { padding: 28px 0 44px; }
 
@@ -117,8 +139,46 @@
         }
 
         .section h3 { margin: 0 0 6px; color: var(--muted); font-size: 1rem; font-weight: 600; line-height: 1.4; }
-        .section p { max-width: 72ch; margin: 0 0 14px; }
+        .section p { margin: 0 0 14px; }
         .section > :last-child { margin-bottom: 0; }
+
+        /* introduction and conclusion: no box, straight on the page */
+        .section.plain { padding-top: 8px; padding-bottom: 8px; background: none; border-color: transparent; }
+
+        /* ---------- DATA NOTES: closed until you click the bar ---------- */
+        .notes { margin-top: 24px; background: #e6ede9; border: 1px solid var(--line); border-radius: 4px; }
+
+        .notes summary {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            padding: 13px 20px;
+            border-radius: 3px;
+            cursor: pointer;
+            list-style: none;           /* hides the browser's own arrow */
+        }
+
+        .notes summary::-webkit-details-marker { display: none; }
+        .notes summary:hover { background: #dbe5e0; }
+        .notes summary h3 { margin: 0; color: var(--ink); }
+
+        /* the arrow at the right, which flips when the notes are open */
+        .notes summary::after {
+            content: "";
+            flex: none;
+            width: 9px;
+            height: 9px;
+            margin: -5px 4px 0 0;
+            border: solid var(--green);
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+            transition: transform 0.2s ease;
+        }
+
+        .notes[open] summary::after { margin-top: 5px; transform: rotate(225deg); }
+        .notes-text { padding: 8px 20px 20px; font-size: 0.95rem; }
+        .notes-text > :last-child { margin-bottom: 0; }
 
         /* ---------- INNER BOX: one per chart ---------- */
         .panel {
@@ -277,8 +337,6 @@
         #cityPicker select:hover { border-color: var(--green); }
         #cityPicker option { color: var(--ink); font-weight: 400; }
 
-        #gapPlot, #employerChart { margin-top: 36px; }
-
         /* ---------- YEAR BOX: three joined buttons beside the scatterplot's title ---------- */
         #gapPlot { position: relative; }   /* relative: lets the box sit on the chart */
         #gapYearBox { position: absolute; z-index: 1; left: min(50% + 112px, 64.6%); top: -4px; }
@@ -345,65 +403,162 @@
 
     <header class="site-header">
         <div class="inner">
-            <h1>How to Kill Growth and Disenfranchise People</h1>
-            <p class="subtitle">Investigating Canada's Housing Crisis</p>
+            <h1><a id="poemLink">Four Walls and a Roof Above</a></h1>
+            <p class="subtitle">Investigating the Facts and Fictions of Canada's Housing Crisis</p>
         </div>
     </header>
 
     <main>
 
+        <!-- INTRODUCTION -->
+        <section class="section plain" id="introduction" aria-label="Introduction">
+            <p>
+                Canada’s housing market has behaved like a runaway train over the past twenty years.
+                Even though prices have finally started to fall from their 2022 peak, affordability remains a chief concern for many Canadians – particularly the younger generation who fear they will never be able to afford the standard of living enjoyed by their parents.
+            </p>
+            <p>
+                As a housing-short gen-Z Canadian myself, I’ve chosen this topic as the focus of my data visualization project.
+                The below set of maps, charts, and figures aim to explore the extent of Canada’s housing crisis.
+                Specifically, I wanted to address a set of questions that I frequently see discussed in the news (are expensive homes making young Canadians flee the country?
+                Is the housing bubble causing poor economic growth?) as well as some that I do not.
+                For example, how are housing outcomes correlated between the primary and secondary rental markets?
+            </p>
+            <p>
+                Each visualization investigates one specific aspect of the housing crisis.
+                Underneath each one I’ve written a few words describing and linking the data sources, alongside (for those wishing to replicate my findings) a series of notes on the datasets and methodologies.
+                The vast majority of my data comes from Statistics Canada (the country’s national accounting agency) and Canada Mortgage and Housing Corporation.
+            </p>
+            <p>
+                Data is collected, cleaned, and prepared for visualization in <a href="https://github.com/tiordache1/tiordache1.github.io/tree/main/Notebooks">Python notebooks</a>. I code in VSCode.
+                Visualizations are done in Vega-Lite.
+                This website is hosted on my <a href="https://github.com/tiordache1/tiordache1.github.io">Github</a>, and all my notebooks, JSON files, and data files can be found there.
+            </p>
+        </section>
+
         <!-- MAP: price-to-income ratios, 2001-2021 -->
         <section class="section" id="map">
-            <h2>Price-to-Income Ratios Across Canada</h2>
+            <h2>The Affordability Problem: Price-to-Income Ratios Across Canada</h2>
+            <p>
+                To get a sense of the problem, it’s best to start with a map of census data showing how affordability worsened over time.
+            </p>
+            <p>
+                It’s not enough to just plot house prices; what matters is their relation to household income.
+                Therefore, the appropriate measure is the price-to-income ratio.
+                The below map uses census data to calculate this ratio for every census division in the country over time.
+                I’ve also zoomed into the most well-known cities: Toronto, Vancouver, and Montréal.
+                The ratio is calculated as median home values divided by median pre-tax household incomes.
+            </p>
+            <p>
+                The census is run every five years, with data available starting in 2001.
+                The below map shows affordability at five different snapshots on the slider underneath: 2001, 2006, 2011, 2016, and 2021.
+                Data from the 2026 census won’t be available for another few months.
+            </p>
+            <p>
+                When I was growing up, the conventional wisdom was to never buy a home worth more than three times your household’s annual pre-tax income.
+                I’ve been generous and kept the friendly-looking blue color grading going until the ratio hits four, rather than three.
+            </p>
+            <p>
+                We’ve lost a lot of blue over the years.
+            </p>
             <div class="panel">
                 <div class="scroll"><figure class="chart" id="mapChart"></figure></div>
                 <div class="year-slider" id="slider"></div>
                 <div class="scroll"><figure class="chart" id="citiesChart"></figure></div>
             </div>
 
-            <h3>Data Sources and Notes</h3>
-            <p>
-                Median home values for 2001 and 2006 are from census tables
-                <a href="https://www12.statcan.gc.ca/english/census01/products/standard/themes/Rp-eng.cfm?LANG=E&amp;APATH=3&amp;DETAIL=1&amp;DIM=0&amp;FL=A&amp;FREE=0&amp;GC=0&amp;GID=0&amp;GK=0&amp;GRP=1&amp;PID=67532&amp;PRID=0&amp;PTYPE=55430,53293,55440,55496,71090&amp;S=0&amp;SHOWALL=0&amp;SUB=0&amp;Temporal=2001&amp;THEME=55&amp;VID=0&amp;VNAMEE=&amp;VNAMEF=">95F0446XCB01006</a> and
-                <a href="https://www12.statcan.gc.ca/census-recensement/2006/dp-pd/tbt/Rp-eng.cfm?LANG=E&amp;APATH=3&amp;DETAIL=0&amp;DIM=0&amp;FL=A&amp;FREE=0&amp;GC=0&amp;GID=0&amp;GK=0&amp;GRP=1&amp;PID=93626&amp;PRID=0&amp;PTYPE=88971,97154&amp;S=0&amp;SHOWALL=0&amp;SUB=0&amp;Temporal=2006&amp;THEME=69&amp;VID=0">97-554-XCB2006043</a>;
-                all other figures were retrieved through <a href="https://censusmapper.ca/maps/897?z=10.13&lat=49.2204&lng=-123.0125">CensusMapper's API</a>.
-                Boundaries are adapted from <a href="https://github.com/pachadotdev/canadamaps">canadamaps</a>.
-            <p>
-                Median home values are owners' own estimates of what their home would sell for.
-                Household income is before tax, for the year before each census.
-                A few divisions were created or redrawn after the 2001 or 2006 census. For those years, they show the figures of the earlier division, which is named when you hover over them.
+            <details class="notes">
+                <summary><h3>Data Sources and Notes</h3></summary>
+                <div class="notes-text">
+                    <p>
+                        Median home values for 2001 and 2006 are from Statistics Canada's census tables
+                        <a href="https://www12.statcan.gc.ca/english/census01/products/standard/themes/Rp-eng.cfm?LANG=E&amp;APATH=3&amp;DETAIL=1&amp;DIM=0&amp;FL=A&amp;FREE=0&amp;GC=0&amp;GID=0&amp;GK=0&amp;GRP=1&amp;PID=67532&amp;PRID=0&amp;PTYPE=55430,53293,55440,55496,71090&amp;S=0&amp;SHOWALL=0&amp;SUB=0&amp;Temporal=2001&amp;THEME=55&amp;VID=0&amp;VNAMEE=&amp;VNAMEF=">95F0446XCB01006</a> and
+                        <a href="https://www12.statcan.gc.ca/census-recensement/2006/dp-pd/tbt/Rp-eng.cfm?LANG=E&amp;APATH=3&amp;DETAIL=0&amp;DIM=0&amp;FL=A&amp;FREE=0&amp;GC=0&amp;GID=0&amp;GK=0&amp;GRP=1&amp;PID=93626&amp;PRID=0&amp;PTYPE=88971,97154&amp;S=0&amp;SHOWALL=0&amp;SUB=0&amp;Temporal=2006&amp;THEME=69&amp;VID=0">97-554-XCB2006043</a>;
+                        all other figures were retrieved through <a href="https://censusmapper.ca/maps/897?z=10.13&lat=49.2204&lng=-123.0125">CensusMapper's API</a>.
+                        Boundaries are adapted from <a href="https://github.com/pachadotdev/canadamaps">canadamaps</a>.
+                    <p>
+                        Median home values are owners' own estimates of what their home would sell for.
+                        Household income is before tax, for the year before each census.
+                        A few divisions were created or redrawn after the 2001 or 2006 census. For those years, they show the figures of the earlier division, which is named when you hover over them.
 
-            <p>
-                The Python notebook used to pull and create the data is available <a href="https://github.com/tiordache1/tiordache1.github.io/blob/main/Notebooks/Make_Vis1_Data.ipynb">here</a>, and the notebook used to build the data visualization is available <a href="https://github.com/tiordache1/tiordache1.github.io/blob/main/Notebooks/Make_Vis1.ipynb">here</a>.
-            </p>
+                    <p>
+                        The Python notebook used to pull and create the data is available <a href="https://github.com/tiordache1/tiordache1.github.io/blob/main/Notebooks/Make_Vis1_Data.ipynb">here</a>, and the notebook used to build the data visualization is available <a href="https://github.com/tiordache1/tiordache1.github.io/blob/main/Notebooks/Make_Vis1.ipynb">here</a>.
+                    </p>
+                </div>
+            </details>
         </section>
 
         <!-- RANK CHART: Montréal against the 19 other largest metropolitan areas, 2001-2021 -->
         <section class="section" id="montreal">
-            <h2>Montréal Compared With Other Cities</h2>
+            <h2>The Housing Crisis Hits Different Cities Differently: Montréal vs The Rest</h2>
+            <p>
+                After I put together the above map, I was struck by Montréal’s stability relative to other major metros.
+                It essentially dodged the entire ten-year run up in price from 2011 to 2021.
+                Vancouver’s price-to-income ratio increased by nearly 25% over this period; Toronto’s by over 50%.
+                Montréal’s barely moved – it increased by less than 4%.
+            </p>
+            <p>
+                I wanted to explore why this might be the case, and this gave me an opportunity to look into what are (according to Canadian news outlets) the two primary causes of the housing crisis: high immigration, and low construction.
+            </p>
+            <p>
+                The below chart ranks Canada’s 20 largest metropolitan areas by immigration rate and housing construction (also known as “housing starts”) rate for the same twenty-year period.
+            </p>
+            <p>
+                <strong>The immigration story seems to check out.</strong> Montréal was a top-5 immigration destination in the early 2000s, and by 2021 was in the middle, and trending down.
+            </p>
+            <p>
+                <strong>Housing construction on the other hand, doesn’t.</strong> Montréal has usually been firmly in the middle of the pack when compared to other cities in terms of housing starts relative to its population.
+                This may seem surprising given the city’s relative affordability, but Montréal has <a href="https://www.city-journal.org/article/how-one-city-makes-housing-affordable">rather liberal zoning policies</a>, which may explain why fewer starts are needed to begin with.
+            </p>
             <div class="panel">
                 <div id="measure"></div>
                 <div class="scroll"><figure class="chart" id="montrealChart"></figure></div>
             </div>
 
-            <h3>Data Sources and Notes</h3>
-            <p>
-                Data is from Statistics Canada (StatsCan), tables <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710014801">17-10-0148-01</a> (population),
-                <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710014901">17-10-0149-01</a> (immigration) and
-                <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3410014801">34-10-0148-01</a> (housing starts, collected by the Canada Mortgage and Housing Corporation (CMHC)).
-            <p>
-                Immigrants are new permanent residents only (i.e, no temporary workers), counted from July of the year shown to the following June.
-                Housing starts are counted by calendar year. Cities are ranked on each rate, year by year.
-             </p> 
-            <p>
-                The Python notebook used to pull and create the data is available <a href="https://github.com/tiordache1/tiordache1.github.io/blob/main/Notebooks/Make_Vis2_Data.ipynb">here</a>, and the notebook used to build the data visualization is available <a href="https://github.com/tiordache1/tiordache1.github.io/blob/main/Notebooks/Make_Vis2.ipynb">here</a>.
-            </p>
-
+            <details class="notes">
+                <summary><h3>Data Sources and Notes</h3></summary>
+                <div class="notes-text">
+                    <p>
+                        Data is from Statistics Canada (StatsCan), tables <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710014801">17-10-0148-01</a> (population),
+                        <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710014901">17-10-0149-01</a> (immigration) and
+                        <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3410014801">34-10-0148-01</a> (housing starts, collected by the Canada Mortgage and Housing Corporation (CMHC)).
+                    <p>
+                        Immigrants are new permanent residents only (i.e, no temporary workers), counted from July of the year shown to the following June.
+                        Housing starts are counted by calendar year. Cities are ranked on each rate, year by year.
+                     </p> 
+                    <p>
+                        The Python notebook used to pull and create the data is available <a href="https://github.com/tiordache1/tiordache1.github.io/blob/main/Notebooks/Make_Vis2_Data.ipynb">here</a>, and the notebook used to build the data visualization is available <a href="https://github.com/tiordache1/tiordache1.github.io/blob/main/Notebooks/Make_Vis2.ipynb">here</a>.
+                    </p>
+                </div>
+            </details>
         </section>
 
         <!-- SCATTERPLOT: rented condos against rent as a share of income, 16 metropolitan areas, 2007-2024 -->
         <section class="section" id="condos">
-            <h2>Rented Condos and Rent Burden</h2>
+            <h2>Rents Matter Too, and Speculation Kills Affordability</h2>
+            <p>
+                An analysis of the housing crisis that only looks at home values, and does not consider the price of rent, would be half an analysis.
+                The below scatterplot investigates an issue which receives relatively little attention when news outlets discuss the housing crisis: speculation.
+            </p>
+            <p>
+                The y-axis reflects affordability in the primary rental market (i.e., purpose-built rental units).
+                Affordability is measured by taking the median 2-bedroom rent as a percentage of median household income.
+            </p>
+            <p>
+                The x-axis uses the share of condo apartments that are rented out, rather than owner-occupied, as a proxy for private citizen landlords and real estate speculation.
+                This is the secondary rental market: units built to be sold outright, but which are used for renting instead.
+            </p>
+            <p>
+                Each dot represents a city, and dragging the slider shows their evolution over time.
+                The average is highlighted by default, but other cities can be clicked to track them as well.
+            </p>
+            <p>
+                <strong>Nearly everywhere, as speculation rose, so did rents</strong>.
+                The dots move rightwards and upwards as time goes on, and every city besides Montréal and Gatineau ends the series further to the top-right than it started.
+                The cities with the worst housing outcomes (Vancouver, Victoria, Toronto) follow the most direct path to get there.
+            </p>
+            <p>
+                One might think that more rental supply coming in from the secondary market should place <em>downward</em> pressure on prices in the primary market, but clearly this isn’t the case.
+            </p>
             <div class="panel">
                 <div class="scroll">
                     <div id="condoPlot">
@@ -413,33 +568,66 @@
                 </div>
             </div>
 
-            <h3>Data Sources and Notes</h3>
-            <p>
-                The share of condo apartments rented out and median two-bedroom rents are from the CMHC's
-                <a href="https://www03.cmhc-schl.gc.ca/hmip-pimh/en">Housing Market Information Portal</a>.
-                Median household income before tax is from <a href="https://www.cmhc-schl.gc.ca/professionals/housing-markets-data-and-research/housing-data/data-tables/household-characteristics/real-median-total-household-income-before-taxes">CMHC's income tables</a>.
-                Rents were adjusted for inflation using StatsCan's table <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000501">18-10-0005-01</a>.
-            </p>
-            <p>
-                The median income figure is for all households, owners included, so the y-axis reflects what a typical household earns (i.e. not just renters).
-                Data on median renter household income is available as well, but is of lower quality. Comparing against all households also addresses selection effects:
-                when home prices are high, even wealthy renters can't buy. When high-income households are stuck renting, the typical renter's income rises, making rent seem more affordable as a share of income than it really is. 
-                Looking at median incomes across all households gets around this composition issue of who rents and who owns.
-            </p>
-            <p>  
-                Cities appear in the year they join CMHC's data.
-            </p> 
-            <p>
-                The Python notebook used to pull and create the data is available <a href="https://github.com/tiordache1/tiordache1.github.io/blob/main/Notebooks/Make_Vis3_Data.ipynb">here</a>, and the notebook used to build the data visualization is available <a href="https://github.com/tiordache1/tiordache1.github.io/blob/main/Notebooks/Make_Vis3.ipynb">here</a>.
-            </p>
+            <details class="notes">
+                <summary><h3>Data Sources and Notes</h3></summary>
+                <div class="notes-text">
+                    <p>
+                        The share of condo apartments rented out and median two-bedroom rents are from the CMHC's
+                        <a href="https://www03.cmhc-schl.gc.ca/hmip-pimh/en">Housing Market Information Portal</a>.
+                        Median household income before tax is from <a href="https://www.cmhc-schl.gc.ca/professionals/housing-markets-data-and-research/housing-data/data-tables/household-characteristics/real-median-total-household-income-before-taxes">CMHC's income tables</a>.
+                        Rents were adjusted for inflation using StatsCan's table <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000501">18-10-0005-01</a>.
+                    </p>
+                    <p>
+                        The median income figure is for all households, owners included, so the y-axis reflects what a typical household earns (i.e. not just renters).
+                        Data on median renter household income is available as well, but is of lower quality. Comparing against all households also addresses selection effects:
+                        when home prices are high, even wealthy renters can't buy. When high-income households are stuck renting, the typical renter's income rises, making rent seem more affordable as a share of income than it really is. 
+                        Looking at median incomes across all households gets around this composition issue of who rents and who owns.
+                    </p>
+                    <p>  
+                        Cities appear in the year they join CMHC's data.
+                    </p> 
+                    <p>
+                        The Python notebook used to pull and create the data is available <a href="https://github.com/tiordache1/tiordache1.github.io/blob/main/Notebooks/Make_Vis3_Data.ipynb">here</a>, and the notebook used to build the data visualization is available <a href="https://github.com/tiordache1/tiordache1.github.io/blob/main/Notebooks/Make_Vis3.ipynb">here</a>.
+                    </p>
+                </div>
+            </details>
         </section>
 
         <!-- SHELTER COSTS AND LEAVING CANADA: young against old, 16 metropolitan areas, 2011-2021 -->
         <section class="section" id="leaving">
-            <h2>Shelter Costs and Youth Outmigration</h2>
+            <h2>Housing-Induced Brain Drain is Real, but Perhaps Overplayed</h2>
+            <p>
+                These days, a popular talking point is that high home prices are driving high-potential young people out of the country, depriving Canada of future growth.
+                This is a classic “brain drain” argument, and I wanted to see what the data has to say about it.
+            </p>
+            <p>
+                To run these numbers properly you’d want to simultaneously compare affordability and outmigration across young and old populations, and you’d want to do so within similar environments (as in, cities).
+                Averages at provincial or national levels could mask important regional heterogeneities.
+            </p>
+            <p>
+                This sort of data is only available for sixteen cities at three snapshots in time: 2011, 2016, and 2021.
+                Nevertheless, it tells a story.
+            </p>
+            <p>
+                <strong>Young adults carry the heavier housing burden, and they've left at several times the rate of seniors</strong>.
+                That’s what the two line charts below show, and the pattern holds for nearly every major city.
+            </p>
             <div class="panel">
                 <div id="cityPicker"></div>
                 <div class="scroll"><figure class="chart" id="shelterChart"></figure></div>
+            </div>
+
+            <p>
+                However, the differing departure rates across age groups could easily be explained by seniors settling down in retirement, rather than housing driving out the young.
+                That’s what the below scatterplot is here to address.
+            </p>
+            <p>
+                If the gap in outmigration were only about seniors staying put, then it should be similar no matter what’s happening to housing.
+                Instead, <strong>the outmigration gap tends to be wider in cities where housing weighs more heavily on the young.
+                However, it’s not clear that this correlation is persistent.</strong> It is strong in 2021, but moderate in the previous two years of available data.
+            </p>
+
+            <div class="panel">
                 <div class="scroll">
                     <div id="gapPlot">
                         <figure class="chart" id="gapChart"></figure>
@@ -448,69 +636,121 @@
                 </div>
             </div>
 
-            <h3>Data Sources and Notes</h3>
-            <p>
-                Shelter costs and household incomes by age group are from the CMHC's tables on <a href="https://www.cmhc-schl.gc.ca/professionals/housing-markets-data-and-research/housing-data/data-tables/household-characteristics/youth-led-households">youth-led</a> and
-                <a href="https://www.cmhc-schl.gc.ca/professionals/housing-markets-data-and-research/housing-data/data-tables/household-characteristics/senior-led-households">senior-led</a> households. This data is only available for 2011, 2016, and 2021.
-                Net emigration and population data is from StatsCan's tables <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710014901">17-10-0149-01</a> and
-                <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710014801">17-10-0148-01</a>.
-            </p>
+            <details class="notes">
+                <summary><h3>Data Sources and Notes</h3></summary>
+                <div class="notes-text">
+                    <p>
+                        Shelter costs and household incomes by age group are from the CMHC's tables on <a href="https://www.cmhc-schl.gc.ca/professionals/housing-markets-data-and-research/housing-data/data-tables/household-characteristics/youth-led-households">youth-led</a> and
+                        <a href="https://www.cmhc-schl.gc.ca/professionals/housing-markets-data-and-research/housing-data/data-tables/household-characteristics/senior-led-households">senior-led</a> households. This data is only available for 2011, 2016, and 2021.
+                        Net emigration and population data is from StatsCan's tables <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710014901">17-10-0149-01</a> and
+                        <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710014801">17-10-0148-01</a>.
+                    </p>
 
-            <p>
-                Data on youth-led households aged 15-24 is excluded from this analysis. This group includes many students with unreported parental incomes, which would pollute the sample.
-            </p>
+                    <p>
+                        Data on youth-led households aged 15-24 is excluded from this analysis. This group includes many students with unreported parental incomes, which would pollute the sample.
+                    </p>
 
-            <p>
-                Shelter costs are annual and include mortgage payments, property taxes, condo fees and utilities for owners, and rent and utilities for renters.
-                They are shown as a share of annual household income (for that age group) before tax, for the year before each census.
-                Households are grouped by the age of the person listed first as paying the rent, mortgage or bills. Incomes for the 2021 census include pandemic benefits.
-            </p>
-            <p>
-                Net leavers are citizens and permanent residents who left Canada, minus those who came back, counted from July of the year shown to the following June.
-                The average gives more weight to larger cities.
-                The best-fit line and correlation are based on the 16 cities and leave out the average.
-            </p>
-            <p>
-                The Python notebook used to pull and create the data is available <a href="https://github.com/tiordache1/tiordache1.github.io/blob/main/Notebooks/Make_Vis4_Data.ipynb">here</a>, and the notebook used to build the data visualization is available <a href="https://github.com/tiordache1/tiordache1.github.io/blob/main/Notebooks/Make_Vis4.ipynb">here</a>.
-            </p>
+                    <p>
+                        Shelter costs are annual and include mortgage payments, property taxes, condo fees and utilities for owners, and rent and utilities for renters.
+                        They are shown as a share of annual household income (for that age group) before tax, for the year before each census.
+                        Households are grouped by the age of the person listed first as paying the rent, mortgage or bills. Incomes for the 2021 census include pandemic benefits.
+                    </p>
+                    <p>
+                        Net leavers are citizens and permanent residents who left Canada, minus those who came back, counted from July of the year shown to the following June.
+                        The average gives more weight to larger cities.
+                        The best-fit line and correlation are based on the 16 cities and leave out the average.
+                    </p>
+                    <p>
+                        The Python notebook used to pull and create the data is available <a href="https://github.com/tiordache1/tiordache1.github.io/blob/main/Notebooks/Make_Vis4_Data.ipynb">here</a>, and the notebook used to build the data visualization is available <a href="https://github.com/tiordache1/tiordache1.github.io/blob/main/Notebooks/Make_Vis4.ipynb">here</a>.
+                    </p>
+                </div>
+            </details>
         </section>
 
         <!-- HOME PRICES AND ENTREPRENEURSHIP: Canada over time, then 21 OECD countries, 1991-2023 -->
         <section class="section" id="entrepreneurs">
-            <h2>Home Prices and Entrepreneurship</h2>
+            <h2>The Housing Bubble Alone Doesn’t Seem to Explain Canada’s Growth Problem</h2>
+            <p>
+                The last thing I wanted to look into is whether a runaway real estate market is responsible for Canada’s sluggish productivity figures, and overall <a href="https://www.canadaaction.ca/canada-third-lowest-gdp-per-capita-growth-oecd-nations">low growth</a>.
+                This is another common talking point: that the nation’s would-be entrepreneurs are pouring their money into real estate instead of small businesses, and we all suffer as a result.
+            </p>
+            <p>
+                <strong>This idea seems overblown.</strong> The first chart below plots home prices against new business formation since 1991, and although the two have diverged, nearly three-quarters of the shortfall in small business entry had already emerged by 2001, and homes remained affordable over that stretch.
+                The price explosion began later, and business formation doesn’t seem to drop in response.
+            </p>
             <div class="panel">
                 <div class="scroll"><figure class="chart" id="businessChart"></figure></div>
+            </div>
+
+            <p>
+                The below scatterplot takes a different approach and compares Canada with a few other OECD countries over a 30+ year span.
+                The y-axis uses average yearly growth in the number of employers as a proxy for small business formation and entrepreneurship.
+                The x-axis plots average yearly growth in home prices.
+            </p>
+            <p>
+                Generally, there’s no sign of a negative relationship between the two, indicating that <strong>across countries, rising home prices don’t necessarily disincentivize entrepreneurship.</strong> If anything the two move together, since economic growth is associated with both outcomes being positive.
+                This suggests that a proper multivariate regression analysis controlling for GDP growth would be an interesting topic for further research.
+            </p>
+
+            <div class="panel">
                 <div class="scroll"><figure class="chart" id="employerChart"></figure></div>
             </div>
 
-            <h3>Data Sources and Notes</h3>
+            <details class="notes">
+                <summary><h3>Data Sources and Notes</h3></summary>
+                <div class="notes-text">
+                    <p>
+                        Home prices are from the Bank for International Settlements, retrieved through <a href="https://fred.stlouisfed.org/series/QCAR628BIS">FRED</a>, and are adjusted for inflation.
+                        The number of employers is based on estimates from the International Labour Organization, retrieved through the World Bank (no API key is needed):
+                        <a href="https://data.worldbank.org/indicator/SL.EMP.MPYR.ZS">employers as a share of workers</a>, the <a href="https://data.worldbank.org/indicator/SL.TLF.TOTL.IN">labour force</a>, and the <a href="https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS">unemployment rate</a>.
+                        Number of employers is calculated as the labour force minus the unemployed, times the employer share.
+                        Canada's new business entry rates are from StatsCan: <a href="https://www150.statcan.gc.ca/n1/pub/11-626-x/2014038/tbl/tbl1-2-eng.htm">Longitudinal Employment Analysis Program</a> for 1991 to 2001,
+                        and table <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3310016401">33-10-0164-01</a> for 2002 to 2023.
+                    </p>
+                    <p>
+                        The new business entry rate is the number of new businesses in a year, divided by the average number of active businesses that year and the year before.
+                        Only businesses with employees are counted, and businesses that close are not subtracted.
+                    </p>
+                    <p>
+                        The two StatCan sources for the business entry rate are consistent with one another:
+                        despite slight differences in methodology, they only differ by 0.2 percentage points on average for the years they overlap.
+                    </p>
+                    <p>
+                        Employers are defined as people who work for themselves and have at least one regular employee. This counts people running a business now, not people starting one.
+                    </p>
+                    <p>
+                        In the scatterplot, average yearly growth is the growth rate of a trend line fitted through every year from 1991 to 2023.
+                    </p>
+                    <p>
+                        Home price coverage differs by country. Most cover the whole country, while others, such as Australia's, cover the biggest cities.
+                    </p>
+                    <p>
+                        The Python notebook used to pull and create the data is available <a href="https://github.com/tiordache1/tiordache1.github.io/blob/main/Notebooks/Make_Vis5_Data.ipynb">here</a>, and the notebook used to build the data visualization is available <a href="https://github.com/tiordache1/tiordache1.github.io/blob/main/Notebooks/Make_Vis5.ipynb">here</a>.
+                    </p>
+                </div>
+            </details>
+        </section>
+
+        <!-- CONCLUSION -->
+        <section class="section plain" id="conclusion">
+            <h2>Conclusion</h2>
             <p>
-                Home prices are from the Bank for International Settlements, retrieved through <a href="https://fred.stlouisfed.org/series/QCAR628BIS">FRED</a>, and are adjusted for inflation.
-                The number of employers is based on estimates from the International Labour Organization, retrieved through the World Bank (no API key is needed):
-                <a href="https://data.worldbank.org/indicator/SL.EMP.MPYR.ZS">employers as a share of workers</a>, the <a href="https://data.worldbank.org/indicator/SL.TLF.TOTL.IN">labour force</a>, and the <a href="https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS">unemployment rate</a>.
-                Number of employers is calculated as the labour force minus the unemployed, times the employment share.
-                Canada's new business entry rates are from StatsCan: <a href="https://www150.statcan.gc.ca/n1/pub/11-626-x/2014038/tbl/tbl1-2-eng.htm">Longitudinal Employment Analysis Program</a> for 1991 to 2001,
-                and table <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3310016401">33-10-0164-01</a> for 2002 to 2023.
+                This analysis has helped clear the air on a variety of frequently-discussed housing issues.
             </p>
             <p>
-                The new business entry rate is the number of new businesses in a year, divided by the average number of active businesses that year and the year before.
-                Only businesses with employees are counted, and businesses that close are not subtracted.
+                Affordability has clearly worsened across the country, and different cities experience the housing crisis differently.
+                Migration plays a real role, as do housing starts, but the latter should be considered in the context of municipal policies – especially when <a href="https://www.missingmiddleinitiative.ca/p/the-statistical-illusion-inside-cmhcs">a tiny condo and a 3-bedroom home both count as one start</a>.
+                Speculative investment in real estate markets is associated with poorer affordability outcomes for renters, and this should be discussed more often.
+                Young people feel the weight of the crisis disproportionately, but we need more data to be able to make a definitive statement on whether this materially alters their outmigration decisions.
+                The connection between real estate investment and lacklustre economic growth is perhaps less direct than many news outlets claim, and further econometric analysis in this area would be welcome.
             </p>
             <p>
-                The two StatCan sources for the business entry rate are consistent with one another:
-                despite slight differences in methodology, they only differ by 0.2 percentage points on average for the years they overlap.
+                I’ll conclude with the following point: it’s interesting to note that in the final scatterplot (just above), all the countries in the bottom-right – with high home price growth and low employer growth – are anglosphere countries.
+                Montréal and Quebec City also consistently stand out in my visualizations as the more affordable parts of Canada.
+                The anglosphere seems to struggle more than the rest when it comes to housing.
             </p>
             <p>
-                Employers are defined as people who work for themselves and have at least one regular employee. This counts people running a business now, not people starting one.
-            </p>
-            <p>
-                In the scatterplot, average yearly growth is the growth rate of a trend line fitted through every year from 1991 to 2023.
-            </p>
-            <p>
-                Home price coverage differs by country. Most cover the whole country, while others, such as Australia's, cover the biggest cities.
-            </p>
-            <p>
-                The Python notebook used to pull and create the data is available <a href="https://github.com/tiordache1/tiordache1.github.io/blob/main/Notebooks/Make_Vis5_Data.ipynb">here</a>, and the notebook used to build the data visualization is available <a href="https://github.com/tiordache1/tiordache1.github.io/blob/main/Notebooks/Make_Vis5.ipynb">here</a>.
+                This suggests that research into economic history, and the inheritance of the British land use system (with all its consequences for things that I didn’t have sufficient time or data to investigate here, such as social housing, zoning laws, or property tax design) across its colonies, may shed some light on how and why housing crises develop where they do.
             </p>
         </section>
 
@@ -521,7 +761,55 @@
         <a href="mailto:theo.g.iordache@gmail.com">theo.g.iordache@gmail.com</a>
     </footer>
 
+    <!-- EASTER EGG: shown beside the cursor when the title is hovered -->
+    <div id="poemTip" hidden>One of my favorite poems</div>
+
     <script>
+
+        // ---------- EASTER EGG IN THE TITLE ----------
+        // After one second of hovering, the title is underlined, links to the poem, and shows a box by the cursor.
+        // The title has no address until then, so nothing gives it away early.
+        (function () {
+            let poem = "https://rpo.library.utoronto.ca/content/shooting-dan-mcgrew#:~:text=four%20walls%20and%20a%20roof%20above";
+            let title = document.getElementById('poemLink');
+            let tip = document.getElementById('poemTip');
+            let timer, x, y;
+
+            // below and to the right of the cursor, but never off the edge of the window
+            function placeTip() {
+                tip.style.left = Math.min(x + 16, document.documentElement.clientWidth - tip.offsetWidth - 8) + 'px';
+                tip.style.top = (y + 20) + 'px';
+            }
+
+            function reveal() {
+                title.href = poem;
+                tip.hidden = false;
+                placeTip();
+            }
+
+            function reset() {
+                clearTimeout(timer);
+                title.removeAttribute('href');
+                tip.hidden = true;
+            }
+
+            title.addEventListener('pointerenter', function (event) {
+                if (event.pointerType === 'touch') return;   // phones have no hover
+                x = event.clientX;
+                y = event.clientY;
+                clearTimeout(timer);
+                timer = setTimeout(reveal, 1000);
+            });
+
+            title.addEventListener('pointermove', function (event) {
+                x = event.clientX;
+                y = event.clientY;
+                if (!tip.hidden) placeTip();
+            });
+
+            title.addEventListener('pointerleave', reset);
+            window.addEventListener('pagehide', reset);   // back to normal if the reader returns from the poem
+        })();
 
         // ---------- WHERE THE FILES ARE ----------
         // On the website (or a local server) the chart files sit next to this page. If the page is opened
